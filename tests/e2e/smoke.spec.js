@@ -10,16 +10,7 @@ test('renders every section without console errors', async ({ page }) => {
 
   await page.goto('/');
   await expect(page).toHaveTitle(/Madhav Dubey/);
-  for (const id of [
-    'home',
-    'about',
-    'skills',
-    'stack',
-    'featured',
-    'projects',
-    'profiles',
-    'contact',
-  ]) {
+  for (const id of ['home', 'about', 'stack', 'featured', 'projects', 'profiles', 'contact']) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
   expect(errors.filter((e) => !/fonts\.(googleapis|gstatic)|ERR_/.test(e))).toEqual([]);
@@ -90,7 +81,7 @@ test('presentation viewer opens on request and the PPT download is named correct
 }) => {
   await page.goto('/');
   // The download is offered only inside the presentation viewer.
-  await expect(page.locator('a[download]')).toHaveCount(2); // CV + viewer link (hidden until opened)
+  await expect(page.locator('a[download]')).toHaveCount(3); // 2 résumé links + the viewer link (hidden until opened)
   await page.locator('[data-viewer="deck"]').evaluate((b) => b.click());
   const link = page.locator('#viewerDownload');
   await expect(link).toHaveAttribute('download', 'Project_Detailed_Overview.pptx');

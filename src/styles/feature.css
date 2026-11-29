@@ -1,0 +1,183 @@
+/* ---------- featured case study (Text-to-SQL) ---------- */
+.feature {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.feature-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.feature-meta li {
+  padding: 4px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+}
+.feature h3 {
+  margin-bottom: 14px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.feature-copy > p {
+  margin-bottom: 24px;
+}
+.feature-points {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+.feature-points li {
+  display: grid;
+  gap: 2px;
+  padding-left: 16px;
+  border-left: 3px solid var(--ink);
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.feature-points b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+/* ---------- animated pipeline ---------- */
+.flow {
+  --fill: 0px;
+  position: relative;
+  display: grid;
+  gap: 14px;
+}
+.flow::before,
+.flow::after {
+  content: '';
+  position: absolute;
+  left: 34px;
+  top: 19px;
+  width: 3px;
+  border-radius: 3px;
+}
+.flow::before {
+  bottom: 19px;
+  background: var(--line);
+}
+.flow::after {
+  height: max(0px, calc(var(--fill) - 19px));
+  max-height: calc(100% - 38px);
+  background: var(--ink);
+  transition: height 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.flow li {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg);
+  opacity: 0.55;
+  transform: scale(0.98);
+  transition:
+    opacity 0.5s,
+    transform 0.5s,
+    border-color 0.5s,
+    box-shadow 0.5s;
+}
+.flow li.alt {
+  border-style: dashed;
+}
+.flow li i {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--muted);
+  font: 600 var(--fs-small) var(--font-head);
+  transition:
+    background 0.4s,
+    color 0.4s,
+    border-color 0.4s;
+}
+.flow li b {
+  display: block;
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+.flow li span {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+.flow li.is-done {
+  opacity: 0.9;
+  transform: none;
+}
+.flow li.is-done i {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 0;
+}
+.flow li.is-done i::after {
+  content: '✓';
+  font-size: 1rem;
+}
+.flow li.is-active {
+  opacity: 1;
+  transform: translateX(6px);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.flow li.is-active i {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+  animation: ping 1.2s ease-out infinite;
+}
+.flow li.is-active::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--ink);
+  transform-origin: left;
+  animation: load 1.5s linear forwards;
+}
+@keyframes ping {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink) 55%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+@keyframes load {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

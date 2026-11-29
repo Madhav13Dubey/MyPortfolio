@@ -33,8 +33,8 @@ npm run dev        # http://localhost:5173
 index.html              Page markup (single entry, Vite root)
 src/
   main.js               Entry: wires all behaviour modules
-  styles/               tokens -> base -> layout -> components -> effects -> responsive (main.css imports all)
-  scripts/              typewriter, nav, tabs, reveal, contact-form, config
+  styles/               tokens -> base -> layout -> components -> feature -> viewer -> effects -> responsive
+  scripts/              nav, tabs, theme, reveal, flow, gallery, contact-form, config
   assets/images/        Optimized WebP images (profile/, projects/)
 public/                 Served as-is: favicon, robots.txt, 404.html, og-image.jpg, Madhav_Resume.pdf, Project_Detailed_Overview.pptx
 scripts/                Repo guardrails: check-structure / check-assets / check-hygiene / optimize-images
@@ -43,6 +43,12 @@ tests/e2e/              Playwright smoke tests
 .github/                Workflows, composite setup action, PR template
 .husky/                 Git hooks: pre-commit (lint-staged), commit-msg (commitlint), pre-push
 ```
+
+## Design system
+
+Pure black and white (light default, dark toggle). Poppins for headings, Inter for everything else.
+No gradients and no blur shadows: depth comes from borders and a flat, solid offset shadow.
+All colours, type sizes and shadows live in `src/styles/tokens.css`.
 
 ## Pipeline (GitHub Actions)
 

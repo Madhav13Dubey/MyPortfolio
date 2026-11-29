@@ -8,15 +8,12 @@
 html {
   overflow-x: clip;
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 84px;
 }
 body {
   background: var(--bg);
-  color: var(--text);
-  font:
-    400 1rem/1.7 Inter,
-    system-ui,
-    sans-serif;
+  color: var(--ink);
+  font: 400 var(--fs-body) / 1.7 var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -32,34 +29,65 @@ ul,
 ol {
   list-style: none;
 }
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* one heading system, used everywhere */
 h1,
 h2,
 h3 {
-  font-family: 'Space Grotesk', Inter, sans-serif;
-  line-height: 1.1;
+  font-family: var(--font-head);
+  font-weight: 600;
+  line-height: 1.12;
   letter-spacing: -0.02em;
 }
+h1 {
+  font-size: var(--fs-display);
+  font-weight: 700;
+}
+h2 {
+  font-size: var(--fs-h2);
+}
+h3 {
+  font-size: var(--fs-h3);
+}
+p {
+  color: var(--muted);
+}
+.lead {
+  font-size: var(--fs-lead);
+  color: var(--muted);
+  max-width: 56ch;
+}
+
 :focus-visible {
-  outline: 2px solid var(--a2);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 .skip {
   position: absolute;
   left: -999px;
   top: 8px;
-  background: #fff;
-  color: #000;
+  background: var(--ink);
+  color: var(--on-ink);
   padding: 8px 14px;
-  border-radius: 8px;
+  border-radius: var(--r);
   z-index: 100;
 }
 .skip:focus {
   left: 8px;
 }
-.grad {
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+
+/* emphasised words in headings: a solid underline instead of a gradient */
+.mark {
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.12em;
+}
+::selection {
+  background: var(--ink);
+  color: var(--on-ink);
 }

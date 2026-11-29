@@ -1,0 +1,191 @@
+/* ---------- project viewer (modal opened on request) ---------- */
+.viewer {
+  width: min(1120px, 95vw);
+  max-height: 94vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.viewer[open] {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  animation: viewer-in 0.3s ease-out;
+}
+.viewer::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+.viewer-head,
+.viewer-stage,
+.viewer-foot {
+  flex: none;
+}
+.viewer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 12px;
+}
+.viewer-kicker {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.viewer-x,
+.viewer-nav {
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--bg);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.viewer-x {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.viewer-x:hover,
+.viewer-nav:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.viewer-stage {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+}
+.viewer figure {
+  min-width: 0;
+}
+.win {
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #fff;
+}
+.win-bar {
+  display: flex;
+  gap: 7px;
+  padding: 10px 14px;
+  background: var(--ink);
+}
+.win-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--on-ink);
+  opacity: 0.45;
+}
+.win-body {
+  max-height: min(58vh, 640px);
+  overflow: auto;
+}
+.win-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+  transition: opacity 0.3s;
+}
+.win-body img.loading {
+  opacity: 0.25;
+}
+.viewer.zoomed .win-body img {
+  width: 170%;
+  max-width: none;
+  cursor: zoom-out;
+}
+.viewer.deck .win-bar {
+  display: none;
+}
+.viewer figcaption {
+  min-height: 3em;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  text-align: center;
+}
+.viewer-nav {
+  width: 44px;
+  height: 44px;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.viewer.single .viewer-nav,
+.viewer.single .viewer-dots,
+.viewer.single #viewerPlay,
+.viewer.single .viewer-progress,
+.viewer:not(.deck) #viewerDownload {
+  display: none;
+}
+.viewer-foot {
+  padding: 8px 24px 20px;
+}
+.viewer-progress {
+  height: 3px;
+  margin-bottom: 14px;
+  background: var(--line);
+  overflow: hidden;
+}
+.viewer-progress b {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.45s ease;
+}
+.viewer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.viewer-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.viewer-dots button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+.viewer-dots button[aria-current='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.viewer-count {
+  margin-left: auto;
+  font: 600 var(--fs-small) var(--font-head);
+  color: var(--muted);
+}
+.viewer .btn {
+  padding: 9px 18px;
+}
