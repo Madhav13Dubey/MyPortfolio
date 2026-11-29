@@ -31,34 +31,19 @@
     position: absolute;
   }
   .float-tags li:nth-child(1) {
-    top: 8%;
-    left: 1%;
+    top: 12%;
+    left: 0;
     --rot: -4deg;
   }
   .float-tags li:nth-child(2) {
     top: 44%;
-    left: -3%;
+    right: 0;
     --rot: 3deg;
   }
   .float-tags li:nth-child(3) {
-    top: 80%;
+    top: 78%;
     left: 4%;
     --rot: -2deg;
-  }
-  .float-tags li:nth-child(4) {
-    top: 10%;
-    right: 2%;
-    --rot: 4deg;
-  }
-  .float-tags li:nth-child(5) {
-    top: 46%;
-    right: -3%;
-    --rot: -3deg;
-  }
-  .float-tags li:nth-child(6) {
-    top: 82%;
-    right: 5%;
-    --rot: 2deg;
   }
 }
 

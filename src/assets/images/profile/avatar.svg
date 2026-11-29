@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 30 340 460" fill="none" stroke="#1b1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- ground shadow -->
+  <ellipse cx="200" cy="470" rx="96" ry="10" fill="#1b1a17" fill-opacity=".14" stroke="none"/>
+  <!-- trousers -->
+  <path d="M146 298 H254 L246 452 H208 L200 346 L192 452 H154 Z" fill="#1f5fd6"/>
+  <path d="M200 346 L200 304" stroke-width="3"/>
+  <!-- shoes -->
+  <path d="M148 452 H192 Q196 470 178 472 H150 Q140 470 148 452 Z" fill="#1b1a17"/>
+  <path d="M208 452 H252 Q260 470 250 472 H222 Q204 470 208 452 Z" fill="#1b1a17"/>
+  <!-- hands in pockets -->
+  <ellipse cx="128" cy="318" rx="13" ry="10" fill="#e3b08c"/>
+  <ellipse cx="272" cy="318" rx="13" ry="10" fill="#e3b08c"/>
+  <!-- jacket body -->
+  <path d="M132 188 Q200 152 268 188 L284 316 Q200 336 116 316 Z" fill="#1f5fd6"/>
+  <!-- sleeves -->
+  <path d="M130 190 Q92 238 104 316 L142 322 L152 204 Z" fill="#1a52bb"/>
+  <path d="M270 190 Q308 238 296 316 L258 322 L248 204 Z" fill="#1a52bb"/>
+  <!-- pocket flaps -->
+  <path d="M132 312 H168" stroke-width="5"/>
+  <path d="M232 312 H268" stroke-width="5"/>
+  <!-- neck + mandarin collar -->
+  <path d="M184 140 H216 V172 H184 Z" fill="#e3b08c"/>
+  <path d="M174 166 Q200 184 226 166 L230 188 Q200 202 170 188 Z" fill="#1a52bb"/>
+  <!-- buttons -->
+  <g fill="#1b1a17" stroke="none">
+    <circle cx="200" cy="214" r="4.5"/>
+    <circle cx="200" cy="240" r="4.5"/>
+    <circle cx="200" cy="266" r="4.5"/>
+    <circle cx="200" cy="292" r="4.5"/>
+  </g>
+  <!-- pocket square -->
+  <path d="M232 222 H254 V230 H232 Z" fill="#fbf7ef" stroke-width="3"/>
+  <!-- ears -->
+  <circle cx="155" cy="108" r="9" fill="#e3b08c"/>
+  <circle cx="245" cy="108" r="9" fill="#e3b08c"/>
+  <!-- head -->
+  <ellipse cx="200" cy="106" rx="45" ry="51" fill="#e3b08c"/>
+  <!-- hair -->
+  <path d="M154 100 Q146 50 198 44 Q252 46 246 100 Q238 78 204 74 Q172 76 154 100 Z" fill="#1b1a17"/>
+  <path d="M166 62 Q202 30 240 64" stroke-width="5"/>
+  <!-- face -->
+  <path d="M176 98 Q187 91 198 97" stroke-width="4"/>
+  <path d="M204 97 Q215 91 226 98" stroke-width="4"/>
+  <g fill="#1b1a17" stroke="none">
+    <circle cx="187" cy="113" r="5"/>
+    <circle cx="215" cy="113" r="5"/>
+  </g>
+  <g fill="#fff" stroke="none">
+    <circle cx="189" cy="111" r="1.8"/>
+    <circle cx="217" cy="111" r="1.8"/>
+  </g>
+  <path d="M201 116 Q196 127 203 128" stroke-width="3"/>
+  <path d="M185 138 Q201 152 218 138" stroke-width="4"/>
+  <g fill="#efb59b" fill-opacity=".7" stroke="none">
+    <circle cx="170" cy="130" r="8"/>
+    <circle cx="232" cy="130" r="8"/>
+  </g>
+</svg>

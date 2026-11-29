@@ -95,3 +95,14 @@ test('presentation viewer opens on request and the PPT download is named correct
     .toBeGreaterThan(0);
   await expect(page.locator('#viewerDownload')).toBeVisible();
 });
+
+test('hero card flips between the illustration and the photo', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('#flip');
+  await expect(card).not.toHaveClass(/is-flipped/);
+  await expect(card).toHaveClass(/is-flipped/, { timeout: 5000 }); // flips by itself
+  await card.click(); // manual click stops the auto-flipping and flips back
+  await expect(card).not.toHaveClass(/is-flipped/);
+  await page.waitForTimeout(2500);
+  await expect(card).not.toHaveClass(/is-flipped/);
+});

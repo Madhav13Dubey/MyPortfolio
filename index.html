@@ -152,22 +152,36 @@
           >
             <path d="M24 4v40M6 14l36 20M42 14L6 34" />
           </svg>
-          <div class="hero-photo">
-            <img
-              src="/src/assets/images/profile/madhav.webp"
-              alt="Portrait of Madhav Dubey"
-              width="400"
-              height="500"
-              fetchpriority="high"
-            />
-          </div>
-          <ul class="float-tags" aria-label="A few facts about me">
-            <li>SDE I at Truvis.ai</li>
-            <li>BIT Mesra · CSE (AI &amp; ML)</li>
-            <li>Competitive programmer</li>
-            <li>Built a text-to-SQL tool</li>
-            <li>Java · Python · JavaScript</li>
-            <li>Kathua, J&amp;K</li>
+          <button
+            class="flip"
+            id="flip"
+            type="button"
+            aria-label="Flip between my illustration and my photo"
+          >
+            <span class="flip-inner">
+              <span class="face front">
+                <img
+                  src="/src/assets/images/profile/avatar.svg"
+                  alt="Cartoon illustration of Madhav"
+                  width="400"
+                  height="500"
+                  fetchpriority="high"
+                />
+              </span>
+              <span class="face back">
+                <img
+                  src="/src/assets/images/profile/madhav.webp"
+                  alt="Photo of Madhav Dubey"
+                  width="400"
+                  height="500"
+                />
+              </span>
+            </span>
+          </button>
+          <ul class="float-tags" aria-label="A few things about me">
+            <li>I love to explore new things</li>
+            <li>Software developer</li>
+            <li>Love to collaborate</li>
           </ul>
         </div>
         <h1>
