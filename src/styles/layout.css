@@ -94,60 +94,20 @@
   padding: 72px var(--gutter) 0;
   text-align: center;
 }
-.hero-stage {
-  position: relative;
-  width: min(100%, 800px);
+/* the supplied hero illustration, framed like the other cards */
+.hero-art {
+  width: min(100%, 780px);
   margin: 0 auto;
-}
-/* flip card: illustration on the front, photo on the back */
-.flip {
-  display: block;
-  width: min(64%, 300px);
-  aspect-ratio: 4 / 5;
-  margin: 0 auto;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  perspective: 1200px;
-}
-.flip-inner {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
-}
-.flip.is-flipped .flip-inner {
-  transform: rotateY(180deg);
-}
-.face {
-  position: absolute;
-  inset: 0;
-  display: block;
   border: 1px solid var(--ink);
   border-radius: var(--r);
+  background: #f7f3eb;
   box-shadow: 10px 10px 0 var(--mark);
   overflow: hidden;
-  backface-visibility: hidden;
 }
-.face.front {
-  background: var(--c-yellow);
-}
-.face.back {
-  background: #262626;
-  transform: rotateY(180deg);
-}
-.face img {
+.hero-art img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 0;
-}
-.face.front img {
-  object-fit: contain;
-  object-position: 50% 100%;
+  height: auto;
 }
 .hero h1 {
   margin: 52px 0 18px;
@@ -163,14 +123,6 @@
   width: 100%;
   height: 0.3em;
   overflow: visible;
-  color: var(--accent);
-}
-.doodle {
-  position: absolute;
-  top: -18px;
-  left: calc(50% - 168px);
-  width: 46px;
-  height: 46px;
   color: var(--accent);
 }
 .hero .lead {

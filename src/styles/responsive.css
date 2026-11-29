@@ -13,40 +13,6 @@
   }
 }
 
-/* floating hero tags become a normal row when there is no room around the photo */
-@media (max-width: 899px) {
-  .float-tags {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 28px;
-  }
-  .float-tags li {
-    transform: none;
-  }
-}
-@media (min-width: 900px) {
-  .float-tags li {
-    position: absolute;
-  }
-  .float-tags li:nth-child(1) {
-    top: 12%;
-    left: 0;
-    --rot: -4deg;
-  }
-  .float-tags li:nth-child(2) {
-    top: 44%;
-    right: 0;
-    --rot: 3deg;
-  }
-  .float-tags li:nth-child(3) {
-    top: 78%;
-    left: 4%;
-    --rot: -2deg;
-  }
-}
-
 /* phone */
 @media (max-width: 720px) {
   .menu-btn {
