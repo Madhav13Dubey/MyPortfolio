@@ -147,8 +147,25 @@
 }
 .about-copy {
   display: grid;
-  gap: 18px;
+  gap: 20px;
   font-size: var(--fs-lead);
+}
+.about-copy strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.about-lead {
+  color: var(--ink);
+  font-size: 1.3rem;
+  line-height: 1.55;
+}
+.about-quote {
+  margin: 4px 0;
+  padding: 2px 0 2px 22px;
+  border-left: 4px solid var(--accent);
+  font: 600 clamp(1.35rem, 2.6vw, 1.75rem) / 1.35 var(--font-head);
+  letter-spacing: -0.015em;
+  color: var(--ink);
 }
 
 /* ---------- letter ---------- */
