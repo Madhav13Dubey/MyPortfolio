@@ -11,7 +11,7 @@ export function initStack() {
       buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       let shown = 0;
       tiles.forEach((t) => {
-        const on = key === 'all' || t.dataset.cat === key;
+        const on = key === 'all' || t.dataset.cat.split(' ').includes(key);
         t.hidden = !on;
         if (on) shown += 1;
       });

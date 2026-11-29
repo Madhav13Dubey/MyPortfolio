@@ -107,6 +107,11 @@ test('tech stack filter narrows the tiles and updates the count', async ({ page 
     /TensorFlow/,
     /System design/,
   ]);
+  await page.getByRole('button', { name: 'Backend and database' }).click();
+  await expect(count).toHaveText('5 tools'); // Node.js, Express.js, MongoDB, PostgreSQL and Java
+  await expect(page.locator('#tiles .tile:not([hidden])').filter({ hasText: 'Java' })).toHaveCount(
+    1,
+  );
   await page.getByRole('button', { name: 'All' }).click();
   await expect(count).toHaveText('20 tools');
 });
