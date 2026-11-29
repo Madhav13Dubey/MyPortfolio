@@ -139,7 +139,7 @@
 /* ---------- hero ---------- */
 .hero {
   display: grid;
-  grid-template-columns: 1.3fr 0.8fr;
+  grid-template-columns: 1.1fr 1fr;
   align-items: center;
   gap: clamp(16px, 3vw, 40px);
   max-width: 1280px;
@@ -165,7 +165,7 @@
 }
 .hero h1 {
   margin: 0 0 20px;
-  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
 }
 .scribble {
   position: relative;

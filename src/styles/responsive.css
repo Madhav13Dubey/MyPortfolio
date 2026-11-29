@@ -92,3 +92,27 @@
     height: 26px;
   }
 }
+
+/* narrow phones: slightly smaller header buttons so all four icons fit */
+@media (max-width: 420px) {
+  .nav-inner {
+    gap: 8px;
+  }
+  .nav-tools,
+  .social {
+    gap: 6px;
+  }
+  .social a {
+    width: 34px;
+    height: 34px;
+  }
+  .social svg {
+    width: 17px;
+    height: 17px;
+  }
+  .theme-btn,
+  .menu-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
