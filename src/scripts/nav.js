@@ -18,7 +18,7 @@ export function initNav() {
     passive: true,
   });
 
-  const navLinks = [...links.querySelectorAll('a:not(.pill)')];
+  const navLinks = [...links.querySelectorAll('a:not(.btn)')];
   const spy = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {

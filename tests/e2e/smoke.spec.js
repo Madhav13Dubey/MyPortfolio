@@ -10,16 +10,7 @@ test('renders every section without console errors', async ({ page }) => {
 
   await page.goto('/');
   await expect(page).toHaveTitle(/Madhav Dubey/);
-  for (const id of [
-    'home',
-    'about',
-    'skills',
-    'stack',
-    'featured',
-    'projects',
-    'profiles',
-    'contact',
-  ]) {
+  for (const id of ['home', 'about', 'stack', 'featured', 'projects', 'profiles', 'contact']) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
   expect(errors.filter((e) => !/fonts\.(googleapis|gstatic)|ERR_/.test(e))).toEqual([]);
@@ -90,7 +81,7 @@ test('presentation viewer opens on request and the PPT download is named correct
 }) => {
   await page.goto('/');
   // The download is offered only inside the presentation viewer.
-  await expect(page.locator('a[download]')).toHaveCount(2); // CV + viewer link (hidden until opened)
+  await expect(page.locator('a[download]')).toHaveCount(4); // 3 resume links (nav, menu, hero) + the viewer link (hidden until opened)
   await page.locator('[data-viewer="deck"]').evaluate((b) => b.click());
   const link = page.locator('#viewerDownload');
   await expect(link).toHaveAttribute('download', 'Project_Detailed_Overview.pptx');
@@ -103,4 +94,36 @@ test('presentation viewer opens on request and the PPT download is named correct
     .poll(() => page.locator('#viewerImg').evaluate((i) => i.naturalWidth))
     .toBeGreaterThan(0);
   await expect(page.locator('#viewerDownload')).toBeVisible();
+});
+
+test('tech stack filter narrows the tiles and updates the count', async ({ page }) => {
+  await page.goto('/');
+  const count = page.locator('#stackCount');
+  await expect(count).toHaveText('20 tools');
+  await page.getByRole('button', { name: 'Currently learning' }).click();
+  await expect(count).toHaveText('3 tools');
+  await expect(page.locator('#tiles .tile:not([hidden])')).toHaveText([
+    /scikit-learn/,
+    /TensorFlow/,
+    /System design/,
+  ]);
+  await page.getByRole('button', { name: 'Backend and database' }).click();
+  await expect(count).toHaveText('5 tools'); // Node.js, Express.js, MongoDB, PostgreSQL and Java
+  await expect(page.locator('#tiles .tile:not([hidden])').filter({ hasText: 'Java' })).toHaveCount(
+    1,
+  );
+  await page.getByRole('button', { name: 'All' }).click();
+  await expect(count).toHaveText('20 tools');
+});
+
+test('header shows the MD monogram and working social links', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.nav .logo')).toHaveText('MD');
+  await expect(page.locator('.nav .logo')).toHaveAttribute('aria-label', 'Madhav Dubey, home');
+  const social = page.locator('.social a');
+  await expect(social).toHaveCount(4);
+  await expect(social.nth(0)).toHaveAttribute('href', 'https://leetcode.com/u/Madhavdubey13/');
+  await expect(social.nth(1)).toHaveAttribute('href', 'https://github.com/Madhav13Dubey');
+  await expect(social.nth(2)).toHaveAttribute('href', /linkedin\.com\/in\/madhav-dubey/);
+  await expect(social.nth(3)).toHaveAttribute('href', 'mailto:madhavdubey139@gmail.com');
 });

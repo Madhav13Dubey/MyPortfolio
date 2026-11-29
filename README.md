@@ -6,7 +6,7 @@
 ![Commits](https://img.shields.io/badge/commits-conventional-FE5196?style=flat-square)
 
 Personal developer portfolio: a fast, accessible, dependency-free front end built with Vite,
-linted and tested on every push, and deployed to GitHub Pages (Vercel-ready).
+linted and tested on every push (deployment is switched off for now; Vercel-ready).
 
 ## Quick start
 
@@ -33,8 +33,8 @@ npm run dev        # http://localhost:5173
 index.html              Page markup (single entry, Vite root)
 src/
   main.js               Entry: wires all behaviour modules
-  styles/               tokens -> base -> layout -> components -> effects -> responsive (main.css imports all)
-  scripts/              typewriter, nav, tabs, reveal, contact-form, config
+  styles/               tokens -> base -> layout -> components -> feature -> viewer -> effects -> responsive
+  scripts/              nav, tabs, theme, reveal, flow, gallery, contact-form, config
   assets/images/        Optimized WebP images (profile/, projects/)
 public/                 Served as-is: favicon, robots.txt, 404.html, og-image.jpg, Madhav_Resume.pdf, Project_Detailed_Overview.pptx
 scripts/                Repo guardrails: check-structure / check-assets / check-hygiene / optimize-images
@@ -44,25 +44,29 @@ tests/e2e/              Playwright smoke tests
 .husky/                 Git hooks: pre-commit (lint-staged), commit-msg (commitlint), pre-push
 ```
 
+## Design system
+
+Warm paper and ink with a few earth tones (light default, dark toggle). Poppins for headings, Inter for everything else.
+No gradients and no blur shadows: depth comes from borders, tinted section bands and a flat, solid offset shadow.
+All colours, type sizes and shadows live in `src/styles/tokens.css`.
+
 ## Pipeline (GitHub Actions)
 
-`validate -> test -> build -> smoke`, then deploy on `main`:
+`validate -> test -> build -> smoke`. There is no deploy workflow for now:
 
 | Workflow      | Trigger                 | Jobs                                                                                                   |
 | ------------- | ----------------------- | ------------------------------------------------------------------------------------------------------ |
 | `ci.yml`      | every push, PRs to main | structure, hygiene+assets, lint, commitlint (PRs), unit tests, build + bundle budget, Playwright smoke |
-| `deploy.yml`  | CI green on `main`      | Builds with `VITE_BASE=/MyPortfolio/` and publishes to GitHub Pages                                    |
 | `release.yml` | manual                  | Next semver tag, versioned `.tar.gz` + sha256, GitHub Release                                          |
 | `stale.yml`   | daily                   | Closes inactive issues/PRs                                                                             |
 
 ### One-time GitHub setup
 
-1. **Settings -> Pages -> Source:** GitHub Actions.
-2. **Settings -> Branches:** protect `main`, require the CI jobs above.
-3. **Contact form (optional but recommended):** create a free form at [formspree.io](https://formspree.io),
+1. **Settings -> Branches:** protect `main`, require the CI jobs above.
+2. **Contact form (optional but recommended):** create a free form at [formspree.io](https://formspree.io),
    then add the repo variable **Settings -> Secrets and variables -> Actions -> Variables ->
    `FORM_ENDPOINT`** = `https://formspree.io/f/<id>`. Messages then arrive in your inbox.
-4. Add your resume at `public/Madhav_Resume.pdf` (the "Download CV" button points there).
+3. Add your resume at `public/Madhav_Resume.pdf` (the "Download resume" button points there).
 
 ## Commit convention
 
@@ -74,7 +78,11 @@ fix(nav): close menu after selecting a link
 chore(deps): bump vite
 ```
 
-## Deploying to Vercel later
+## Deploying later
+
+GitHub Pages deployment was removed. To bring it back, restore `.github/workflows/deploy.yml` from git history.
+
+### Vercel
 
 Import the repo in Vercel (framework: Vite). Nothing else is needed — `VITE_BASE` defaults to `/`.
 Set `SITE_URL` (canonical / Open Graph URL) and `VITE_FORM_ENDPOINT` in Vercel's env settings.

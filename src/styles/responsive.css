@@ -1,72 +1,72 @@
+/* tablet and below */
 @media (max-width: 900px) {
-  .chips {
-    justify-content: center;
-  }
   .hero {
     grid-template-columns: 1fr;
     text-align: center;
-    padding-top: 120px;
   }
-  .hero-art {
-    order: -1;
-    width: min(70%, 320px);
-  }
-  .lead {
+  .hero .lead {
     margin-inline: auto;
   }
-  .cta,
-  .stats {
+  .hero .cta {
     justify-content: center;
   }
   .about-grid,
-  .contact-grid {
+  .contact-grid,
+  .feature {
     grid-template-columns: 1fr;
+    gap: 36px;
   }
-  .cards,
   .projects,
-  .stack-grid {
-    grid-template-columns: 1fr 1fr;
-  }
   .profiles {
     grid-template-columns: 1fr 1fr;
   }
-  .feature {
-    grid-template-columns: 1fr;
-    padding: 28px;
-  }
 }
-@media (max-width: 640px) {
+
+/* header: links fold into the menu; icons, theme and menu button stay visible */
+@media (max-width: 960px) {
   .menu-btn {
-    display: block;
+    display: grid;
+  }
+  .nav-tools {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .nav-tools .resume {
+    display: none;
+  }
+  .links .resume-m {
+    display: inline-flex;
+    margin-top: 10px;
   }
   .links {
     position: absolute;
-    top: calc(100% + 10px);
+    top: 100%;
     left: 0;
     right: 0;
     flex-direction: column;
     align-items: stretch;
-    padding: 12px;
-    border-radius: 22px;
-    background: var(--menu-bg);
-    border: 1px solid var(--border);
+    gap: 0;
+    padding: 12px var(--gutter) 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
     opacity: 0;
     pointer-events: none;
     transform: translateY(-8px);
-    transition: 0.25s;
+    transition:
+      opacity 0.2s,
+      transform 0.2s;
   }
   .links.open {
     opacity: 1;
     pointer-events: auto;
     transform: none;
   }
-  .links a {
-    text-align: center;
-    padding: 12px;
-  }
-  .cards,
+}
+
+/* phone */
+@media (max-width: 720px) {
   .projects,
-  .stack-grid,
   .profiles {
     grid-template-columns: 1fr;
   }
@@ -75,7 +75,44 @@
   }
   .footer {
     flex-direction: column;
-    gap: 8px;
     text-align: center;
+  }
+  .viewer-stage {
+    grid-template-columns: 1fr 1fr;
+  }
+  .viewer figure {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+  .viewer-nav {
+    justify-self: center;
+  }
+  .viewer-dots button {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* narrow phones: slightly smaller header buttons so all four icons fit */
+@media (max-width: 420px) {
+  .nav-inner {
+    gap: 8px;
+  }
+  .nav-tools,
+  .social {
+    gap: 6px;
+  }
+  .social a {
+    width: 34px;
+    height: 34px;
+  }
+  .social svg {
+    width: 17px;
+    height: 17px;
+  }
+  .theme-btn,
+  .menu-btn {
+    width: 36px;
+    height: 36px;
   }
 }
