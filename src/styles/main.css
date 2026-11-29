@@ -1,8 +1,9 @@
-/* Single stylesheet entry. Order matters: tokens -> base -> layout -> components -> feature -> viewer -> effects -> responsive. */
+/* Single stylesheet entry. Order matters: tokens -> base -> layout -> components -> stack -> feature -> viewer -> effects -> responsive. */
 @import './tokens.css';
 @import './base.css';
 @import './layout.css';
 @import './components.css';
+@import './stack.css';
 @import './feature.css';
 @import './viewer.css';
 @import './effects.css';

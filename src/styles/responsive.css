@@ -16,7 +16,6 @@
     grid-template-columns: 1fr;
     gap: 36px;
   }
-  .stack-grid,
   .projects,
   .profiles {
     grid-template-columns: 1fr 1fr;
@@ -55,7 +54,6 @@
   .links .theme-btn {
     margin: 10px 0 0;
   }
-  .stack-grid,
   .projects,
   .profiles {
     grid-template-columns: 1fr;

@@ -167,44 +167,6 @@
   color: var(--muted);
 }
 
-/* ---------- tech stack ---------- */
-.stack-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.stack-card {
-  padding: 24px;
-}
-.stack-card h3 {
-  margin-bottom: 16px;
-  font-size: 1rem;
-}
-.chip-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.chip-list li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bg);
-  font-size: var(--fs-small);
-  font-weight: 500;
-}
-.chip-list img {
-  width: 18px;
-  height: 18px;
-  flex: none;
-}
-[data-theme='dark'] .chip-list img.mono {
-  filter: invert(1);
-}
-
 /* ---------- college projects ---------- */
 .projects {
   display: grid;

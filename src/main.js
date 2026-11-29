@@ -5,12 +5,14 @@ import { initFlow } from './scripts/flow.js';
 import { initGallery } from './scripts/gallery.js';
 import { initNav } from './scripts/nav.js';
 import { initReveal } from './scripts/reveal.js';
+import { initStack } from './scripts/stack.js';
 import { initTabs } from './scripts/tabs.js';
 import { initTheme } from './scripts/theme.js';
 
 initNav();
 initReveal();
 initTabs();
+initStack();
 initTheme();
 initFlow();
 initGallery();

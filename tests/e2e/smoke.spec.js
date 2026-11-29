@@ -95,3 +95,18 @@ test('presentation viewer opens on request and the PPT download is named correct
     .toBeGreaterThan(0);
   await expect(page.locator('#viewerDownload')).toBeVisible();
 });
+
+test('tech stack filter narrows the tiles and updates the count', async ({ page }) => {
+  await page.goto('/');
+  const count = page.locator('#stackCount');
+  await expect(count).toHaveText('20 tools');
+  await page.getByRole('button', { name: 'Currently learning' }).click();
+  await expect(count).toHaveText('3 tools');
+  await expect(page.locator('#tiles .tile:not([hidden])')).toHaveText([
+    /scikit-learn/,
+    /TensorFlow/,
+    /System design/,
+  ]);
+  await page.getByRole('button', { name: 'All' }).click();
+  await expect(count).toHaveText('20 tools');
+});
