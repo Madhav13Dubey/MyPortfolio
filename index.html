@@ -65,28 +65,7 @@
 
     <header class="nav" id="nav">
       <div class="nav-inner">
-        <a class="logo" href="#home" aria-label="Madhav Dubey, home">Madhav Dubey</a>
-        <button
-          class="menu-btn"
-          id="menuBtn"
-          type="button"
-          aria-label="Toggle menu"
-          aria-expanded="false"
-          aria-controls="links"
-        >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            aria-hidden="true"
-          >
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-        </button>
+        <a class="logo" href="#home" aria-label="Madhav Dubey, home" title="Madhav Dubey">MD</a>
         <nav class="links" id="links" aria-label="Primary">
           <a href="#about">About</a>
           <a href="#featured">Work</a>
@@ -94,7 +73,84 @@
           <a href="#stack">Stack</a>
           <a href="#profiles">Coding</a>
           <a href="#contact">Contact</a>
-          <a class="btn small" href="Madhav_Resume.pdf" download>Résumé</a>
+          <a class="btn small resume-m" href="Madhav_Resume.pdf" download>Résumé</a>
+        </nav>
+        <div class="nav-tools">
+          <ul class="social" aria-label="Find me online">
+            <li>
+              <a
+                href="https://github.com/Madhav13Dubey"
+                target="_blank"
+                rel="noopener"
+                aria-label="GitHub profile"
+                title="GitHub"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -5a3.9 3.9 0 0 0 -1.1 -3a5.2 5.2 0 0 0 0 -3s-1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.5 -1.6 -3.5 -1.3 -3.5 -1.3a5.2 5.2 0 0 0 0 3a3.9 3.9 0 0 0 -1.1 3c0 3.6 2.7 4.7 5.5 5c-.6 .6 -.6 1.2 -.5 2v3.5"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/madhav-dubey-53b95631a/"
+                target="_blank"
+                rel="noopener"
+                aria-label="LinkedIn profile"
+                title="LinkedIn"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 11v5" />
+                  <path d="M8 8v.01" />
+                  <path d="M12 16v-5" />
+                  <path d="M16 16v-3a2 2 0 1 0 -4 0" />
+                  <path
+                    d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href="mailto:madhavdubey139@gmail.com"
+                aria-label="Email me at madhavdubey139@gmail.com"
+                title="Email me"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"
+                  />
+                  <path d="M3 7l9 6l9 -6" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+          <a class="btn small resume" href="Madhav_Resume.pdf" download>Résumé</a>
           <button
             class="theme-btn"
             id="themeBtn"
@@ -133,7 +189,28 @@
               />
             </svg>
           </button>
-        </nav>
+          <button
+            class="menu-btn"
+            id="menuBtn"
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="links"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -532,7 +609,7 @@
           <div class="rail">
             <ul class="track">
               <li class="pill y">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/cplusplus.svg"
                     alt=""
@@ -544,7 +621,7 @@
                 C++
               </li>
               <li class="pill y">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/javascript.svg"
                     alt=""
@@ -556,7 +633,7 @@
                 JavaScript
               </li>
               <li class="pill y">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/python.svg"
                     alt=""
@@ -568,7 +645,7 @@
                 Python
               </li>
               <li class="pill y">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/java.svg"
                     alt=""
@@ -580,7 +657,7 @@
                 Java
               </li>
               <li class="pill s">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/html5.svg"
                     alt=""
@@ -592,7 +669,7 @@
                 HTML5
               </li>
               <li class="pill s">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/css3.svg"
                     alt=""
@@ -604,7 +681,7 @@
                 CSS3
               </li>
               <li class="pill s">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/react.svg"
                     alt=""
@@ -616,7 +693,7 @@
                 React
               </li>
               <li class="pill s">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/tailwindcss.svg"
                     alt=""
@@ -628,7 +705,7 @@
                 Tailwind CSS
               </li>
               <li class="pill c">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/nodejs.svg"
                     alt=""
@@ -640,7 +717,7 @@
                 Node.js
               </li>
               <li class="pill c">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     class="mono"
                     src="/src/assets/images/tech/express.svg"
@@ -655,7 +732,7 @@
             </ul>
             <ul class="track" aria-hidden="true">
               <li class="pill y">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/cplusplus.svg"
                     alt=""
@@ -667,7 +744,7 @@
                 C++
               </li>
               <li class="pill y">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/javascript.svg"
                     alt=""
@@ -679,7 +756,7 @@
                 JavaScript
               </li>
               <li class="pill y">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/python.svg"
                     alt=""
@@ -691,7 +768,7 @@
                 Python
               </li>
               <li class="pill y">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/java.svg"
                     alt=""
@@ -703,7 +780,7 @@
                 Java
               </li>
               <li class="pill s">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/html5.svg"
                     alt=""
@@ -715,7 +792,7 @@
                 HTML5
               </li>
               <li class="pill s">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/css3.svg"
                     alt=""
@@ -727,7 +804,7 @@
                 CSS3
               </li>
               <li class="pill s">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/react.svg"
                     alt=""
@@ -739,7 +816,7 @@
                 React
               </li>
               <li class="pill s">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/tailwindcss.svg"
                     alt=""
@@ -751,7 +828,7 @@
                 Tailwind CSS
               </li>
               <li class="pill c">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/nodejs.svg"
                     alt=""
@@ -763,7 +840,7 @@
                 Node.js
               </li>
               <li class="pill c">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     class="mono"
                     src="/src/assets/images/tech/express.svg"
@@ -780,7 +857,7 @@
           <div class="rail rev">
             <ul class="track">
               <li class="pill c">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/mongodb.svg"
                     alt=""
@@ -792,7 +869,7 @@
                 MongoDB
               </li>
               <li class="pill c">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/postgresql.svg"
                     alt=""
@@ -804,7 +881,7 @@
                 PostgreSQL
               </li>
               <li class="pill k">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/git.svg"
                     alt=""
@@ -816,7 +893,7 @@
                 Git
               </li>
               <li class="pill k">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     class="mono"
                     src="/src/assets/images/tech/github.svg"
@@ -829,7 +906,7 @@
                 GitHub
               </li>
               <li class="pill k">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/vscode.svg"
                     alt=""
@@ -841,7 +918,7 @@
                 VS Code
               </li>
               <li class="pill k">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/postman.svg"
                     alt=""
@@ -853,7 +930,7 @@
                 Postman
               </li>
               <li class="pill k">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/insomnia.svg"
                     alt=""
@@ -865,7 +942,7 @@
                 Insomnia
               </li>
               <li class="pill w">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/scikitlearn.svg"
                     alt=""
@@ -877,7 +954,7 @@
                 scikit-learn
               </li>
               <li class="pill w">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/tensorflow.svg"
                     alt=""
@@ -889,7 +966,7 @@
                 TensorFlow
               </li>
               <li class="pill w">
-                <span class="logo">
+                <span class="pill-logo">
                   <svg
                     viewBox="0 0 24 24"
                     width="16"
@@ -912,7 +989,7 @@
             </ul>
             <ul class="track" aria-hidden="true">
               <li class="pill c">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/mongodb.svg"
                     alt=""
@@ -924,7 +1001,7 @@
                 MongoDB
               </li>
               <li class="pill c">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/postgresql.svg"
                     alt=""
@@ -936,7 +1013,7 @@
                 PostgreSQL
               </li>
               <li class="pill k">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/git.svg"
                     alt=""
@@ -948,7 +1025,7 @@
                 Git
               </li>
               <li class="pill k">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     class="mono"
                     src="/src/assets/images/tech/github.svg"
@@ -961,7 +1038,7 @@
                 GitHub
               </li>
               <li class="pill k">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/vscode.svg"
                     alt=""
@@ -973,7 +1050,7 @@
                 VS Code
               </li>
               <li class="pill k">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/postman.svg"
                     alt=""
@@ -985,7 +1062,7 @@
                 Postman
               </li>
               <li class="pill k">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/insomnia.svg"
                     alt=""
@@ -997,7 +1074,7 @@
                 Insomnia
               </li>
               <li class="pill w">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/scikitlearn.svg"
                     alt=""
@@ -1009,7 +1086,7 @@
                 scikit-learn
               </li>
               <li class="pill w">
-                <span class="logo">
+                <span class="pill-logo">
                   <img
                     src="/src/assets/images/tech/tensorflow.svg"
                     alt=""
@@ -1021,7 +1098,7 @@
                 TensorFlow
               </li>
               <li class="pill w">
-                <span class="logo">
+                <span class="pill-logo">
                   <svg
                     viewBox="0 0 24 24"
                     width="16"
@@ -1357,7 +1434,7 @@
               Have an opportunity, a project, or just want to say hi? My inbox is open.
             </p>
             <ul class="contact-list">
-              <li><a href="mailto:madhavdubey420@gmail.com">madhavdubey420@gmail.com</a></li>
+              <li><a href="mailto:madhavdubey139@gmail.com">madhavdubey139@gmail.com</a></li>
               <li><span class="masked">+91 6006XXXXXX</span></li>
               <li>
                 <a

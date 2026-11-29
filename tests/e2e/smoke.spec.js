@@ -81,7 +81,7 @@ test('presentation viewer opens on request and the PPT download is named correct
 }) => {
   await page.goto('/');
   // The download is offered only inside the presentation viewer.
-  await expect(page.locator('a[download]')).toHaveCount(3); // 2 résumé links + the viewer link (hidden until opened)
+  await expect(page.locator('a[download]')).toHaveCount(4); // 3 résumé links (nav, menu, hero) + the viewer link (hidden until opened)
   await page.locator('[data-viewer="deck"]').evaluate((b) => b.click());
   const link = page.locator('#viewerDownload');
   await expect(link).toHaveAttribute('download', 'Project_Detailed_Overview.pptx');
@@ -114,4 +114,15 @@ test('tech stack filter narrows the tiles and updates the count', async ({ page 
   );
   await page.getByRole('button', { name: 'All' }).click();
   await expect(count).toHaveText('20 tools');
+});
+
+test('header shows the MD monogram and working social links', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.nav .logo')).toHaveText('MD');
+  await expect(page.locator('.nav .logo')).toHaveAttribute('aria-label', 'Madhav Dubey, home');
+  const social = page.locator('.social a');
+  await expect(social).toHaveCount(3);
+  await expect(social.nth(0)).toHaveAttribute('href', 'https://github.com/Madhav13Dubey');
+  await expect(social.nth(1)).toHaveAttribute('href', /linkedin\.com\/in\/madhav-dubey/);
+  await expect(social.nth(2)).toHaveAttribute('href', 'mailto:madhavdubey139@gmail.com');
 });

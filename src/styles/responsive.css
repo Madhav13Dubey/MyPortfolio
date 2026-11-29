@@ -22,10 +22,22 @@
   }
 }
 
-/* phone */
-@media (max-width: 720px) {
+/* header: links fold into the menu; icons, theme and menu button stay visible */
+@media (max-width: 960px) {
   .menu-btn {
     display: grid;
+  }
+  .nav-tools {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .nav-tools .resume {
+    display: none;
+  }
+  .links .resume-m {
+    display: inline-flex;
+    margin-top: 10px;
   }
   .links {
     position: absolute;
@@ -50,10 +62,10 @@
     pointer-events: auto;
     transform: none;
   }
-  .links .btn,
-  .links .theme-btn {
-    margin: 10px 0 0;
-  }
+}
+
+/* phone */
+@media (max-width: 720px) {
   .projects,
   .profiles {
     grid-template-columns: 1fr;

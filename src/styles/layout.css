@@ -16,8 +16,21 @@
   padding: 14px var(--gutter);
 }
 .logo {
-  font: 600 1.15rem var(--font-head);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: auto;
+  border-radius: var(--r);
+  background: var(--ink);
+  color: var(--on-ink);
+  font: 600 1rem var(--font-head);
   letter-spacing: -0.02em;
+  transition: background 0.2s;
+}
+.logo:hover {
+  background: var(--accent);
+  color: #fff;
 }
 .menu-btn {
   display: none;
@@ -51,6 +64,42 @@
   text-decoration-color: var(--accent);
   text-underline-offset: 6px;
   text-decoration-thickness: 2px;
+}
+
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+.social {
+  display: flex;
+  gap: 8px;
+}
+.social a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--card);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.social a:hover {
+  background: var(--mark);
+  color: #1b1a17;
+}
+.social svg {
+  width: 19px;
+  height: 19px;
+}
+.links .resume-m {
+  display: none;
 }
 
 /* ---------- sections ---------- */
@@ -234,4 +283,15 @@
 }
 .footer a:hover {
   color: var(--ink);
+}
+
+/* dark mode: the cream illustration gets a clean frame instead of faded edges (which would glow) */
+[data-theme='dark'] .hero-art {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+[data-theme='dark'] .hero-art img {
+  -webkit-mask-image: none;
+  mask-image: none;
 }

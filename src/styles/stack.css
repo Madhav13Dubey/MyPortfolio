@@ -63,7 +63,7 @@
   border-style: dashed;
   background: #fff;
 }
-.logo {
+.pill-logo {
   display: inline-grid;
   place-items: center;
   width: 26px;
@@ -73,8 +73,8 @@
   background: #fff;
   color: #1b1a17;
 }
-.logo img,
-.logo svg {
+.pill-logo img,
+.pill-logo svg {
   width: 16px;
   height: 16px;
 }
