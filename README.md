@@ -46,8 +46,8 @@ tests/e2e/              Playwright smoke tests
 
 ## Design system
 
-Pure black and white (light default, dark toggle). Poppins for headings, Inter for everything else.
-No gradients and no blur shadows: depth comes from borders and a flat, solid offset shadow.
+Warm paper and ink with a few earth tones (light default, dark toggle). Poppins for headings, Inter for everything else.
+No gradients and no blur shadows: depth comes from borders, tinted section bands and a flat, solid offset shadow.
 All colours, type sizes and shadows live in `src/styles/tokens.css`.
 
 ## Pipeline (GitHub Actions)

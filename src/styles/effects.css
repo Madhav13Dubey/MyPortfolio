@@ -22,7 +22,7 @@
     inset: 0 0 auto 0;
     z-index: 60;
     height: 3px;
-    background: var(--ink);
+    background: var(--accent);
     transform: scaleX(0);
     transform-origin: 0 50%;
     animation: grow linear both;

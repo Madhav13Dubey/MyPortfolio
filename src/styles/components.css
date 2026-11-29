@@ -7,7 +7,7 @@
   padding: 13px 24px;
   border: 1px solid var(--ink);
   border-radius: var(--r);
-  background: var(--bg);
+  background: var(--card);
   color: var(--ink);
   font: 600 var(--fs-small) var(--font-body);
   cursor: pointer;
@@ -44,11 +44,11 @@
   margin-left: 6px;
   border: 1px solid var(--ink);
   border-radius: var(--r);
-  background: var(--bg);
+  background: var(--card);
   cursor: pointer;
 }
 .theme-btn:hover {
-  background: var(--bg-2);
+  background: var(--mark);
 }
 .theme-btn .sun {
   display: none;
@@ -65,12 +65,29 @@
   padding: 8px 16px;
   border: 1px solid var(--ink);
   border-radius: 999px;
-  background: var(--bg);
+  background: var(--c-yellow);
+  color: #1b1a17;
   box-shadow: var(--shadow-sm);
   font-size: var(--fs-small);
   font-weight: 500;
   white-space: nowrap;
   transform: rotate(var(--rot, 0deg));
+}
+
+.float-tags li:nth-child(2) {
+  background: var(--c-sage);
+}
+.float-tags li:nth-child(3) {
+  background: var(--c-clay);
+}
+.float-tags li:nth-child(4) {
+  background: var(--c-sky);
+}
+.float-tags li:nth-child(5) {
+  background: var(--c-yellow);
+}
+.float-tags li:nth-child(6) {
+  background: var(--c-sage);
 }
 
 /* ---------- tags ---------- */
@@ -93,7 +110,7 @@
 .card {
   border: 1px solid var(--line);
   border-radius: var(--r);
-  background: var(--bg);
+  background: var(--card);
   transition:
     transform 0.25s,
     box-shadow 0.25s,
@@ -119,7 +136,7 @@
   gap: 4px;
   padding: 4px;
   border-radius: var(--r);
-  background: var(--bg-2);
+  background: var(--sand);
 }
 .tab-list button {
   flex: 1;
@@ -160,9 +177,9 @@
   top: 7px;
   width: 12px;
   height: 12px;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--accent);
   border-radius: 50%;
-  background: var(--bg);
+  background: var(--card);
 }
 .timeline time {
   font-size: var(--fs-micro);
@@ -205,6 +222,7 @@
   padding: 6px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
+  background: var(--bg);
   font-size: var(--fs-small);
   font-weight: 500;
 }
@@ -212,10 +230,9 @@
   width: 18px;
   height: 18px;
   flex: none;
-  filter: grayscale(1);
 }
 [data-theme='dark'] .chip-list img.mono {
-  filter: grayscale(1) invert(1);
+  filter: invert(1);
 }
 
 /* ---------- college projects ---------- */
@@ -234,13 +251,8 @@
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  background: var(--bg-2);
+  background: var(--sand);
   border-bottom: 1px solid var(--line);
-  filter: grayscale(1);
-  transition: filter 0.4s;
-}
-.project:hover img {
-  filter: none;
 }
 .p-body {
   display: flex;
@@ -259,6 +271,8 @@
   font-size: var(--fs-small);
   font-weight: 600;
   text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 
@@ -279,7 +293,8 @@
 }
 .profile-handle {
   font-size: var(--fs-small);
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--accent);
 }
 .profile-desc {
   margin: 6px 0 14px;
@@ -315,7 +330,7 @@
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: var(--r);
-  background: var(--bg);
+  background: var(--card);
   color: var(--ink);
   font: inherit;
   resize: vertical;

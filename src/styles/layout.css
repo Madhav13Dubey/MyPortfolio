@@ -48,15 +48,22 @@
 }
 .links a:not(.btn).active {
   text-decoration: underline;
+  text-decoration-color: var(--accent);
   text-underline-offset: 6px;
   text-decoration-thickness: 2px;
 }
 
 /* ---------- sections ---------- */
 .section {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 104px var(--gutter) 0;
+  padding: 104px max(var(--gutter), calc((100% - var(--max)) / 2));
+}
+.band-sand {
+  background: var(--sand);
+  border-block: 1px solid var(--line);
+}
+.band-mark {
+  background: var(--mark-soft);
+  border-block: 1px solid var(--line);
 }
 .eyebrow {
   display: flex;
@@ -73,7 +80,7 @@
   content: '';
   width: 28px;
   height: 2px;
-  background: var(--ink);
+  background: var(--accent);
 }
 .section > h2 {
   margin-bottom: 44px;
@@ -98,7 +105,7 @@
   margin: 0 auto;
   border: 1px solid var(--ink);
   border-radius: var(--r);
-  box-shadow: var(--shadow);
+  box-shadow: 10px 10px 0 var(--mark);
   overflow: hidden;
 }
 .hero-photo img {
@@ -106,10 +113,30 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 0;
-  filter: grayscale(1);
 }
 .hero h1 {
   margin: 52px 0 18px;
+}
+.scribble {
+  position: relative;
+  display: inline-block;
+}
+.scribble svg {
+  position: absolute;
+  left: 0;
+  bottom: -0.16em;
+  width: 100%;
+  height: 0.3em;
+  overflow: visible;
+  color: var(--accent);
+}
+.doodle {
+  position: absolute;
+  top: -18px;
+  left: calc(50% - 168px);
+  width: 46px;
+  height: 46px;
+  color: var(--accent);
 }
 .hero .lead {
   margin: 0 auto;
@@ -142,7 +169,7 @@
   padding: clamp(28px, 5vw, 52px);
   border: 1px solid var(--ink);
   border-radius: var(--r);
-  background: var(--bg-2);
+  background: var(--card);
   box-shadow: var(--shadow);
 }
 .letter p {
@@ -183,13 +210,13 @@
   transition: border-color 0.2s;
 }
 .contact-list a:hover {
-  border-color: var(--ink);
+  border-color: var(--accent);
 }
 
 /* ---------- footer ---------- */
 .footer {
   max-width: var(--max);
-  margin: 112px auto 0;
+  margin: 0 auto;
   padding: 28px var(--gutter) 40px;
   border-top: 1px solid var(--line);
   display: flex;

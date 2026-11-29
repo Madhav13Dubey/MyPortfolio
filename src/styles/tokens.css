@@ -1,15 +1,29 @@
-/* Design tokens. Pure black and white: no colour, no gradients, no blur shadows.
-   Type: Poppins for headings, Inter for everything else. */
+/* Design tokens. Warm paper + ink, with a few natural earth colours.
+   No gradients, no blur shadows. Type: Poppins for headings, Inter for the rest. */
 :root {
   color-scheme: light;
 
-  /* colour (light) */
-  --bg: #fff;
-  --bg-2: #f4f4f4;
-  --ink: #0a0a0a;
-  --on-ink: #fff;
-  --muted: #5c5c5c;
-  --line: #d6d6d6;
+  /* paper and ink */
+  --bg: #fbf7ef;
+  --sand: #f1e9da;
+  --card: #fff;
+  --ink: #1b1a17;
+  --on-ink: #fbf7ef;
+  --muted: #5e5a52;
+  --line: #d9d0be;
+
+  /* natural accents */
+  --accent: #c0492a; /* terracotta: links, rules, small highlights */
+  --accent-2: #2f5d50; /* forest: progress and done states */
+  --mark: #f6d860; /* highlighter yellow */
+  --mark-soft: #fbefc4;
+  --c-yellow: #f6d860;
+  --c-clay: #efb59b;
+  --c-sage: #b9d4bf;
+  --c-sky: #b8d3e3;
+
+  /* paper grain (SVG noise, not a gradient) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* type */
   --font-head: 'Poppins', 'Inter', system-ui, sans-serif;
@@ -34,10 +48,16 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0a0a0a;
-  --bg-2: #161616;
-  --ink: #fafafa;
-  --on-ink: #0a0a0a;
-  --muted: #a3a3a3;
-  --line: #2e2e2e;
+  --bg: #161512;
+  --sand: #1f1d19;
+  --card: #1d1b17;
+  --ink: #f4efe5;
+  --on-ink: #161512;
+  --muted: #a8a196;
+  --line: #35312b;
+  --accent: #ee8a66;
+  --accent-2: #7fc0a9;
+  --mark: #7a6414;
+  --mark-soft: #2a2514;
+  --grain: none;
 }
