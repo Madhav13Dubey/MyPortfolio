@@ -1,5 +1,15 @@
 /* tablet and below */
 @media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero .lead {
+    margin-inline: auto;
+  }
+  .hero .cta {
+    justify-content: center;
+  }
   .about-grid,
   .contact-grid,
   .feature {

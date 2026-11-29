@@ -89,28 +89,34 @@
 
 /* ---------- hero ---------- */
 .hero {
-  max-width: var(--max);
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 72px var(--gutter) 0;
-  text-align: center;
+  padding: 56px var(--gutter) 24px;
 }
-/* the supplied hero illustration, framed like the other cards */
+/* the illustration sits straight on the page; soft edges hide the paper-colour difference */
 .hero-art {
-  width: min(100%, 780px);
-  margin: 0 auto;
-  border: 1px solid var(--ink);
-  border-radius: var(--r);
-  background: #f7f3eb;
-  box-shadow: 10px 10px 0 var(--mark);
-  overflow: hidden;
+  margin: 0;
 }
 .hero-art img {
   display: block;
   width: 100%;
   height: auto;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
 }
 .hero h1 {
-  margin: 52px 0 18px;
+  margin: 0 0 20px;
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
 }
 .scribble {
   position: relative;
@@ -125,13 +131,9 @@
   overflow: visible;
   color: var(--accent);
 }
-.hero .lead {
-  margin: 0 auto;
-}
 .cta {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 14px;
   margin-top: 32px;
 }
