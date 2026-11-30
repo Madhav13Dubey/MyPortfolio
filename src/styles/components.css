@@ -336,3 +336,32 @@
 .link:hover .arr {
   transform: translateX(5px);
 }
+
+/* framed screenshots with a caption (LeetCode and GitLab activity) */
+.activity {
+  margin: 32px 0 0;
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.activity img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.activity figcaption {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+.activity-img {
+  overflow-x: auto;
+}
+@media (max-width: 720px) {
+  .activity-img img {
+    min-width: 640px;
+  }
+}
