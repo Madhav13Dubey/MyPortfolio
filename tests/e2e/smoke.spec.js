@@ -127,3 +127,11 @@ test('header shows the MD monogram and working social links', async ({ page }) =
   await expect(social.nth(2)).toHaveAttribute('href', /linkedin\.com\/in\/madhav-dubey/);
   await expect(social.nth(3)).toHaveAttribute('href', 'mailto:madhavdubey139@gmail.com');
 });
+
+test('grades count up to their final values and the line is drawn', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#tab-edu').scrollIntoViewIfNeeded();
+  const scores = page.locator('#tab-edu .score');
+  await expect(scores).toHaveText(['CGPA 8.51', '97.6%', '98%']);
+  await expect(page.locator('#tab-edu')).toHaveClass(/seen/);
+});
