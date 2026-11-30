@@ -8,10 +8,12 @@ import { initReveal } from './scripts/reveal.js';
 import { initStack } from './scripts/stack.js';
 import { initTabs } from './scripts/tabs.js';
 import { initTheme } from './scripts/theme.js';
+import { initTimeline } from './scripts/timeline.js';
 
 initNav();
 initReveal();
 initTabs();
+initTimeline();
 initStack();
 initTheme();
 initFlow();

@@ -129,10 +129,22 @@
   padding: 24px 16px 14px;
 }
 .timeline {
+  position: relative;
   display: grid;
   gap: 22px;
   padding-left: 22px;
   border-left: 2px solid var(--line);
+}
+/* the accent line that draws down the timeline (see effects.css) */
+.timeline::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -2px;
+  width: 2px;
+  background: var(--accent);
+  transform-origin: top;
 }
 .timeline li {
   position: relative;
@@ -195,6 +207,10 @@
   object-fit: cover;
   background: var(--sand);
   border-bottom: 1px solid var(--line);
+  transition: transform 0.6s ease;
+}
+.project:hover img {
+  transform: scale(1.06);
 }
 .p-body {
   display: flex;
@@ -309,4 +325,14 @@
   display: inline-block;
   padding: 8px 0;
   color: var(--muted);
+}
+
+/* arrows that nudge forward when their card is hovered */
+.arr {
+  display: inline-block;
+  transition: transform 0.25s;
+}
+.card:hover .arr,
+.link:hover .arr {
+  transform: translateX(5px);
 }

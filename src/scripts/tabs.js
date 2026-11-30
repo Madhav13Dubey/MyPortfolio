@@ -7,7 +7,13 @@ export function initTabs() {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      panel.hidden = !on;
+      if (on) {
+        panel.classList.remove('enter');
+        void panel.offsetWidth; // restart the slide-in
+        panel.classList.add('enter');
+      }
     });
   }
 

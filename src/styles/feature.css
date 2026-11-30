@@ -196,3 +196,34 @@
     transform: scaleX(1);
   }
 }
+
+/* SQL typed out in step 3 of the pipeline */
+.flow li .sql {
+  display: block;
+  min-height: 1.9em;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font:
+    500 0.8rem / 1.6 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+.sql.typing::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
