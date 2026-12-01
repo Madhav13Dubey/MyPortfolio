@@ -178,6 +178,17 @@
   font-weight: 500;
   white-space: nowrap;
   transform: rotate(var(--r, 0deg));
+  cursor: default;
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1),
+    box-shadow 0.25s,
+    background 0.25s;
+}
+.hero-chips li:hover {
+  background: var(--c-yellow);
+  color: #1b1a17;
+  box-shadow: var(--shadow);
+  transform: translateY(-4px) rotate(0deg) scale(1.06);
 }
 .hero-chips li:nth-child(1) {
   --r: -4deg;
