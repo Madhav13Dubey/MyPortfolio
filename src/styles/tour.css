@@ -26,6 +26,15 @@
   min-height: 5.6em;
   font-size: var(--fs-small);
 }
+/* words fill in one after another, like the headline in a landing-page reel */
+.tour-cap .w {
+  opacity: 0.2;
+  transition: opacity 0.45s ease;
+  transition-delay: calc(var(--k) * 40ms);
+}
+.tour-cap.go .w {
+  opacity: 1;
+}
 .tour-ctrl {
   display: flex;
   gap: 8px;
@@ -74,30 +83,97 @@
     scale(calc(0.84 + 0.16 * var(--p)));
   will-change: transform;
 }
+
+/* browser chrome: lights, back/forward, address pill */
+.tour-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.tour-lights {
+  display: flex;
+  gap: 6px;
+}
+.tour-lights i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+}
+.tour-arrows {
+  display: flex;
+  gap: 2px;
+  opacity: 0.55;
+}
+.tour-arrows svg {
+  width: 14px;
+  height: 14px;
+}
+.tour-url {
+  flex: 1;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 2px 12px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--on-ink) 16%, transparent);
+  font-size: var(--fs-micro);
+  text-align: center;
+}
+
+/* the long page: all screens stacked, shifted up one screen at a time */
 .tour-screen {
+  --i: 0;
   position: relative;
+  aspect-ratio: 1600 / 860;
+  overflow: hidden;
+  background: #fff;
+}
+.tour-track {
+  --n: 12;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--i) * -100% / var(--n)));
+  transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.tour-slide {
+  flex: none;
   aspect-ratio: 1600 / 860;
   background: #fff;
 }
-.tour-screen img {
-  position: absolute;
-  inset: 0;
+.tour-slide img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 0.5s,
-    transform 0.5s;
 }
-.tour-screen img.on {
-  opacity: 1;
-  transform: none;
+/* scrollbar that follows the page position */
+.tour-sb {
+  position: absolute;
+  top: 8px;
+  right: 4px;
+  bottom: 8px;
+  width: 5px;
+  border-radius: 3px;
+  background: rgb(0 0 0 / 0.07);
 }
+.tour-sb i {
+  position: absolute;
+  right: 0;
+  left: 0;
+  top: calc(var(--i) / 11 * (100% - 34px));
+  height: 34px;
+  border-radius: 3px;
+  background: rgb(0 0 0 / 0.35);
+  transition: top 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
 .tour-chip {
   position: absolute;
-  right: 14px;
+  right: 18px;
   bottom: 14px;
   padding: 5px 14px;
   border: 1.5px solid var(--ink);
@@ -109,7 +185,7 @@
   opacity: 0;
 }
 .tour-chip.pop {
-  animation: chip-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.35s forwards;
+  animation: chip-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.7s forwards;
 }
 @keyframes chip-pop {
   from {
@@ -135,8 +211,11 @@
   .tour-cap {
     min-height: 0;
   }
+  .tour-arrows {
+    display: none;
+  }
   .tour-chip {
-    right: 8px;
+    right: 14px;
     bottom: 8px;
     padding: 2px 10px;
     font-size: var(--fs-micro);
@@ -145,6 +224,9 @@
 @media (prefers-reduced-motion: reduce) {
   .tour-win {
     transform: none;
+  }
+  .tour-cap .w {
+    opacity: 1;
   }
   .tour-chip {
     opacity: 1;

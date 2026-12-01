@@ -149,7 +149,12 @@ test('selected work tour loads its screens only when near and steps with the con
   await tour.scrollIntoViewIfNeeded();
   await expect(tour.locator('.tour-count')).toHaveText('01 / 12');
   await expect
-    .poll(() => tour.locator('.tour-screen img.on').evaluate((i) => i.naturalWidth))
+    .poll(() =>
+      tour
+        .locator('.tour-slide img')
+        .first()
+        .evaluate((i) => i.naturalWidth),
+    )
     .toBeGreaterThan(10);
 
   await tour.getByRole('button', { name: 'Next screen' }).click();

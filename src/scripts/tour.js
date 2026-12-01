@@ -1,16 +1,20 @@
-// Inline product tour in "Selected work": the real screenshots play inside a browser frame.
-// The frame starts small and tilted and settles flat as it scrolls into view (--p, 0 to 1), then
-// the screens advance on their own. Hover/focus pauses it; there are always manual controls.
-// Reduced motion: no tilt, no auto-play, just the controls.
+// Inline product tour in "Selected work": the real screenshots are stacked like one long web page
+// and scroll up inside a browser frame, one screen at a time, with a moving scrollbar. The
+// caption fills in word by word. The frame starts small and tilted and settles flat as it
+// scrolls into view (--p, 0 to 1). Hover/focus pauses it; there are always manual controls.
+// Reduced motion: no tilt, no auto-play, no scroll animation, just the controls.
 import { SCREENS, loadImage } from './screens.js';
 
-const INTERVAL_MS = 3600;
+const INTERVAL_MS = 4200;
+// 1x1 transparent GIF: keeps the images valid until their real source is loaded
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
 export function initTour() {
   const root = document.getElementById('tour');
   if (!root) return;
   const stage = root.querySelector('.tour-stage');
-  const layers = [...root.querySelectorAll('.tour-screen img')];
+  const screen = root.querySelector('.tour-screen');
+  const track = root.querySelector('.tour-track');
   const chip = root.querySelector('.tour-chip');
   const count = root.querySelector('.tour-count');
   const title = root.querySelector('.tour-title');
@@ -20,11 +24,27 @@ export function initTour() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let i = 0;
-  let front = 0; // which of the two stacked images is currently shown
   let timer = null;
   let visible = false;
   let paused = reduce; // reduced motion never auto-plays
   let hovering = false;
+  let loaded = false;
+
+  // one slide per screenshot; the images get their source only when the tour is near
+  const slides = SCREENS.map((s) => {
+    const slide = document.createElement('div');
+    slide.className = 'tour-slide';
+    const img = document.createElement('img');
+    img.width = 1600;
+    img.height = 860;
+    img.decoding = 'async';
+    img.src = BLANK;
+    img.alt = `${s.title}: ${s.caption}`;
+    slide.append(img);
+    return { slide, img, file: s.file };
+  });
+  track.replaceChildren(...slides.map((x) => x.slide));
+  track.style.setProperty('--n', String(SCREENS.length));
 
   dots.replaceChildren(
     ...SCREENS.map((s, k) => {
@@ -39,33 +59,49 @@ export function initTour() {
     }),
   );
 
-  async function show(n) {
+  // load the current screen first, then the rest in reading order
+  async function loadAll() {
+    if (loaded) return;
+    loaded = true;
+    const order = [...slides.keys()].sort((a, b) => ((a - i + 12) % 12) - ((b - i + 12) % 12));
+    for (const k of order) {
+      const url = await loadImage(slides[k].file);
+      if (url) slides[k].img.src = url;
+    }
+  }
+
+  // split the caption into words so they can fill in one after another
+  function setCaption(text) {
+    cap.replaceChildren(
+      ...text.split(' ').flatMap((word, k) => {
+        const w = document.createElement('span');
+        w.className = 'w';
+        w.style.setProperty('--k', String(k));
+        w.textContent = word;
+        return [w, document.createTextNode(' ')];
+      }),
+    );
+    cap.classList.remove('go');
+    void cap.offsetWidth; // restart the fill-in
+    requestAnimationFrame(() => cap.classList.add('go'));
+  }
+
+  function show(n) {
     i = (n + SCREENS.length) % SCREENS.length;
     const s = SCREENS[i];
+    screen.style.setProperty('--i', String(i));
+    slides.forEach((x, k) => x.slide.setAttribute('aria-hidden', String(k !== i)));
     count.textContent = `${String(i + 1).padStart(2, '0')} / ${SCREENS.length}`;
     title.textContent = s.title;
-    cap.textContent = s.caption;
+    setCaption(s.caption);
     dots
       .querySelectorAll('button')
       .forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
-
-    const url = await loadImage(s.file);
-    if (SCREENS[i] !== s) return; // moved on while loading
-    const next = 1 - front;
-    layers[next].src = url;
-    layers[next].alt = `${s.title}: ${s.caption}`;
-    layers[next].classList.add('on');
-    layers[front].classList.remove('on');
-    front = next;
 
     chip.classList.remove('pop');
     void chip.offsetWidth; // restart the pop animation
     chip.textContent = s.chip;
     chip.classList.add('pop');
-
-    loadImage(SCREENS[(i + 1) % SCREENS.length].file)?.then((u) => {
-      new Image().src = u; // warm the next screen
-    });
   }
 
   const tick = () => show(i + 1);
@@ -142,12 +178,14 @@ export function initTour() {
     update();
   }
 
+  show(0);
+
   // nothing is requested until the tour is close to the screen
   new IntersectionObserver(
     ([e], obs) => {
       if (!e.isIntersecting) return;
       obs.disconnect();
-      show(0);
+      loadAll();
     },
     { rootMargin: '400px 0px' },
   ).observe(root);
