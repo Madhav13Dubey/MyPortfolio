@@ -7,7 +7,7 @@
 // Reduced motion: no tilt, no auto-play, no typing, no scroll animation.
 import { SCREENS, loadImage } from './screens.js';
 
-const HOLD_MS = 4200; // how long a normal screen stays
+const HOLD_MS = 2800; // how long a normal screen stays
 // 1x1 transparent GIF: keeps the images valid until their real source is loaded
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
@@ -23,7 +23,7 @@ const TYPED = {
     ox: 127.5,
     oy: 213,
     zoom: 2.2,
-    ms: 60,
+    ms: 40,
   },
   '07-result': {
     text: 'SELECT asset_id, asset_name, asset_type, asset_info FROM bcbs.asset_master ORDER BY asset_id DESC LIMIT 5;',
@@ -33,12 +33,12 @@ const TYPED = {
     ox: 205,
     oy: 94.5,
     zoom: 3,
-    ms: 24,
+    ms: 16,
   },
 };
-const SCALE_IN_MS = 1200; // wait for the page scroll before zooming
-const TYPE_START_MS = 1900;
-const AFTER_TYPE_MS = 900;
+const SCALE_IN_MS = 700; // wait for the page scroll before zooming
+const TYPE_START_MS = 1200;
+const AFTER_TYPE_MS = 500;
 const SLIDE_W = 1600;
 const SLIDE_H = 860;
 
@@ -174,7 +174,7 @@ export function initTour() {
 
   const holdMs = () => {
     const t = slides[i].typed;
-    return t ? 4100 + t.cfg.text.length * t.cfg.ms : HOLD_MS;
+    return t ? TYPE_START_MS + t.cfg.text.length * t.cfg.ms + AFTER_TYPE_MS + 700 : HOLD_MS;
   };
   function schedule() {
     clearTimeout(advance);
