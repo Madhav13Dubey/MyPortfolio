@@ -135,3 +135,45 @@ test('grades count up to their final values and the line is drawn', async ({ pag
   await expect(scores).toHaveText(['CGPA 8.51', '97.6%', '98%']);
   await expect(page.locator('#tab-edu')).toHaveClass(/seen/);
 });
+
+test('selected work tour loads its screens only when near and steps with the controls', async ({
+  page,
+}) => {
+  const shots = [];
+  page.on('request', (r) => /text2sql\/\d\d-/.test(r.url()) && shots.push(r.url()));
+  await page.goto('/');
+  await page.waitForLoadState('load');
+  expect(shots).toEqual([]); // nothing requested at the top of the page
+
+  const tour = page.locator('#tour');
+  await tour.scrollIntoViewIfNeeded();
+  await expect(tour.locator('.tour-count')).toHaveText('01 / 12');
+  await expect
+    .poll(() =>
+      tour
+        .locator('.tour-slide img')
+        .first()
+        .evaluate((i) => i.naturalWidth),
+    )
+    .toBeGreaterThan(10);
+
+  await tour.getByRole('button', { name: /Show screen 2/ }).click();
+  await expect(tour.locator('.tour-count')).toHaveText('02 / 12');
+  await expect(tour.locator('.tour-title')).toHaveText('Connect your database');
+  await tour.getByRole('button', { name: /Show screen 1:/ }).click();
+  await expect(tour.locator('.tour-count')).toHaveText('01 / 12');
+});
+
+test('the tour has no play, pause or arrow buttons and the query types itself out', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const tour = page.locator('#tour');
+  await expect(
+    tour.getByRole('button', { name: /pause|play|next screen|previous screen/i }),
+  ).toHaveCount(0);
+  await tour.scrollIntoViewIfNeeded();
+  await tour.getByRole('button', { name: /Show screen 10:/ }).click();
+  const typed = tour.locator('.tour-slide').nth(9).locator('.tour-type span').first();
+  await expect(typed).toHaveText('SELECT COUNT(*) FROM bcbs.asset_master;', { timeout: 9000 });
+});

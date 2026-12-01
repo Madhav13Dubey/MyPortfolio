@@ -144,24 +144,88 @@
   gap: clamp(16px, 3vw, 40px);
   max-width: 1280px;
   margin: 0 auto;
-  padding: 56px var(--gutter) 24px;
+  /* the hero fills the first screen on its own; the next section starts below the fold */
+  min-height: calc(100svh - var(--nav-h));
+  align-content: center;
+  padding: 24px var(--gutter) 40px;
 }
-/* the illustration sits straight on the page; soft edges hide the paper-colour difference */
+/* faint dot-paper texture behind the hero */
+#home {
+  position: relative;
+  isolation: isolate;
+}
+#home::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+/* the character sits straight on the page; the thoughts float around it as real text chips */
 .hero-art {
+  position: relative;
   margin: 0;
+  padding: 0 clamp(0px, 4vw, 56px);
 }
 .hero-art img {
   display: block;
-  width: 100%;
+  width: min(100%, 440px);
   height: auto;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
-    linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
-    linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
-  mask-composite: intersect;
+  margin: 0 auto;
+}
+.hero-chips {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-chips li {
+  position: absolute;
+  padding: 8px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  white-space: nowrap;
+  transform: rotate(var(--r, 0deg));
+  cursor: default;
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1),
+    box-shadow 0.25s;
+}
+.hero-chips li:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-4px) rotate(0deg) scale(1.06);
+}
+.hero-chips li:nth-child(1) {
+  --r: -4deg;
+  top: 6%;
+  left: 0;
+}
+.hero-chips li:nth-child(2) {
+  --r: 3deg;
+  top: 40%;
+  left: -2%;
+}
+.hero-chips li:nth-child(3) {
+  --r: 4deg;
+  top: 12%;
+  right: 2%;
+}
+.hero-chips li:nth-child(4) {
+  --r: -3deg;
+  top: 46%;
+  right: -2%;
+}
+.hero-chips li:nth-child(5) {
+  --r: 3deg;
+  bottom: 8%;
+  right: 6%;
 }
 .hero h1 {
   margin: 0 0 20px;
@@ -283,15 +347,4 @@
 }
 .footer a:hover {
   color: var(--ink);
-}
-
-/* dark mode: the cream illustration gets a clean frame instead of faded edges (which would glow) */
-[data-theme='dark'] .hero-art {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-}
-[data-theme='dark'] .hero-art img {
-  -webkit-mask-image: none;
-  mask-image: none;
 }

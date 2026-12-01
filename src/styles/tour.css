@@ -1,0 +1,265 @@
+/* ---------- inline product tour (Selected work) ---------- */
+.tour {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: 56px;
+}
+.tour-kicker {
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.tour-count {
+  color: var(--ink);
+  font: 700 clamp(2.2rem, 5vw, 3.4rem) / 1 var(--font-head);
+  letter-spacing: -0.03em;
+}
+.tour-title {
+  margin: 12px 0 8px;
+}
+.tour-cap {
+  min-height: 5.6em;
+  font-size: var(--fs-small);
+}
+/* words fill in one after another, like the headline in a landing-page reel */
+.tour-cap .w {
+  opacity: 0.2;
+  transition: opacity 0.45s ease;
+  transition-delay: calc(var(--k) * 25ms);
+}
+.tour-cap.go .w {
+  opacity: 1;
+}
+.tour-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 22px;
+}
+.tour-dots button {
+  width: 22px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--line);
+  cursor: pointer;
+  transition:
+    width 0.3s,
+    background 0.3s;
+}
+.tour-dots button:hover {
+  background: var(--muted);
+}
+.tour-dots button[aria-current='true'] {
+  width: 34px;
+  background: var(--ink);
+}
+
+/* the window starts small and tilted and settles flat as --p goes 0 to 1 (set by tour.js) */
+.tour-stage {
+  --p: 1;
+  position: relative;
+  perspective: 1200px;
+}
+.tour-win {
+  position: relative;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r);
+  background: #fff;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transform-origin: 50% 100%;
+  transform: translateY(calc((1 - var(--p)) * 48px)) rotateX(calc((1 - var(--p)) * 26deg))
+    scale(calc(0.84 + 0.16 * var(--p)));
+  will-change: transform;
+}
+
+/* browser chrome: lights, back/forward, address pill */
+.tour-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.tour-lights {
+  display: flex;
+  gap: 6px;
+}
+.tour-lights i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+}
+.tour-arrows {
+  display: flex;
+  gap: 2px;
+  opacity: 0.55;
+}
+.tour-arrows svg {
+  width: 14px;
+  height: 14px;
+}
+.tour-url {
+  flex: 1;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 2px 12px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--on-ink) 16%, transparent);
+  font-size: var(--fs-micro);
+  text-align: center;
+}
+
+/* the long page: all screens stacked, shifted up one screen at a time */
+.tour-screen {
+  --i: 0;
+  position: relative;
+  aspect-ratio: 1600 / 860;
+  overflow: hidden;
+  background: #fff;
+}
+.tour-track {
+  --n: 12;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--i) * -100% / var(--n)));
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.tour-slide {
+  position: relative;
+  flex: none;
+  aspect-ratio: 1600 / 860;
+  background: #fff;
+  container-type: inline-size; /* lets the typed query size itself in cqw */
+}
+/* the typed query sits exactly over the static one in the screenshot */
+.tour-type {
+  position: absolute;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  background: #fff;
+  color: #4b4f58;
+  font-family: 'Courier New', Courier, monospace;
+  line-height: 1;
+  white-space: pre;
+  transform-origin: left center;
+  transition:
+    transform 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+    box-shadow 0.55s;
+}
+/* while typing, the query is enlarged as crisp text over the (unscaled) screenshot */
+.tour-slide.lens .tour-type {
+  transform: scale(var(--lens, 2));
+  box-shadow:
+    0 0 0 1px #1b1a17,
+    4px 4px 0 1px #1b1a17;
+}
+.tour-slide.typing .tour-type {
+  display: flex;
+}
+.tour-type i {
+  width: 0.12em;
+  height: 1.15em;
+  margin-left: 1px;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+.tour-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* scrollbar that follows the page position */
+.tour-sb {
+  position: absolute;
+  top: 8px;
+  right: 4px;
+  bottom: 8px;
+  width: 5px;
+  border-radius: 3px;
+  background: rgb(0 0 0 / 0.07);
+}
+.tour-sb i {
+  position: absolute;
+  right: 0;
+  left: 0;
+  top: calc(var(--i) / 11 * (100% - 34px));
+  height: 34px;
+  border-radius: 3px;
+  background: rgb(0 0 0 / 0.35);
+  transition: top 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.tour-chip {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  padding: 5px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--c-yellow);
+  color: #1b1a17;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  opacity: 0;
+}
+.tour-chip.pop {
+  animation: chip-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.45s forwards;
+}
+@keyframes chip-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .tour {
+    grid-template-columns: 1fr;
+  }
+  .tour-stage {
+    order: -1;
+  }
+  .tour-win {
+    transform: none;
+  }
+  .tour-cap {
+    min-height: 0;
+  }
+  .tour-arrows {
+    display: none;
+  }
+  .tour-chip {
+    right: 14px;
+    bottom: 8px;
+    padding: 2px 10px;
+    font-size: var(--fs-micro);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-win {
+    transform: none;
+  }
+  .tour-cap .w {
+    opacity: 1;
+  }
+  .tour-chip {
+    opacity: 1;
+  }
+}

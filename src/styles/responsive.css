@@ -4,6 +4,24 @@
     grid-template-columns: 1fr;
     text-align: center;
   }
+  .hero-art {
+    padding: 0;
+  }
+  .hero-art img {
+    width: min(100%, 340px);
+  }
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 14px;
+  }
+  .hero-chips li {
+    position: static;
+    padding: 5px 12px;
+    transform: none;
+  }
   .hero .lead {
     margin-inline: auto;
   }

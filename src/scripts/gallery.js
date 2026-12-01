@@ -1,9 +1,6 @@
 // Project viewer: a modal that opens only on request (system architecture, or the 12-screen tour).
 // Images are loaded lazily from src/assets/images/text2sql/ the moment a slide is shown.
-const urls = import.meta.glob('/src/assets/images/text2sql/**/*.webp', {
-  query: '?url',
-  import: 'default',
-});
+import { SCREENS, loadImage } from './screens.js';
 
 const ARCH = [
   {
@@ -14,64 +11,7 @@ const ARCH = [
   },
 ];
 
-const TOUR = [
-  [
-    '01-landing',
-    'Landing',
-    'SQLMind opens with a clear empty state: connect a database, then just ask.',
-  ],
-  [
-    '02-connect',
-    'Connect your database',
-    'Host, port, schema and a read-only user. Only table metadata is read, never the rows.',
-  ],
-  [
-    '03-schema',
-    'Schema discovery',
-    'Tables and columns are scanned to build the SQL context the model works from.',
-  ],
-  ['04-ready', 'Setup complete', 'Start querying straight away, or browse the discovered catalog.'],
-  [
-    '05-pipeline-idle',
-    'Ready to query',
-    'Suggested prompts, plus a live tracker for every pipeline stage from guardrails to execution.',
-  ],
-  [
-    '06-pipeline-running',
-    'Pipeline in action',
-    'Each stage lights up as the question moves through guardrails, retrieval, prompting, generation and validation.',
-  ],
-  [
-    '07-result',
-    'SQL and insights',
-    'The generated SQL, an AI summary of the result and the raw response, with CSV export. (Sensitive data blurred.)',
-  ],
-  [
-    '08-history',
-    'Query history',
-    'Every question is logged, searchable and filterable by source database.',
-  ],
-  [
-    '09-databases',
-    'Database connections',
-    'Manage connections and see which one is active. (Connection details blurred.)',
-  ],
-  [
-    '10-count',
-    'Aggregate questions',
-    'Plain-English questions become precise queries, like counting the assets in a table.',
-  ],
-  [
-    '11-guardrail-offtopic',
-    'Guardrail: off-topic',
-    'Questions unrelated to the data are rejected before any SQL is generated.',
-  ],
-  [
-    '12-guardrail-delete',
-    'Guardrail: unsafe SQL',
-    'Destructive requests are blocked: "Unauthorized SQL keywords detected."',
-  ],
-].map(([file, title, caption]) => ({ file, title, caption }));
+const TOUR = SCREENS;
 
 const DECK = [
   [
@@ -170,7 +110,7 @@ export function initGallery() {
   let mode = 'arch';
   let isTour = false;
 
-  const load = (file) => urls[`/src/assets/images/text2sql/${file}.webp`]?.();
+  const load = loadImage;
 
   async function show(n) {
     i = (n + slides.length) % slides.length;
