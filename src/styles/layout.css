@@ -144,7 +144,10 @@
   gap: clamp(16px, 3vw, 40px);
   max-width: 1280px;
   margin: 0 auto;
-  padding: 56px var(--gutter) 24px;
+  /* the hero fills the first screen on its own; the next section starts below the fold */
+  min-height: calc(100svh - var(--nav-h));
+  align-content: center;
+  padding: 24px var(--gutter) 40px;
 }
 /* the illustration sits straight on the page; soft edges hide the paper-colour difference */
 .hero-art {

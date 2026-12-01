@@ -39,6 +39,7 @@
   /* shape */
   --r: 8px;
   --max: 1120px;
+  --nav-h: 69px; /* sticky header height, used to make the hero fill the first screen */
   --gutter: clamp(20px, 5vw, 40px);
 
   /* the only shadow in the system: flat, solid, offset */
