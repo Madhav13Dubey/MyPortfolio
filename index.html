@@ -53,6 +53,13 @@
     <script>
       document.documentElement.classList.add('js');
       try {
+        if (
+          sessionStorage.getItem('welcomed') ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches
+        )
+          document.documentElement.classList.add('welcomed');
+      } catch (e) {}
+      try {
         document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
       } catch (e) {
         document.documentElement.dataset.theme = 'light';
@@ -60,6 +67,16 @@
     </script>
   </head>
   <body>
+    <div class="splash" id="splash" aria-hidden="true">
+      <img
+        src="/src/assets/images/profile/welcome.webp"
+        alt=""
+        width="900"
+        height="672"
+        fetchpriority="high"
+      />
+      <div class="splash-bar"><i></i></div>
+    </div>
     <a class="skip" href="#main">Skip to content</a>
     <div class="progress" aria-hidden="true"></div>
 
@@ -274,6 +291,24 @@
           </div>
         </div>
       </section>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>JavaScript</span>
+          <span>Java</span>
+          <span>Python</span>
+          <span>PostgreSQL</span>
+          <span>Spring Boot</span>
+          <span>Machine Learning</span>
+          <span>System design</span>
+          <span>JavaScript</span>
+          <span>Java</span>
+          <span>Python</span>
+          <span>PostgreSQL</span>
+          <span>Spring Boot</span>
+          <span>Machine Learning</span>
+          <span>System design</span>
+        </div>
+      </div>
 
       <!-- ABOUT -->
       <section class="section" id="about">

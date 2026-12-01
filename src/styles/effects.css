@@ -150,3 +150,49 @@
     transform: none !important;
   }
 }
+
+/* ---------- welcome screen ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: #f7f4ed; /* matches the picture's own paper colour, in both themes */
+  cursor: pointer;
+  transition: opacity 0.5s ease;
+}
+.js:not(.welcomed) .splash {
+  display: grid;
+}
+.splash.out {
+  opacity: 0;
+  pointer-events: none;
+}
+.splash img {
+  width: min(86vw, 560px);
+  height: auto;
+  animation: pop 0.8s ease both;
+}
+.splash-bar {
+  width: 180px;
+  height: 4px;
+  border-radius: 2px;
+  background: #e3dccb;
+  overflow: hidden;
+}
+.splash-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  animation: fill 2.4s ease-out both;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}

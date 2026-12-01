@@ -149,6 +149,21 @@
   align-content: center;
   padding: 24px var(--gutter) 40px;
 }
+/* faint dot-paper texture behind the hero */
+#home {
+  position: relative;
+  isolation: isolate;
+}
+#home::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
 /* the character sits straight on the page; the thoughts float around it as real text chips */
 .hero-art {
   position: relative;
@@ -332,4 +347,40 @@
 }
 .footer a:hover {
   color: var(--ink);
+}
+
+/* tech marquee under the hero: slow loop, paused on hover, still for reduced motion */
+.marquee {
+  overflow: hidden;
+  border-block: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: var(--fs-small);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee span {
+  padding: 10px 28px;
+  white-space: nowrap;
+}
+.marquee span::after {
+  content: '•';
+  margin-left: 56px;
+  opacity: 0.5;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
 }
