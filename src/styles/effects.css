@@ -65,6 +65,21 @@
 .js .hero-art {
   animation: pop 0.9s ease 0.1s both;
 }
+.js .hero-chips li {
+  animation: pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.5s + var(--n, 0) * 0.12s) both;
+}
+.js .hero-chips li:nth-child(2) {
+  --n: 1;
+}
+.js .hero-chips li:nth-child(3) {
+  --n: 2;
+}
+.js .hero-chips li:nth-child(4) {
+  --n: 3;
+}
+.js .hero-chips li:nth-child(5) {
+  --n: 4;
+}
 .js .scribble path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
