@@ -8,6 +8,7 @@ import { initReveal } from './scripts/reveal.js';
 import { initStack } from './scripts/stack.js';
 import { initTabs } from './scripts/tabs.js';
 import { initTheme } from './scripts/theme.js';
+import { initTour } from './scripts/tour.js';
 import { initTimeline } from './scripts/timeline.js';
 
 initNav();
@@ -17,6 +18,7 @@ initTimeline();
 initStack();
 initTheme();
 initFlow();
+initTour();
 initGallery();
 initContactForm(FORM_ENDPOINT);
 document.getElementById('year').textContent = new Date().getFullYear();
