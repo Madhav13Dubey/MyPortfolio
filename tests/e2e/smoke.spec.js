@@ -157,9 +157,23 @@ test('selected work tour loads its screens only when near and steps with the con
     )
     .toBeGreaterThan(10);
 
-  await tour.getByRole('button', { name: 'Next screen' }).click();
+  await tour.getByRole('button', { name: /Show screen 2/ }).click();
   await expect(tour.locator('.tour-count')).toHaveText('02 / 12');
   await expect(tour.locator('.tour-title')).toHaveText('Connect your database');
-  await tour.getByRole('button', { name: 'Previous screen' }).click();
+  await tour.getByRole('button', { name: /Show screen 1:/ }).click();
   await expect(tour.locator('.tour-count')).toHaveText('01 / 12');
+});
+
+test('the tour has no play, pause or arrow buttons and the query types itself out', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const tour = page.locator('#tour');
+  await expect(
+    tour.getByRole('button', { name: /pause|play|next screen|previous screen/i }),
+  ).toHaveCount(0);
+  await tour.scrollIntoViewIfNeeded();
+  await tour.getByRole('button', { name: /Show screen 10:/ }).click();
+  const typed = tour.locator('.tour-slide').nth(9).locator('.tour-type span').first();
+  await expect(typed).toHaveText('SELECT COUNT(*) FROM bcbs.asset_master;', { timeout: 9000 });
 });

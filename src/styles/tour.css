@@ -35,15 +35,11 @@
 .tour-cap.go .w {
   opacity: 1;
 }
-.tour-ctrl {
-  display: flex;
-  gap: 8px;
-  margin: 18px 0 16px;
-}
 .tour-dots {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin-top: 22px;
 }
 .tour-dots button {
   width: 22px;
@@ -140,9 +136,39 @@
   transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1);
 }
 .tour-slide {
+  position: relative;
   flex: none;
   aspect-ratio: 1600 / 860;
   background: #fff;
+  container-type: inline-size; /* lets the typed query size itself in cqw */
+  transform-origin: var(--ox, 50%) var(--oy, 50%);
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+/* camera zoom into the query box while it is typed */
+.tour-slide.zoom {
+  z-index: 2;
+  transform: scale(var(--zoom, 2));
+}
+/* the typed query sits exactly over the static one in the screenshot */
+.tour-type {
+  position: absolute;
+  display: none;
+  align-items: center;
+  background: #fff;
+  color: #4b4f58;
+  font-family: 'Courier New', Courier, monospace;
+  line-height: 1;
+  white-space: pre;
+}
+.tour-slide.typing .tour-type {
+  display: flex;
+}
+.tour-type i {
+  width: 0.12em;
+  height: 1.15em;
+  margin-left: 1px;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
 }
 .tour-slide img {
   display: block;
