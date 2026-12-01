@@ -141,17 +141,11 @@
   aspect-ratio: 1600 / 860;
   background: #fff;
   container-type: inline-size; /* lets the typed query size itself in cqw */
-  transform-origin: var(--ox, 50%) var(--oy, 50%);
-  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
-}
-/* camera zoom into the query box while it is typed */
-.tour-slide.zoom {
-  z-index: 2;
-  transform: scale(var(--zoom, 2));
 }
 /* the typed query sits exactly over the static one in the screenshot */
 .tour-type {
   position: absolute;
+  z-index: 3;
   display: none;
   align-items: center;
   background: #fff;
@@ -159,6 +153,17 @@
   font-family: 'Courier New', Courier, monospace;
   line-height: 1;
   white-space: pre;
+  transform-origin: left center;
+  transition:
+    transform 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+    box-shadow 0.55s;
+}
+/* while typing, the query is enlarged as crisp text over the (unscaled) screenshot */
+.tour-slide.lens .tour-type {
+  transform: scale(var(--lens, 2));
+  box-shadow:
+    0 0 0 1px #1b1a17,
+    4px 4px 0 1px #1b1a17;
 }
 .tour-slide.typing .tour-type {
   display: flex;

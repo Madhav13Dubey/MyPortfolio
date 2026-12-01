@@ -1,7 +1,8 @@
 // Inline product tour in "Selected work": the real screenshots are stacked like one long web page
 // and scroll up inside a browser frame, one screen at a time, with a moving scrollbar. The
-// caption fills in word by word. On screens that show a SQL query the camera zooms into the query
-// box and the query is typed out live, as if someone were typing it. The frame starts small and
+// caption fills in word by word. On screens that show a SQL query, the query is typed out live,
+// as if someone were typing it, in an enlarged "lens" over the screenshot. The screenshot itself is
+// never scaled up, so it stays sharp. The frame starts small and
 // tilted and settles flat as it scrolls into view (--p, 0 to 1).
 // Hovering pauses the auto-play; the progress bars jump to any screen.
 // Reduced motion: no tilt, no auto-play, no typing, no scroll animation.
@@ -13,16 +14,14 @@ const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
 
 // Screens whose SQL is typed out. Coordinates are in the screenshot's own 1600-wide pixel space
 // (already including the letterbox offset inside the 1600x860 slide): `box` covers the static
-// query, `ox`/`oy` is where the camera zooms to, `zoom` how far, `ms` the delay per character.
+// query, `lens` is how much the typed text is enlarged, `ms` the delay per character.
 const TYPED = {
   '10-count': {
     text: 'SELECT COUNT(*) FROM bcbs.asset_master;',
     box: { x: 118, y: 199, w: 380, h: 28 },
     pad: 9.5,
     fs: 13.4,
-    ox: 127.5,
-    oy: 213,
-    zoom: 2.2,
+    lens: 2,
     ms: 40,
   },
   '07-result': {
@@ -30,13 +29,11 @@ const TYPED = {
     box: { x: 198, y: 83, w: 530, h: 23 },
     pad: 7,
     fs: 7.8,
-    ox: 205,
-    oy: 94.5,
-    zoom: 3,
+    lens: 2.6,
     ms: 16,
   },
 };
-const SCALE_IN_MS = 700; // wait for the page scroll before zooming
+const SCALE_IN_MS = 700; // wait for the page scroll before enlarging the lens
 const TYPE_START_MS = 1200;
 const AFTER_TYPE_MS = 500;
 const SLIDE_W = 1600;
@@ -60,7 +57,7 @@ export function initTour() {
   let hovering = false;
   let loaded = false;
   let advance = null; // timer for the next screen
-  let typingTimers = []; // timers for the zoom + typing on the current screen
+  let typingTimers = []; // timers for the lens + typing on the current screen
   let typeInterval = null;
 
   // one slide per screenshot; images get their source only when the tour is near
@@ -94,9 +91,7 @@ export function initTour() {
       const caret = document.createElement('i');
       t.append(text, caret);
       slide.append(t);
-      slide.style.setProperty('--ox', pct(cfg.ox, SLIDE_W));
-      slide.style.setProperty('--oy', pct(cfg.oy, SLIDE_H));
-      slide.style.setProperty('--zoom', String(cfg.zoom));
+      t.style.setProperty('--lens', String(cfg.lens));
       typed = { cfg, text };
     }
     return { slide, img, file: s.file, typed };
@@ -148,15 +143,15 @@ export function initTour() {
     typingTimers.forEach(clearTimeout);
     typingTimers = [];
     clearInterval(typeInterval);
-    slides.forEach((x) => x.slide.classList.remove('zoom', 'typing'));
+    slides.forEach((x) => x.slide.classList.remove('lens', 'typing'));
   }
 
-  // zoom in on the query, type it out, zoom back out
+  // enlarge the query lens, type it out, shrink it back
   function startTyping(item) {
     const { cfg, text } = item.typed;
     text.textContent = '';
     typingTimers.push(
-      setTimeout(() => item.slide.classList.add('zoom'), SCALE_IN_MS),
+      setTimeout(() => item.slide.classList.add('lens'), SCALE_IN_MS),
       setTimeout(() => {
         item.slide.classList.add('typing');
         let n = 0;
@@ -165,7 +160,7 @@ export function initTour() {
           text.textContent = cfg.text.slice(0, n);
           if (n >= cfg.text.length) {
             clearInterval(typeInterval);
-            typingTimers.push(setTimeout(() => item.slide.classList.remove('zoom'), AFTER_TYPE_MS));
+            typingTimers.push(setTimeout(() => item.slide.classList.remove('lens'), AFTER_TYPE_MS));
           }
         }, cfg.ms);
       }, TYPE_START_MS),
