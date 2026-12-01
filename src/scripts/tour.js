@@ -7,7 +7,7 @@
 // Reduced motion: no tilt, no auto-play, no typing, no scroll animation.
 import { SCREENS, loadImage } from './screens.js';
 
-const HOLD_MS = 2800; // how long a normal screen stays
+const HOLD_MS = 1200; // how long a normal screen stays
 // 1x1 transparent GIF: keeps the images valid until their real source is loaded
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
