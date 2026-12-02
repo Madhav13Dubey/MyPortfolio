@@ -1,4 +1,4 @@
-// Blocks debug leftovers, obvious secrets and the unmasked phone number from reaching main.
+// Blocks debug leftovers and obvious secrets from reaching main.
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -8,7 +8,6 @@ const rules = [
   [/\b(ghp|gho|github_pat)_[A-Za-z0-9_]{20,}/, 'GitHub token'],
   [/\bAKIA[0-9A-Z]{16}\b/, 'AWS access key'],
   [/\bxox[abp]-[A-Za-z0-9-]{10,}/, 'Slack token'],
-  [/6006\s?9?0?1010/, 'unmasked phone number (use 6006XXXXXX)'],
 ];
 
 function walk(dir) {

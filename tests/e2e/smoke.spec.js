@@ -22,9 +22,9 @@ test('experience tab shows the Truvis roles', async ({ page }) => {
   await expect(page.getByText('Software Development Engineer I', { exact: true })).toBeVisible();
 });
 
-test('phone number is masked and no tel: link exists', async ({ page }) => {
+test('phone number is shown, copyable, and not a tel: link', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText('6006XXXXXX')).toBeAttached();
+  await expect(page.locator('[data-copy="+91 6006901010"]')).toBeAttached();
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
 });
 

@@ -89,5 +89,5 @@ Set `SITE_URL` (canonical / Open Graph URL) and `VITE_FORM_ENDPOINT` in Vercel's
 
 ## Privacy
 
-The phone number is intentionally masked (`6006XXXXXX`); `npm run hygiene:check` fails if the real
-number is ever committed.
+The phone number is shown on the contact section on purpose (it copies to the clipboard on click and is
+not a `tel:` link). `npm run hygiene:check` still blocks debug leftovers and secrets.
