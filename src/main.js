@@ -1,5 +1,6 @@
 // App entry: wires every behaviour module. Styles are loaded from index.html (src/styles/main.css).
 import { FORM_ENDPOINT } from './scripts/config.js';
+import { initContactCopy } from './scripts/contact-copy.js';
 import { initContactForm } from './scripts/contact-form.js';
 import { initFlow } from './scripts/flow.js';
 import { initGallery } from './scripts/gallery.js';
@@ -27,5 +28,6 @@ initTheme();
 initFlow();
 initTour();
 initGallery();
+initContactCopy();
 initContactForm(FORM_ENDPOINT);
 document.getElementById('year').textContent = new Date().getFullYear();

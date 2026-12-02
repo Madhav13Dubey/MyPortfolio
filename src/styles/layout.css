@@ -330,20 +330,94 @@
 .contact-list {
   margin-top: 28px;
   display: grid;
-  gap: 4px;
+  gap: 10px;
+  max-width: 400px;
+  padding: 0;
+  list-style: none;
 }
-.contact-list a {
-  display: inline-block;
-  padding: 8px 0;
+.c-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
   font-weight: 500;
-  border-bottom: 1px solid var(--line);
-  transition: border-color 0.2s;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1),
+    border-color 0.2s,
+    box-shadow 0.25s;
 }
-.contact-list a:hover {
+.c-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.3s;
+}
+.c-ic svg {
+  width: 17px;
+  height: 17px;
+}
+.c-hint {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--fs-micro);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.c-row:hover,
+.c-row:focus-visible {
   border-color: var(--accent);
+  box-shadow: 4px 4px 0 var(--accent);
+  transform: translateX(6px);
 }
-
-/* ---------- footer ---------- */
+.c-row:hover .c-ic,
+.c-row:focus-visible .c-ic {
+  background: var(--accent);
+  color: var(--bg);
+  transform: rotate(-8deg) scale(1.08);
+}
+.c-row:hover .c-hint,
+.c-row:focus-visible .c-hint,
+.c-row.done .c-hint {
+  opacity: 1;
+  transform: none;
+}
+.c-row.done .c-hint {
+  color: var(--accent-2);
+}
+/* touch screens have no hover: keep the hint visible */
+@media (hover: none) {
+  .c-hint {
+    opacity: 0.8;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-row:hover,
+  .c-row:focus-visible,
+  .c-row:hover .c-ic,
+  .c-row:focus-visible .c-ic {
+    transform: none;
+  }
+}
 .footer {
   max-width: var(--max);
   margin: 0 auto;

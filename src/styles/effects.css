@@ -154,6 +154,20 @@
   }
 }
 
+/* ---------- contact rows rise in one after another once the section arrives ---------- */
+.js .in .contact-list li {
+  animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.25s + var(--i, 0) * 0.1s) backwards;
+}
+.js .in .contact-list li:nth-child(2) {
+  --i: 1;
+}
+.js .in .contact-list li:nth-child(3) {
+  --i: 2;
+}
+.js .in .contact-list li:nth-child(4) {
+  --i: 3;
+}
+
 /* ---------- welcome screen ---------- */
 .splash {
   position: fixed;
