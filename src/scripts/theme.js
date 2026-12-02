@@ -1,6 +1,6 @@
-// Light/dark theme. The initial theme is set by an inline script in index.html (no flash);
+// Light/dark theme (dark by default). The initial theme is set by an inline script in index.html (no flash);
 // this wires the toggle button and remembers the choice in localStorage.
-const KEY = 'theme';
+const KEY = 'theme-pref'; // new key: everyone starts in dark, then keeps their own choice
 
 export function initTheme() {
   const root = document.documentElement;

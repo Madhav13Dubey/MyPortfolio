@@ -60,9 +60,9 @@
           document.documentElement.classList.add('welcomed');
       } catch (e) {}
       try {
-        document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+        document.documentElement.dataset.theme = localStorage.getItem('theme-pref') || 'dark';
       } catch (e) {
-        document.documentElement.dataset.theme = 'light';
+        document.documentElement.dataset.theme = 'dark';
       }
     </script>
   </head>
@@ -283,12 +283,6 @@
               </svg>
             </span>
           </h1>
-          <div class="type-dots" aria-hidden="true">
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-          </div>
           <!-- prettier-ignore -->
           <p class="lead">Software Engineer I at <strong>Truvis.ai</strong>. Turning complex logic into clean code, one problem at a time.</p>
           <div class="cta">

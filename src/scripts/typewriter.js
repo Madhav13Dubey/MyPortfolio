@@ -4,7 +4,8 @@
 const LINES = [
   "Hey, I'm Madhav Dubey.",
   'From Jammu & Kashmir - The City of Temples',
-  'BIT Mesra Alumnus | SDE 1 @ Truvis.ai',
+  'BIT Mesra Alumnus',
+  'SDE 1 @ Truvis.ai',
   'Technology and Coding Enthusiast',
 ];
 const NAME = 'Madhav Dubey.'; // gets the hand-drawn underline once the first line is complete
@@ -17,12 +18,10 @@ const SCRIBBLE =
 
 export function initTypewriter() {
   const h1 = document.querySelector('.hero-text h1');
-  const dots = [...document.querySelectorAll('.type-dots i')];
   if (!h1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   h1.setAttribute('aria-label', LINES[0]);
   h1.classList.add('typing');
-  h1.closest('.hero-text').classList.add('typing');
   const stage = document.createElement('span');
   stage.setAttribute('aria-hidden', 'true');
   h1.replaceChildren(stage);
@@ -37,7 +36,6 @@ export function initTypewriter() {
       }</span>`;
     }
     stage.innerHTML = `${html}<i class="caret"></i>`;
-    dots.forEach((d, k) => d.classList.toggle('on', k === line));
   }
 
   let line = 0;

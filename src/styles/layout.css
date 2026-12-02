@@ -242,27 +242,6 @@
   vertical-align: -0.06em;
   animation: blink 1s steps(1) infinite;
 }
-.type-dots {
-  display: none;
-  gap: 6px;
-  margin: -4px 0 18px;
-}
-.hero-text.typing .type-dots {
-  display: flex;
-}
-.type-dots i {
-  width: 22px;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--line);
-  transition:
-    width 0.3s,
-    background 0.3s;
-}
-.type-dots i.on {
-  width: 34px;
-  background: var(--ink);
-}
 .scribble {
   position: relative;
   display: inline-block;
