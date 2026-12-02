@@ -149,20 +149,16 @@
   align-content: center;
   padding: 24px var(--gutter) 40px;
 }
-/* faint dot-paper texture behind the hero */
+/* the network background is drawn by network.js; it sits behind the hero content */
 #home {
   position: relative;
   isolation: isolate;
 }
-#home::before {
-  content: '';
+.net-canvas {
   position: absolute;
-  inset: 0 calc(50% - 50vw);
+  top: 0;
   z-index: -1;
-  background-image: radial-gradient(var(--line) 1px, transparent 1px);
-  background-size: 18px 18px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
-  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  pointer-events: none;
 }
 /* the character sits straight on the page; the thoughts float around it as real text chips */
 .hero-art {
