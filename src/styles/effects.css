@@ -80,6 +80,9 @@
 .js .hero-chips li:nth-child(5) {
   --n: 4;
 }
+.js .typing .scribble path {
+  animation-delay: 0s;
+}
 .js .scribble path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;

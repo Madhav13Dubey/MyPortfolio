@@ -8,6 +8,7 @@ import { initNetwork } from './scripts/network.js';
 import { initReveal } from './scripts/reveal.js';
 import { initSplash } from './scripts/splash.js';
 import { initStack } from './scripts/stack.js';
+import { initTypewriter } from './scripts/typewriter.js';
 import { initTabs } from './scripts/tabs.js';
 import { initTheme } from './scripts/theme.js';
 import { initTour } from './scripts/tour.js';
@@ -15,6 +16,7 @@ import { initTimeline } from './scripts/timeline.js';
 
 initSplash();
 initNav();
+initTypewriter();
 initNetwork('home', '.hero-text, .hero-art img, .hero-chips li');
 initNetwork('contact', '.eyebrow, h2, .lead, .contact-list, .form');
 initReveal();

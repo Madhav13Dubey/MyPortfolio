@@ -228,6 +228,41 @@
   margin: 0 0 20px;
   font-size: clamp(2.4rem, 4.4vw, 3.8rem);
 }
+/* typewriter heading: fixed height for three lines so nothing below jumps while it types */
+.hero h1.typing {
+  min-height: calc(3 * 1.12em);
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+}
+.caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.85em;
+  margin-left: 0.06em;
+  background: currentColor;
+  vertical-align: -0.06em;
+  animation: blink 1s steps(1) infinite;
+}
+.type-dots {
+  display: none;
+  gap: 6px;
+  margin: -4px 0 18px;
+}
+.hero-text.typing .type-dots {
+  display: flex;
+}
+.type-dots i {
+  width: 22px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  transition:
+    width 0.3s,
+    background 0.3s;
+}
+.type-dots i.on {
+  width: 34px;
+  background: var(--ink);
+}
 .scribble {
   position: relative;
   display: inline-block;
