@@ -15,7 +15,8 @@ import { initTimeline } from './scripts/timeline.js';
 
 initSplash();
 initNav();
-initNetwork();
+initNetwork('home', '.hero-text, .hero-art img, .hero-chips li');
+initNetwork('contact', '.eyebrow, h2, .lead, .contact-list, .form');
 initReveal();
 initTabs();
 initTimeline();

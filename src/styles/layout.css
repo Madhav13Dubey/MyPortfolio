@@ -150,7 +150,8 @@
   padding: 24px var(--gutter) 40px;
 }
 /* the network background is drawn by network.js; it sits behind the hero content */
-#home {
+#home,
+#contact {
   position: relative;
   isolation: isolate;
 }

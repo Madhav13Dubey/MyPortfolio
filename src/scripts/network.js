@@ -1,6 +1,6 @@
-// Hero background: a still network of small nodes. Nothing moves until the pointer enters the hero;
+// Background for the hero and the contact section: a still network of small nodes. Nothing moves until the pointer enters the hero;
 // then the field tilts in 3D toward it and nearby nodes come forward, take the palette colours and
-// link up. Nodes fade out behind the hero text, the character and the chips so they stay readable.
+// link up. Nodes fade out behind the content named in `protect` so it stays readable.
 // Touch screens and reduced motion get one still, faint drawing.
 const PALETTE = [
   [192, 73, 42], // terracotta
@@ -25,8 +25,8 @@ function rng(seed) {
   };
 }
 
-export function initNetwork() {
-  const hero = document.getElementById('home');
+export function initNetwork(hostId, protect) {
+  const hero = document.getElementById(hostId);
   if (!hero) return;
   const canvas = document.createElement('canvas');
   canvas.className = 'net-canvas';
@@ -73,7 +73,7 @@ export function initNetwork() {
   function readZones() {
     const o = canvas.getBoundingClientRect();
     const pad = 14;
-    zones = [...hero.querySelectorAll('.hero-text, .hero-art img, .hero-chips li')].map((el) => {
+    zones = [...hero.querySelectorAll(protect)].map((el) => {
       const r = el.getBoundingClientRect();
       return {
         l: r.left - o.left - pad,
@@ -168,6 +168,8 @@ export function initNetwork() {
     draw();
   };
   setup();
+  // content that fades in on scroll moves a little, so measure again once it has arrived
+  new IntersectionObserver(([e]) => e.isIntersecting && setTimeout(setup, 1000)).observe(hero);
   addEventListener('load', setup);
   addEventListener('resize', setup);
   document.fonts?.ready.then(setup);
