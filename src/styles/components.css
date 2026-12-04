@@ -188,6 +188,11 @@
   font-size: var(--fs-micro);
   font-weight: 600;
 }
+/* the animated number sits in its own span: keep it the same dark-on-sage colour as the label */
+.timeline .score span {
+  color: inherit;
+  font-size: inherit;
+}
 
 /* ---------- college projects ---------- */
 .projects {
