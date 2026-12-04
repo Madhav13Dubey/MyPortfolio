@@ -177,3 +177,15 @@ test('the tour has no play, pause or arrow buttons and the query types itself ou
   const typed = tour.locator('.tour-slide').nth(9).locator('.tour-type span').first();
   await expect(typed).toHaveText('SELECT COUNT(*) FROM bcbs.asset_master;', { timeout: 9000 });
 });
+
+test('hero and contact have the network canvas on a phone as well', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('#home .net-canvas')).toBeAttached();
+  await expect(page.locator('#contact .net-canvas')).toBeAttached();
+  // it fits the screen: no sideways scrolling
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(false);
+});
