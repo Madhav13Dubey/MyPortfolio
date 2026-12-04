@@ -1,7 +1,8 @@
 // Background for the hero and the contact section: a still network of small nodes. Nothing moves until the pointer enters the hero;
 // then the field tilts in 3D toward it and nearby nodes come forward, take the palette colours and
 // link up. Nodes fade out behind the content named in `protect` so it stays readable.
-// Touch screens and reduced motion get one still, faint drawing.
+// Touch screens: a finger does what the mouse does, and a soft point drifts across by itself when
+// nothing is touching. Reduced motion gets one still, faint drawing.
 const PALETTE = [
   [192, 73, 42], // terracotta
   [217, 168, 43], // mustard
@@ -33,7 +34,8 @@ export function initNetwork(hostId, protect) {
   canvas.setAttribute('aria-hidden', 'true');
   hero.prepend(canvas);
   const ctx = canvas.getContext('2d');
-  const still = matchMedia('(prefers-reduced-motion: reduce), (hover: none)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const coarse = matchMedia('(hover: none)'); // phones and tablets: no cursor to follow
 
   let W = 0;
   let H = 0;
@@ -46,6 +48,9 @@ export function initNetwork(hostId, protect) {
   let target = 0;
   let power = 0;
   let running = false;
+  let hovering = false; // mouse over the section
+  let touching = false; // finger on the section
+  let visible = false; // section on screen
 
   function measure() {
     const dpr = devicePixelRatio || 1;
@@ -139,8 +144,21 @@ export function initNetwork(hostId, protect) {
     }
   }
 
-  // runs only while the pointer is in the hero or the field is settling back
-  function loop() {
+  // On touch screens with nothing touching them, a soft point drifts across the section so the effect
+  // is visible without any interaction. A finger takes over from it; a mouse never uses it.
+  const drifting = () => coarse.matches && !touching && !hovering && visible;
+
+  // runs while the pointer or a finger is on the section, while it drifts, and while it settles back
+  function loop(now) {
+    if (drifting()) {
+      tx = W * (0.5 + 0.38 * Math.sin(now / 2600));
+      ty = H * (0.5 + 0.32 * Math.sin(now / 1900 + 1));
+      if (!target) {
+        sx = tx;
+        sy = ty;
+      }
+    }
+    target = touching || hovering || drifting() ? 1 : 0;
     power += (target - power) * 0.08;
     if (target) {
       sx += (tx - sx) * 0.12;
@@ -174,20 +192,49 @@ export function initNetwork(hostId, protect) {
   addEventListener('resize', setup);
   document.fonts?.ready.then(setup);
 
-  if (still.matches) return;
-  hero.addEventListener('pointermove', (e) => {
+  if (reduced.matches) return; // reduced motion: one still drawing, nothing reacts
+
+  const aim = (x, y) => {
     const r = canvas.getBoundingClientRect();
-    tx = e.clientX - r.left;
-    ty = e.clientY - r.top;
+    tx = x - r.left;
+    ty = y - r.top;
     if (!target) {
       sx = tx;
       sy = ty;
     }
-    target = 1;
+  };
+  // mouse and pen
+  hero.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    hovering = true;
+    aim(e.clientX, e.clientY);
     start();
   });
-  hero.addEventListener('pointerleave', () => {
-    target = 0;
+  hero.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'touch') return;
+    hovering = false;
     start();
   });
+  // fingers (passive, so scrolling is never blocked)
+  const touch = (e) => {
+    touching = true;
+    aim(e.touches[0].clientX, e.touches[0].clientY);
+    start();
+  };
+  hero.addEventListener('touchstart', touch, { passive: true });
+  hero.addEventListener('touchmove', touch, { passive: true });
+  const lift = () => {
+    touching = false;
+    start();
+  };
+  hero.addEventListener('touchend', lift);
+  hero.addEventListener('touchcancel', lift);
+  // the drift only runs while the section is on screen
+  new IntersectionObserver(
+    ([e]) => {
+      visible = e.isIntersecting;
+      start();
+    },
+    { threshold: 0.05 },
+  ).observe(hero);
 }
