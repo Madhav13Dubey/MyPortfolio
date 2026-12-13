@@ -189,3 +189,11 @@ test('hero and contact have the network canvas on a phone as well', async ({ pag
   );
   expect(overflow).toBe(false);
 });
+
+test('the resume link serves a real PDF (no 404)', async ({ page, request }) => {
+  await page.goto('/');
+  const href = await page.locator('a.resume').getAttribute('href');
+  const res = await request.get(`/${href}`);
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('pdf');
+});
