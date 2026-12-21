@@ -1,0 +1,228 @@
+/* ---------- activity graphs: one square per day (GitLab, LeetCode) ---------- */
+.act {
+  --l0: #ece5d6;
+}
+.act-clay {
+  --l1: #f3cdbd;
+  --l2: #e39a7d;
+  --l3: #c0492a;
+  --l4: #7c2915;
+}
+.act-green {
+  --l1: #c3dcc9;
+  --l2: #8dbb9c;
+  --l3: #4f8b73;
+  --l4: #24493e;
+}
+[data-theme='dark'] .act {
+  --l0: #2b2823;
+}
+[data-theme='dark'] .act-clay {
+  --l1: #5f2c1d;
+  --l2: #a34a2e;
+  --l3: #ee8a66;
+  --l4: #ffd2bd;
+}
+[data-theme='dark'] .act-green {
+  --l1: #254a3e;
+  --l2: #3b7763;
+  --l3: #62ad92;
+  --l4: #b4ead3;
+}
+.act-eyebrow {
+  margin-top: 88px;
+}
+.section > h2.act-title,
+.section > h2:has(+ .act-lead) {
+  margin-bottom: 12px;
+}
+.act-lead {
+  max-width: 56ch;
+  margin-bottom: 28px;
+}
+.act-panel {
+  padding: 22px 24px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.act-top,
+.act-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+.act-top {
+  margin-bottom: 16px;
+}
+.act-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.act-who b {
+  color: var(--ink);
+}
+.act-who svg {
+  width: 22px;
+  height: 22px;
+}
+.act-who span,
+.act-foot {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+.act-years {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.act-years button {
+  padding: 6px 14px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 var(--fs-small) var(--font-body);
+  cursor: pointer;
+}
+.act-years button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.act-years button:focus-visible {
+  outline-offset: -3px;
+}
+
+/* the chart scrolls sideways when squeezed; the padding keeps the chosen square's outline visible */
+.act-scroll {
+  margin: -4px;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.act-chart {
+  min-width: 760px;
+}
+.act-months,
+.act-grid {
+  display: grid;
+  grid-template-columns: repeat(53, minmax(0, 1fr));
+  column-gap: 4px;
+}
+.act-months {
+  height: 20px;
+  color: var(--muted);
+  font-size: var(--fs-micro);
+  line-height: 16px;
+  white-space: nowrap;
+}
+.act-grid {
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  row-gap: 4px;
+  cursor: pointer;
+}
+.act-grid i,
+.act-legend i {
+  border-radius: 3px;
+  background: var(--l0);
+}
+.act-grid i {
+  aspect-ratio: 1;
+  transition: transform 0.15s;
+}
+.act i[data-level='1'] {
+  background: var(--l1);
+}
+.act i[data-level='2'] {
+  background: var(--l2);
+}
+.act i[data-level='3'] {
+  background: var(--l3);
+}
+.act i[data-level='4'] {
+  background: var(--l4);
+}
+.act-grid i.on {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  transform: scale(1.18);
+}
+.act-foot {
+  margin-top: 14px;
+}
+.act-say b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.act-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-micro);
+}
+.act-legend i {
+  width: 12px;
+  height: 12px;
+}
+.act-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.act-stats li {
+  padding: 0 12px;
+}
+.act-stats li + li {
+  border-left: 1px solid var(--line);
+}
+.act-stats b {
+  display: block;
+  font: 700 2.125rem / 1.2 var(--font-head);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.act-stats span {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+.act + .profiles {
+  margin-top: 36px;
+}
+
+/* squares wait, then pop in as a wave from the left (activity.js adds .go) */
+@media (prefers-reduced-motion: no-preference) {
+  .act-grid i {
+    animation: act-pop 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--d) * 16ms) backwards paused;
+  }
+  .act.go .act-grid i {
+    animation-play-state: running;
+  }
+}
+@keyframes act-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@media (max-width: 720px) {
+  .act-panel {
+    padding: 16px;
+  }
+  .act-stats {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 20px;
+  }
+  .act-stats li:nth-child(3) {
+    border-left: 0;
+  }
+  .act-stats b {
+    font-size: 1.75rem;
+  }
+}

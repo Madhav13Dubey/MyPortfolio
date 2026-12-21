@@ -81,7 +81,7 @@ test('presentation viewer opens on request and the PPT download is named correct
 }) => {
   await page.goto('/');
   // The download is offered only inside the presentation viewer.
-  await expect(page.locator('a[download]')).toHaveCount(4); // 3 resume links (nav, menu, hero) + the viewer link (hidden until opened)
+  await expect(page.locator('a[download]')).toHaveCount(3); // 2 resume links (nav, hero) + the viewer link (hidden until opened)
   await page.locator('[data-viewer="deck"]').evaluate((b) => b.click());
   const link = page.locator('#viewerDownload');
   await expect(link).toHaveAttribute('download', 'Project_Detailed_Overview.pptx');
@@ -196,4 +196,71 @@ test('the resume link serves a real PDF (no 404)', async ({ page, request }) => 
   const res = await request.get(`/${href}`);
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('pdf');
+});
+
+test('the welcome curtain opens on a click, then stays away for the visit', async ({ page }) => {
+  await page.goto('/');
+  const curtain = page.locator('#splash');
+  await expect(curtain).toBeVisible();
+  await curtain.click();
+  await expect(curtain).toHaveCount(0);
+  await expect(page.locator('html')).toHaveClass(/welcomed/);
+  await page.reload();
+  await expect(curtain).toBeHidden();
+});
+
+test('reduced motion skips the welcome curtain', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('#splash')).toBeHidden();
+});
+
+test('activity graphs read out a day and switch year', async ({ page }) => {
+  await page.goto('/');
+  const gitlab = page.locator('#gitlab');
+  await expect(gitlab.locator('.act-grid i')).toHaveCount(366);
+  await expect(gitlab.locator('.act-say')).toHaveText('20 to 29 activities on 27 Oct 2026');
+
+  const leetcode = page.locator('#leetcode');
+  const say = leetcode.locator('.act-say');
+  await expect(say).toHaveText('38 submissions on 29 Aug 2025');
+  await leetcode.locator('.act-grid').press('ArrowDown');
+  await expect(say).toContainText('on 30 Aug 2025');
+  await leetcode.getByRole('button', { name: '2024' }).click();
+  await expect(say).toHaveText('29 submissions on 19 Dec 2024');
+  await expect(leetcode.locator('.act-stats b').first()).toHaveText('839');
+});
+
+test('the liquid drop runs to the clicked link and the bar stays on screen', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
+  await page.goto('/');
+  const link = page.locator('#links a', { hasText: 'Projects' });
+  await link.click();
+  await expect(page.locator('#links a.active')).toHaveText('Projects');
+  await expect(page.locator('#bar')).toBeInViewport({ ratio: 1 }); // it stays while scrolling
+  const gap = async () => {
+    const [a, b] = [await link.boundingBox(), await page.locator('.drop path').boundingBox()];
+    return Math.abs(a.x - b.x) + Math.abs(a.width - b.width);
+  };
+  await expect.poll(gap).toBeLessThan(1);
+  await expect(page.locator('.message')).toHaveCSS('opacity', '0'); // small screens only
+});
+
+test('the phone menu opens, jumps to a section and closes', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
+  await page.goto('/');
+  const menu = page.locator('#menu');
+  await expect(menu).toBeHidden();
+  await page.locator('#menuBtn').click();
+  await expect(menu.locator('.social a').first()).toBeVisible();
+  await menu.getByRole('link', { name: 'Stack' }).click();
+  await expect(menu).toBeHidden();
+  await expect(page.locator('.message')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.message b')).toHaveText('Stack');
+  await expect(page.locator('.here')).toHaveText('Stack');
+  await expect(page.locator('.message')).toHaveCSS('opacity', '0');
+  await page.locator('#menuBtn').click();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
 });

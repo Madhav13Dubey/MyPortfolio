@@ -1,0 +1,340 @@
+/* ---------- floating navbar (outline and highlight are drawn by nav-liquid.js) ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  height: var(--nav-h);
+  padding: 6px 14px 0;
+  pointer-events: none;
+}
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 54px;
+  padding: 0 8px 0 6px;
+  border-radius: 999px;
+  pointer-events: auto;
+}
+.liquid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.liquid path {
+  stroke: var(--ink);
+  stroke-width: 3; /* half of it is covered by the fill on top */
+}
+.liquid .flat {
+  fill: var(--ink);
+  transform: translate(4px, 4px);
+  transition: transform 0.3s;
+}
+.scrolled .liquid .flat {
+  transform: translate(2px, 2px);
+}
+.liquid .fill {
+  fill: var(--card);
+  stroke: none;
+}
+/* what the bar says while it is melted into a capsule (small screens) */
+.message {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 100%;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(calc(-50% + 18px));
+}
+.message b {
+  font: 600 0.9375rem var(--font-head);
+}
+.message i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.message span {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.melted > * {
+  pointer-events: none;
+  transition: none;
+}
+
+/* monogram inside a ring that fills as the page scrolls */
+.logo {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font: 700 0.875rem var(--font-head);
+  letter-spacing: -0.02em;
+  transition: color 0.2s;
+}
+.logo:hover {
+  color: var(--accent);
+}
+.logo svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2.5;
+  transform: rotate(-90deg);
+}
+.logo .ring-fill {
+  stroke: var(--accent);
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.here {
+  display: none;
+}
+.menu,
+.links {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.menu {
+  position: static;
+  gap: 8px;
+}
+.links a {
+  position: relative;
+  padding: 9px 15px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.links a.active {
+  color: var(--ink);
+}
+.links a:focus-visible {
+  z-index: 3;
+}
+.drop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--ink);
+}
+/* a copy of the labels, clipped to the drop */
+.labels {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  color: var(--on-ink);
+  clip-path: inset(100%);
+  pointer-events: none;
+}
+.labels b {
+  padding: 9px 15px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.social {
+  display: flex;
+  max-width: 180px;
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+  overflow: hidden;
+  transition:
+    max-width 0.4s,
+    padding 0.4s,
+    opacity 0.3s,
+    visibility 0.4s;
+}
+.scrolled .social {
+  max-width: 0;
+  padding-left: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+.social a,
+.theme-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.social a:focus-visible {
+  outline-offset: -3px;
+}
+.social a:hover,
+.theme-btn:hover {
+  color: var(--accent);
+}
+.social svg {
+  width: 18px;
+  height: 18px;
+}
+.theme-btn .sun {
+  display: none;
+}
+[data-theme='dark'] .theme-btn .sun {
+  display: block;
+}
+[data-theme='dark'] .theme-btn .moon {
+  display: none;
+}
+.resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 17px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+[data-theme='dark'] .resume {
+  color: #1b1a17;
+}
+.resume:hover {
+  transform: translateY(-2px);
+}
+.resume svg {
+  width: 15px;
+  height: 15px;
+}
+.menu-btn {
+  display: none;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-ink);
+  cursor: pointer;
+}
+
+/* links, icons and theme fold into a sheet under the bar */
+@media (max-width: 960px) {
+  .bar {
+    width: 100%;
+    max-width: 560px;
+  }
+  .here {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font: 600 0.9375rem var(--font-head);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .resume {
+    order: 1;
+  }
+  .menu-btn {
+    display: grid;
+    order: 2;
+  }
+  .drop,
+  .labels {
+    display: none;
+  }
+  .menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    left: 0;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-height: calc(100svh - 90px);
+    padding: 10px 18px 14px;
+    border: 1.5px solid var(--ink);
+    border-radius: 22px;
+    background: var(--card);
+    box-shadow: 4px 4px 0 var(--ink);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-14px) scale(0.97);
+    transition:
+      opacity 0.2s,
+      visibility 0.2s,
+      transform 0.3s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+  .menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .links {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    counter-reset: link;
+  }
+  .links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 4px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    color: var(--ink);
+    font: 600 1.25rem var(--font-head);
+  }
+  .links a.active {
+    color: var(--accent);
+  }
+  .links a::after {
+    content: '0' counter(link);
+    counter-increment: link;
+    color: var(--muted);
+    font: 500 var(--fs-micro) var(--font-body);
+  }
+  .social,
+  .scrolled .social {
+    gap: 6px;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    opacity: 1;
+    visibility: inherit;
+  }
+  .social a,
+  .theme-btn {
+    width: 42px;
+    height: 42px;
+  }
+}

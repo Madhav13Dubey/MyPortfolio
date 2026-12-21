@@ -11,30 +11,6 @@
   transform: none;
 }
 
-/* ---------- scroll progress (solid line; scroll-driven where supported) ---------- */
-.progress {
-  display: none;
-}
-@supports (animation-timeline: scroll()) {
-  .progress {
-    display: block;
-    position: fixed;
-    inset: 0 0 auto 0;
-    z-index: 60;
-    height: 3px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    animation: grow linear both;
-    animation-timeline: scroll(root);
-  }
-  @keyframes grow {
-    to {
-      transform: scaleX(1);
-    }
-  }
-}
-
 /* ---------- hero entrance: plays once on load ---------- */
 @keyframes rise {
   from {
@@ -136,9 +112,6 @@
     opacity: 1;
     transform: none;
   }
-  .progress {
-    display: none;
-  }
   /* end states, so nothing stays hidden when animation is off */
   .js .scribble path {
     stroke-dashoffset: 0 !important;
@@ -168,48 +141,94 @@
   --i: 3;
 }
 
-/* ---------- welcome screen ---------- */
+/* ---------- welcome curtain (drawn by splash.js) ---------- */
 .splash {
   position: fixed;
   inset: 0;
   z-index: 200;
   display: none;
-  place-content: center;
-  justify-items: center;
-  gap: 18px;
-  background: #f7f4ed; /* matches the picture's own paper colour, in both themes */
+  overflow: hidden;
+  background: #1f0e0a; /* dark stage until the canvas has drawn, in both themes */
   cursor: pointer;
-  transition: opacity 0.5s ease;
+  animation: splash-bail 0s 8s forwards; /* never trap the page if the script fails */
 }
 .js:not(.welcomed) .splash {
-  display: grid;
+  display: block;
 }
-.splash.out {
-  opacity: 0;
+.splash.ready {
+  background: none;
+}
+.splash.open {
   pointer-events: none;
 }
-.splash img {
-  width: min(86vw, 560px);
-  height: auto;
-  animation: pop 0.8s ease both;
-}
-.splash-bar {
-  width: 180px;
-  height: 4px;
-  border-radius: 2px;
-  background: #e3dccb;
-  overflow: hidden;
-}
-.splash-bar i {
-  display: block;
+.splash canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: var(--accent);
-  transform-origin: left;
-  animation: fill 2.4s ease-out both;
 }
-@keyframes fill {
+.splash img {
+  position: absolute;
+  right: 0;
+  bottom: 7%;
+  left: 0;
+  width: min(80vw, 54svh); /* 54svh wide is about 70svh tall */
+  height: auto;
+  margin-inline: auto;
+  opacity: 0;
+}
+.splash p {
+  position: absolute;
+  right: 0;
+  bottom: 1.8%;
+  left: 0;
+  margin: 0;
+  color: #f0d9a8;
+  font-size: clamp(0.8rem, 1.45vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  opacity: 0;
+}
+/* a dark shape at first, lit as the spotlight lands */
+.splash.lights img {
+  opacity: 1;
+  animation:
+    splash-enter 0.4s ease-out 0.5s backwards,
+    splash-lit 0.55s ease-out 1.05s backwards;
+}
+.splash.lights p {
+  opacity: 1;
+  animation: splash-enter 0.4s ease-out 1.6s backwards;
+}
+.splash.open img,
+.splash.open p {
+  opacity: 0;
+  animation: none;
+  transition:
+    transform 0.5s ease-in,
+    opacity 0.45s ease-in;
+}
+.splash.open img {
+  transform: translateY(25%);
+}
+@media (orientation: portrait) {
+  .splash p {
+    bottom: 2.5%;
+  }
+}
+@keyframes splash-enter {
   from {
-    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+@keyframes splash-lit {
+  from {
+    filter: brightness(0.08);
+  }
+}
+@keyframes splash-bail {
+  to {
+    visibility: hidden;
   }
 }

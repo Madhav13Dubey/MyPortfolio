@@ -1,5 +1,6 @@
 // App entry: wires every behaviour module. Styles are loaded from index.html (src/styles/main.css).
 import { FORM_ENDPOINT } from './scripts/config.js';
+import { initActivity } from './scripts/activity.js';
 import { initContactCopy } from './scripts/contact-copy.js';
 import { initContactForm } from './scripts/contact-form.js';
 import { initFlow } from './scripts/flow.js';
@@ -23,6 +24,7 @@ initNetwork('contact', '.eyebrow, h2, .lead, .contact-list, .form');
 initReveal();
 initTabs();
 initTimeline();
+initActivity();
 initStack();
 initTheme();
 initFlow();

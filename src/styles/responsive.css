@@ -40,48 +40,6 @@
   }
 }
 
-/* header: links fold into the menu; icons, theme and menu button stay visible */
-@media (max-width: 960px) {
-  .menu-btn {
-    display: grid;
-  }
-  .nav-tools {
-    margin-left: 0;
-    padding-left: 0;
-    border-left: 0;
-  }
-  .nav-tools .resume {
-    display: none;
-  }
-  .links .resume-m {
-    display: inline-flex;
-    margin-top: 10px;
-  }
-  .links {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 12px var(--gutter) 20px;
-    border-bottom: 1px solid var(--line);
-    background: var(--bg);
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-8px);
-    transition:
-      opacity 0.2s,
-      transform 0.2s;
-  }
-  .links.open {
-    opacity: 1;
-    pointer-events: auto;
-    transform: none;
-  }
-}
-
 /* phone */
 @media (max-width: 720px) {
   .projects,
@@ -108,29 +66,5 @@
   .viewer-dots button {
     width: 26px;
     height: 26px;
-  }
-}
-
-/* narrow phones: slightly smaller header buttons so all four icons fit */
-@media (max-width: 420px) {
-  .nav-inner {
-    gap: 8px;
-  }
-  .nav-tools,
-  .social {
-    gap: 6px;
-  }
-  .social a {
-    width: 34px;
-    height: 34px;
-  }
-  .social svg {
-    width: 17px;
-    height: 17px;
-  }
-  .theme-btn,
-  .menu-btn {
-    width: 36px;
-    height: 36px;
   }
 }

@@ -68,31 +68,69 @@
   </head>
   <body>
     <div class="splash" id="splash" aria-hidden="true">
+      <canvas></canvas>
       <img
         src="/src/assets/images/profile/welcome.webp"
         alt=""
-        width="900"
-        height="672"
+        width="619"
+        height="802"
         fetchpriority="high"
       />
-      <div class="splash-bar"><i></i></div>
+      <p>Software Engineer at Truvis.ai</p>
     </div>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="progress" aria-hidden="true"></div>
 
     <header class="nav" id="nav">
-      <div class="nav-inner">
-        <a class="logo" href="#home" aria-label="Madhav Dubey, home" title="Madhav Dubey">MD</a>
-        <nav class="links" id="links" aria-label="Primary">
-          <a href="#about">About</a>
-          <a href="#featured">Work</a>
-          <a href="#projects">Projects</a>
-          <a href="#stack">Stack</a>
-          <a href="#profiles">Coding</a>
-          <a href="#contact">Contact</a>
-          <a class="btn small resume-m" href="Madhav_Resume.pdf" download>Resume</a>
-        </nav>
-        <div class="nav-tools">
+      <div class="bar" id="bar">
+        <svg class="liquid" aria-hidden="true">
+          <path class="flat" />
+          <path />
+          <path class="fill" />
+        </svg>
+        <div class="message" aria-hidden="true">
+          <b></b>
+          <i></i>
+          <span></span>
+        </div>
+        <a class="logo" href="#home" aria-label="Madhav Dubey, home" title="Madhav Dubey">
+          <svg viewBox="0 0 42 42" aria-hidden="true">
+            <circle cx="21" cy="21" r="19" />
+            <circle class="ring-fill" cx="21" cy="21" r="19" pathLength="100" />
+          </svg>
+          MD
+        </a>
+        <span class="here" aria-hidden="true">Madhav Dubey</span>
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M5 9h14M5 15h14" />
+          </svg>
+        </button>
+        <div class="menu" id="menu">
+          <nav class="links" id="links" aria-label="Primary">
+            <svg class="drop" aria-hidden="true"><path /></svg>
+            <a href="#about" data-note="Who I am">About</a>
+            <a href="#featured" data-note="The one I'm proudest of">Work</a>
+            <a href="#projects" data-note="What I built in college">Projects</a>
+            <a href="#stack" data-note="What I build with">Stack</a>
+            <a href="#profiles" data-note="Where I practise">Coding</a>
+            <a href="#contact" data-note="Let's talk">Contact</a>
+          </nav>
           <ul class="social" aria-label="Find me online">
             <li>
               <a
@@ -182,7 +220,6 @@
               </a>
             </li>
           </ul>
-          <a class="btn small resume" href="Madhav_Resume.pdf" download>Resume</a>
           <button
             class="theme-btn"
             id="themeBtn"
@@ -221,28 +258,21 @@
               />
             </svg>
           </button>
-          <button
-            class="menu-btn"
-            id="menuBtn"
-            type="button"
-            aria-label="Toggle menu"
-            aria-expanded="false"
-            aria-controls="links"
-          >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          </button>
         </div>
+        <a class="resume" href="Madhav_Resume.pdf" download>
+          Resume
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" />
+          </svg>
+        </a>
       </div>
     </header>
 
@@ -561,26 +591,60 @@
             </div>
           </div>
         </div>
-        <figure class="activity reveal">
-          <div
-            class="activity-img"
-            tabindex="0"
-            role="group"
-            aria-label="Activity calendar (scrolls sideways on small screens)"
-          >
-            <img
-              src="/src/assets/images/activity/gitlab.webp"
-              alt="GitLab activity calendar for the past year showing issues, merge requests, pushes and comments"
-              width="1600"
-              height="409"
-              loading="lazy"
-            />
+        <p class="eyebrow reveal act-eyebrow">Truvis.ai</p>
+        <h2 class="reveal act-title">
+          A year of
+          <span class="mark">shipping.</span>
+        </h2>
+        <p class="lead act-lead reveal">
+          My GitLab activity at Truvis.ai over the past year: issues, merge requests, pushes and
+          comments.
+        </p>
+        <div class="act act-clay reveal" id="gitlab">
+          <div class="act-panel">
+            <div class="act-top">
+              <p class="act-who">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 14l-9 7l-9 -7l3 -11l3 7h6l3 -7z" />
+                </svg>
+                <b>GitLab</b>
+                <span>Truvis.ai</span>
+              </p>
+            </div>
+            <div class="act-scroll">
+              <div class="act-chart">
+                <div class="act-months" aria-hidden="true"></div>
+                <div
+                  class="act-grid"
+                  tabindex="0"
+                  role="group"
+                  aria-label="GitLab activity calendar. Use the arrow keys to read each day."
+                ></div>
+              </div>
+            </div>
+            <div class="act-foot">
+              <p class="act-say" aria-live="polite"></p>
+              <p class="act-legend" aria-hidden="true">
+                Less
+                <i data-level="0"></i>
+                <i data-level="1"></i>
+                <i data-level="2"></i>
+                <i data-level="3"></i>
+                <i data-level="4"></i>
+                More
+              </p>
+            </div>
           </div>
-          <figcaption>
-            My GitLab activity at Truvis.ai over the past year: issues, merge requests, pushes and
-            comments.
-          </figcaption>
-        </figure>
+          <ul class="act-stats"></ul>
+        </div>
       </section>
 
       <!-- PROJECTS -->
@@ -1487,6 +1551,52 @@
           Where I
           <span class="mark">practise.</span>
         </h2>
+        <p class="lead act-lead reveal">
+          Every LeetCode submission, day by day. Hover or tap any square.
+        </p>
+        <div class="act act-green reveal" id="leetcode">
+          <div class="act-panel">
+            <div class="act-top">
+              <p class="act-who">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"
+                  />
+                </svg>
+                <b>LeetCode</b>
+                <span>Madhavdubey13</span>
+              </p>
+              <div class="act-years" role="group" aria-label="Choose a year">
+                <button type="button" data-year="2024" aria-pressed="false">2024</button>
+                <button type="button" data-year="2025" aria-pressed="true">2025</button>
+              </div>
+            </div>
+            <div class="act-scroll">
+              <div class="act-chart">
+                <div class="act-months" aria-hidden="true"></div>
+                <div
+                  class="act-grid"
+                  tabindex="0"
+                  role="group"
+                  aria-label="LeetCode submission calendar. Use the arrow keys to read each day."
+                ></div>
+              </div>
+            </div>
+            <div class="act-foot">
+              <p class="act-say" aria-live="polite"></p>
+              <p class="act-legend" aria-hidden="true">
+                Less
+                <i data-level="0"></i>
+                <i data-level="1"></i>
+                <i data-level="2"></i>
+                <i data-level="3"></i>
+                <i data-level="4"></i>
+                More
+              </p>
+            </div>
+          </div>
+          <ul class="act-stats"></ul>
+        </div>
         <div class="profiles">
           <a
             class="card profile reveal"
@@ -1531,26 +1641,6 @@
             </span>
           </a>
         </div>
-        <figure class="activity reveal">
-          <div
-            class="activity-img"
-            tabindex="0"
-            role="group"
-            aria-label="Activity calendar (scrolls sideways on small screens)"
-          >
-            <img
-              src="/src/assets/images/activity/leetcode.webp"
-              alt="LeetCode submission calendar for 2025: 2,802 submissions, 275 active days and a longest streak of 54 days"
-              width="1600"
-              height="398"
-              loading="lazy"
-            />
-          </div>
-          <figcaption>
-            My LeetCode year in one picture: 2,802 submissions in 2025 across 275 active days, with
-            a longest streak of 54.
-          </figcaption>
-        </figure>
       </section>
 
       <!-- A NOTE FOR TEAMMATES -->

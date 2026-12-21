@@ -62,7 +62,7 @@ export function initTypewriter() {
     return setTimeout(tick, ERASE_MS);
   }
 
-  // wait until the welcome screen has gone
+  // wait until the welcome curtain has opened
   const root = document.documentElement;
   if (root.classList.contains('welcomed')) {
     setTimeout(tick, 500);
@@ -70,7 +70,7 @@ export function initTypewriter() {
     const watch = new MutationObserver(() => {
       if (!root.classList.contains('welcomed')) return;
       watch.disconnect();
-      setTimeout(tick, 900);
+      setTimeout(tick, 200);
     });
     watch.observe(root, { attributes: true, attributeFilter: ['class'] });
   }
