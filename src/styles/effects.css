@@ -168,48 +168,57 @@
   --i: 3;
 }
 
-/* ---------- welcome screen ---------- */
+/* ---------- welcome curtain (drawn by splash.js) ---------- */
 .splash {
   position: fixed;
   inset: 0;
   z-index: 200;
   display: none;
-  place-content: center;
-  justify-items: center;
-  gap: 18px;
-  background: #f7f4ed; /* matches the picture's own paper colour, in both themes */
+  overflow: hidden;
+  background: #a93d22; /* curtain colour until the canvas has drawn, in both themes */
   cursor: pointer;
-  transition: opacity 0.5s ease;
+  animation: splash-bail 0s 8s forwards; /* never trap the page if the script fails */
 }
 .js:not(.welcomed) .splash {
-  display: grid;
+  display: block;
 }
-.splash.out {
-  opacity: 0;
+.splash.ready {
+  background: none;
+}
+.splash.open {
   pointer-events: none;
 }
-.splash img {
-  width: min(86vw, 560px);
-  height: auto;
-  animation: pop 0.8s ease both;
-}
-.splash-bar {
-  width: 180px;
-  height: 4px;
-  border-radius: 2px;
-  background: #e3dccb;
-  overflow: hidden;
-}
-.splash-bar i {
-  display: block;
+.splash canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: var(--accent);
-  transform-origin: left;
-  animation: fill 2.4s ease-out both;
 }
-@keyframes fill {
-  from {
-    transform: scaleX(0);
+.splash img {
+  position: absolute;
+  right: 0;
+  bottom: 5%;
+  left: 0;
+  width: min(78vw, 57svh); /* 57svh wide is about 74svh tall */
+  height: auto;
+  margin-inline: auto;
+  transform-origin: 50% 100%;
+  animation: rise 0.6s ease 0.15s backwards;
+  transition:
+    transform 0.5s ease-in,
+    opacity 0.5s ease-in;
+}
+.splash.open img {
+  opacity: 0;
+  transform: translateY(12%) scale(0.92);
+}
+@media (orientation: portrait) {
+  .splash img {
+    bottom: 16%;
+  }
+}
+@keyframes splash-bail {
+  to {
+    visibility: hidden;
   }
 }

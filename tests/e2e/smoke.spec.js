@@ -197,3 +197,20 @@ test('the resume link serves a real PDF (no 404)', async ({ page, request }) => 
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('pdf');
 });
+
+test('the welcome curtain opens on a click, then stays away for the visit', async ({ page }) => {
+  await page.goto('/');
+  const curtain = page.locator('#splash');
+  await expect(curtain).toBeVisible();
+  await curtain.click();
+  await expect(curtain).toHaveCount(0);
+  await expect(page.locator('html')).toHaveClass(/welcomed/);
+  await page.reload();
+  await expect(curtain).toBeHidden();
+});
+
+test('reduced motion skips the welcome curtain', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('#splash')).toBeHidden();
+});
