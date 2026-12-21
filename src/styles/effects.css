@@ -11,30 +11,6 @@
   transform: none;
 }
 
-/* ---------- scroll progress (solid line; scroll-driven where supported) ---------- */
-.progress {
-  display: none;
-}
-@supports (animation-timeline: scroll()) {
-  .progress {
-    display: block;
-    position: fixed;
-    inset: 0 0 auto 0;
-    z-index: 60;
-    height: 3px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    animation: grow linear both;
-    animation-timeline: scroll(root);
-  }
-  @keyframes grow {
-    to {
-      transform: scaleX(1);
-    }
-  }
-}
-
 /* ---------- hero entrance: plays once on load ---------- */
 @keyframes rise {
   from {
@@ -135,9 +111,6 @@
   .js .reveal {
     opacity: 1;
     transform: none;
-  }
-  .progress {
-    display: none;
   }
   /* end states, so nothing stays hidden when animation is off */
   .js .scribble path {

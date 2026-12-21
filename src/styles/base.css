@@ -16,7 +16,7 @@ body {
   font: 400 var(--fs-body) / 1.7 var(--font-body);
   background-image: var(--grain);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip; /* not hidden: that would stop the navbar from sticking */
 }
 img {
   max-width: 100%;

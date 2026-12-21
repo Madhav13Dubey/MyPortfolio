@@ -36,28 +36,6 @@
   opacity: 0.6;
   cursor: wait;
 }
-.theme-btn {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--ink);
-  border-radius: var(--r);
-  background: var(--card);
-  cursor: pointer;
-}
-.theme-btn:hover {
-  background: var(--mark);
-}
-.theme-btn .sun {
-  display: none;
-}
-[data-theme='dark'] .theme-btn .sun {
-  display: block;
-}
-[data-theme='dark'] .theme-btn .moon {
-  display: none;
-}
 
 /* ---------- tags ---------- */
 .tags {

@@ -81,7 +81,7 @@ test('presentation viewer opens on request and the PPT download is named correct
 }) => {
   await page.goto('/');
   // The download is offered only inside the presentation viewer.
-  await expect(page.locator('a[download]')).toHaveCount(4); // 3 resume links (nav, menu, hero) + the viewer link (hidden until opened)
+  await expect(page.locator('a[download]')).toHaveCount(3); // 2 resume links (nav, hero) + the viewer link (hidden until opened)
   await page.locator('[data-viewer="deck"]').evaluate((b) => b.click());
   const link = page.locator('#viewerDownload');
   await expect(link).toHaveAttribute('download', 'Project_Detailed_Overview.pptx');
@@ -229,4 +229,33 @@ test('activity graphs read out a day and switch year', async ({ page }) => {
   await leetcode.getByRole('button', { name: '2024' }).click();
   await expect(say).toHaveText('29 submissions on 19 Dec 2024');
   await expect(leetcode.locator('.act-stats b').first()).toHaveText('839');
+});
+
+test('clicking a nav link opens the liquid notch, then it closes again', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
+  await page.goto('/');
+  const tip = page.locator('.tip');
+  await expect(tip).toHaveCSS('opacity', '0');
+  await page.locator('#links').getByText('Projects').click();
+  await expect(tip).toHaveCSS('opacity', '1');
+  await expect(tip).toHaveText(/Projects\s*What I built in college/);
+  await expect(page.locator('#links a.active')).toHaveText('Projects');
+  await expect(page.locator('#bar')).toBeInViewport({ ratio: 1 }); // the bar stays while scrolling
+  await expect(tip).toHaveCSS('opacity', '0', { timeout: 6000 });
+});
+
+test('the phone menu opens, jumps to a section and closes', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
+  await page.goto('/');
+  const menu = page.locator('#menu');
+  await expect(menu).toBeHidden();
+  await page.locator('#menuBtn').click();
+  await expect(menu.locator('.social a').first()).toBeVisible();
+  await menu.getByText('Stack').click();
+  await expect(menu).toBeHidden();
+  await expect(page.locator('.here')).toHaveText('Stack');
+  await page.locator('#menuBtn').click();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
 });
