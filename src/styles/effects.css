@@ -175,7 +175,7 @@
   z-index: 200;
   display: none;
   overflow: hidden;
-  background: #a93d22; /* curtain colour until the canvas has drawn, in both themes */
+  background: #1f0e0a; /* dark stage until the canvas has drawn, in both themes */
   cursor: pointer;
   animation: splash-bail 0s 8s forwards; /* never trap the page if the script fails */
 }
@@ -197,24 +197,61 @@
 .splash img {
   position: absolute;
   right: 0;
-  bottom: 5%;
+  bottom: 7%;
   left: 0;
-  width: min(78vw, 57svh); /* 57svh wide is about 74svh tall */
+  width: min(80vw, 54svh); /* 54svh wide is about 70svh tall */
   height: auto;
   margin-inline: auto;
-  transform-origin: 50% 100%;
-  animation: rise 0.6s ease 0.15s backwards;
+  opacity: 0;
+}
+.splash p {
+  position: absolute;
+  right: 0;
+  bottom: 1.8%;
+  left: 0;
+  margin: 0;
+  color: #f0d9a8;
+  font-size: clamp(0.8rem, 1.45vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  opacity: 0;
+}
+/* a dark shape at first, lit as the spotlight lands */
+.splash.lights img {
+  opacity: 1;
+  animation:
+    splash-enter 0.4s ease-out 0.5s backwards,
+    splash-lit 0.55s ease-out 1.05s backwards;
+}
+.splash.lights p {
+  opacity: 1;
+  animation: splash-enter 0.4s ease-out 1.6s backwards;
+}
+.splash.open img,
+.splash.open p {
+  opacity: 0;
+  animation: none;
   transition:
     transform 0.5s ease-in,
-    opacity 0.5s ease-in;
+    opacity 0.45s ease-in;
 }
 .splash.open img {
-  opacity: 0;
-  transform: translateY(12%) scale(0.92);
+  transform: translateY(25%);
 }
 @media (orientation: portrait) {
-  .splash img {
-    bottom: 16%;
+  .splash p {
+    bottom: 2.5%;
+  }
+}
+@keyframes splash-enter {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes splash-lit {
+  from {
+    filter: brightness(0.08);
   }
 }
 @keyframes splash-bail {
