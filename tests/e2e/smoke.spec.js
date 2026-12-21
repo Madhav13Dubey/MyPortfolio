@@ -214,3 +214,19 @@ test('reduced motion skips the welcome curtain', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#splash')).toBeHidden();
 });
+
+test('activity graphs read out a day and switch year', async ({ page }) => {
+  await page.goto('/');
+  const gitlab = page.locator('#gitlab');
+  await expect(gitlab.locator('.act-grid i')).toHaveCount(366);
+  await expect(gitlab.locator('.act-say')).toHaveText('20 to 29 activities on 27 Oct 2026');
+
+  const leetcode = page.locator('#leetcode');
+  const say = leetcode.locator('.act-say');
+  await expect(say).toHaveText('38 submissions on 29 Aug 2025');
+  await leetcode.locator('.act-grid').press('ArrowDown');
+  await expect(say).toContainText('on 30 Aug 2025');
+  await leetcode.getByRole('button', { name: '2024' }).click();
+  await expect(say).toHaveText('29 submissions on 19 Dec 2024');
+  await expect(leetcode.locator('.act-stats b').first()).toHaveText('839');
+});
