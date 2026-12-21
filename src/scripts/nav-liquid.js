@@ -1,19 +1,21 @@
 // The navbar's liquid parts, all on small springs:
-// - the bar's outline, drawn in SVG so its lower edge can swell into a notch naming a section
-// - the highlight behind a link, whose front edge runs ahead of its back edge like a droplet
+// - the highlight is a drop: it runs to a link and drags a thinning trail that catches up with it.
+//   A second copy of the labels, clipped to the drop, makes the text change colour at its edge
+// - the bar's outline ripples from the point where the drop lands
+// - on small screens, where the links sit in a menu, the bar melts into a capsule naming the section
 // The loop only runs while something is moving. Reduced motion jumps straight to the end states.
-const DEPTH = 58; // px the notch hangs below the bar
-const SIDE_PAD = 26; // px on each side of the notch's text
-const NOTCH_MS = 2100; // how long the notch stays open
-const FRONT = [620, 38]; // stiffness, damping
-const BACK = [210, 25];
+const LANDS_MS = 230; // click to ripple
+const RIPPLE_S = 1.6;
+const CAPSULE_MS = 1650; // how long the capsule stays
+const CAPSULE_SIDES = 78; // room for the monogram and the right-hand padding
 
+const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 const spring = (stiffness, damping) => ({
   x: 0,
   v: 0,
   to: 0,
-  step(dt, k = stiffness, c = damping) {
-    this.v += (k * (this.to - this.x) - c * this.v) * dt;
+  step(dt) {
+    this.v += (stiffness * (this.to - this.x) - damping * this.v) * dt;
     this.x += this.v * dt;
   },
   jump() {
@@ -25,86 +27,141 @@ const spring = (stiffness, damping) => ({
   },
 });
 
-const capsule = (w, h) => {
-  const r = h / 2;
-  return `M${r},0H${w - r}A${r},${r} 0 0 1 ${w - r},${h}H${r}A${r},${r} 0 0 1 ${r},0Z`;
-};
+function capsule(x, y, w, h) {
+  const rx = Math.min(w, h) / 2;
+  const arc = `A${rx},${h / 2} 0 0 1 `;
+  return `M${x + rx},${y}H${x + w - rx}${arc}${x + w - rx},${y + h}H${x + rx}${arc}${x + rx},${y}Z`;
+}
 
-// hangs from y, centred on x: concave shoulders flowing into a rounded bottom
-function notch(x, y, half, depth) {
-  const s = Math.min(26, depth / 2);
-  const q = Math.min(24, depth / 2);
-  const [l, r, top, low] = [x - half, x + half, y - 1, y - 1 + depth];
-  const bend = s * 0.35;
-  return (
-    `M${l - s},${top}C${l - bend},${top} ${l},${top + bend} ${l},${top + s}V${low - q}` +
-    `Q${l},${low} ${l + q},${low}H${r - q}Q${r},${low} ${r},${low - q}V${top + s}` +
-    `C${r},${top + bend} ${r + bend},${top} ${r + s},${top}Z`
-  );
+// the drop between l and r, plus the blob at `tail` and the neck joining them, h tall at rest
+function dropShape(l, r, tail, h, extra) {
+  const w = r - l;
+  if (w < 1) return '';
+  let d = capsule(l, -extra / 2, w, h + extra);
+  const behind = tail - (l + r) / 2;
+  const blob = (h / 2) * (0.92 - Math.abs(behind) / 360);
+  if (Math.abs(behind) < w * 0.35 || blob < 1.5) return d;
+  const mid = h / 2;
+  const round = `a${blob},${blob} 0 1 1 `;
+  d += `M${tail - blob},${mid}${round}${blob * 2},0${round}${-blob * 2},0Z`;
+  const end = (l + r) / 2 + Math.sign(behind) * (w / 2 - h * 0.42);
+  const neck = blob * (1 - Math.abs(tail - end) / 185);
+  if (neck > 0.8) {
+    // always drawn clockwise, so it merges with the other shapes instead of cutting a hole
+    const k = end > tail ? -1 : 1;
+    const half = k * h * 0.46;
+    const mx = (tail + end) / 2;
+    d +=
+      `M${tail},${mid + k * blob}Q${mx},${mid + k * neck} ${end},${mid + half}` +
+      `V${mid - half}Q${mx},${mid - k * neck} ${tail},${mid - k * blob}Z`;
+  }
+  return d;
 }
 
 export function createLiquid(bar) {
-  const shapes = bar.querySelectorAll('.liquid path');
-  const tip = bar.querySelector('.tip');
-  const glow = bar.querySelector('.glow');
-  const list = glow.parentElement;
+  const outline = bar.querySelectorAll('.liquid path');
+  const list = bar.querySelector('.links');
+  const drop = list.querySelector('.drop path');
+  const message = bar.querySelector('.message');
+  const logo = bar.querySelector('.logo');
+  const others = [...bar.querySelectorAll('.here, .resume, .menu-btn')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const left = spring();
-  const right = spring();
-  const depth = spring(260, 17);
-  const half = spring(300, 22);
-  const centre = spring(300, 30);
-  const springs = [left, right, depth, half, centre];
+  // the labels again, in the colour they have on the drop
+  const labels = document.createElement('div');
+  labels.className = 'labels';
+  labels.setAttribute('aria-hidden', 'true');
+  list.querySelectorAll('a').forEach((a) => {
+    const b = document.createElement('b');
+    b.textContent = a.textContent;
+    labels.append(b);
+  });
+  list.append(labels);
+
+  const left = spring(420, 30);
+  const right = spring(420, 30);
+  const tail = spring(70, 15);
+  const squash = spring(420, 11); // extra height of the bar as the drop lands
+  const melt = spring(150, 15.5); // 0 bar, 1 capsule
+  const springs = [left, right, tail, squash, melt];
   let link = null; // highlighted link
-  let owner = null; // link the notch belongs to
-  let movingRight = true;
-  let closing = 0;
+  let ripple = RIPPLE_S; // seconds since the last splash
+  let splashAt = 0;
   let running = false;
   let last = 0;
+  let landing = 0;
+  let closing = 0;
 
-  const isShown = (el) => el && el.offsetWidth > 0 && getComputedStyle(glow).display !== 'none';
+  const inBar = (el) => el && el.offsetWidth > 0 && getComputedStyle(labels).display !== 'none';
 
   // targets that depend on layout, re-read whenever the bar changes size
   function aim() {
-    const lit = isShown(link);
-    if (lit) {
+    if (inBar(link)) {
       left.to = link.offsetLeft;
       right.to = left.to + link.offsetWidth;
     } else {
       left.to = right.to = (left.to + right.to) / 2;
     }
-    const w = bar.offsetWidth;
-    const margin = half.to + 26 + bar.offsetHeight / 2; // keep clear of the rounded ends
-    const x = isShown(owner) ? list.offsetLeft + owner.offsetLeft + owner.offsetWidth / 2 : w / 2;
-    centre.to = margin * 2 > w ? w / 2 : Math.max(margin, Math.min(w - margin, x));
+    tail.to = (left.to + right.to) / 2;
+  }
+
+  // the bar as a capsule whose straight edges carry the ripple
+  function barShape(x, y, w, h) {
+    const r = h / 2;
+    const strength = 6.5 * Math.exp(-ripple * 3.1);
+    if (ripple >= RIPPLE_S || reduced.matches) return capsule(x, y, w, h);
+    const lift = (px) => {
+      const d = Math.abs(px - splashAt);
+      const ends = clamp(Math.min(px - x - r, x + w - r - px) / 26, 0, 1); // still at the round ends
+      const front = Math.exp(-(((d - ripple * 430) / 150) ** 2) * 0.6);
+      return ends * strength * front * Math.sin(d / 21 - ripple * 17);
+    };
+    const xs = [];
+    for (let px = x + r; px < x + w - r; px += 6) xs.push(px);
+    const point = (px, py) => `L${px.toFixed(1)},${py.toFixed(2)}`;
+    const top = xs.map((px) => point(px, y - lift(px))).join('');
+    const bottom = xs
+      .reverse()
+      .map((px) => point(px, y + h + lift(px)))
+      .join('');
+    const arc = `A${r},${r} 0 0 1 `;
+    return (
+      `M${x + r},${y}${top}L${x + w - r},${y}${arc}${x + w - r},${y + h}` +
+      `${bottom}L${x + r},${y + h}${arc}${x + r},${y}Z`
+    );
   }
 
   function paint() {
-    const w = bar.offsetWidth;
-    const h = bar.offsetHeight;
-    const d = Math.max(0, depth.x * DEPTH);
-    const outline = capsule(w, h) + (d > 0.6 ? notch(centre.x, h, Math.max(6, half.x), d) : '');
-    shapes.forEach((p) => p.setAttribute('d', outline));
-    tip.style.opacity = Math.max(0, Math.min(1, (depth.x - 0.55) / 0.35));
-    tip.style.transform = `translate(${centre.x - tip.offsetWidth / 2}px, ${h + d - 50}px)`;
-    const squeeze = Math.min(3.5, Math.abs(left.v + right.v) / 900);
-    glow.style.inset = `${squeeze}px auto ${squeeze}px 0`;
-    glow.style.width = `${Math.max(0, right.x - left.x)}px`;
-    glow.style.transform = `translateX(${left.x}px)`;
+    const full = bar.offsetWidth;
+    const m = melt.x;
+    const small = m ? Math.min(full, message.scrollWidth + CAPSULE_SIDES) : full;
+    const w = full + (small - full) * m;
+    const x = (full - w) / 2;
+    const h = bar.offsetHeight + squash.x - Math.sin(clamp(m, 0, 1) * Math.PI) * 5;
+    const shape = barShape(x, (bar.offsetHeight - h) / 2, w, h);
+    outline.forEach((p) => p.setAttribute('d', shape));
+
+    bar.classList.toggle('melted', m > 0.004);
+    logo.style.transform = m ? `translateX(${x}px)` : '';
+    others.forEach((el) => {
+      const inward = el.classList.contains('here') ? x : -x;
+      el.style.opacity = m ? clamp(1 - m * 4, 0, 1) : '';
+      el.style.transform = m ? `translateX(${inward}px)` : '';
+    });
+    message.style.opacity = clamp((m - 0.55) * 2.4, 0, 1);
+
+    const shown = getComputedStyle(labels).display !== 'none';
+    const d = shown ? dropShape(left.x, right.x, tail.x, list.offsetHeight, squash.x * 0.8) : '';
+    drop.setAttribute('d', d);
+    labels.style.clipPath = d ? `path('${d}')` : 'inset(100%)';
   }
 
   function frame(now) {
-    const dt = Math.min(0.032, (now - last) / 1000) / 4;
+    const dt = Math.min(0.032, (now - last) / 1000);
     last = now;
-    for (let i = 0; i < 4; i++) {
-      left.step(dt, ...(movingRight ? BACK : FRONT));
-      right.step(dt, ...(movingRight ? FRONT : BACK));
-      depth.step(dt);
-      half.step(dt);
-      centre.step(dt);
-    }
-    running = !springs.every((s) => s.resting(s === depth ? 0.002 : 0.1));
+    ripple += dt;
+    for (let i = 0; i < 4; i++) springs.forEach((s) => s.step(dt / 4));
+    running = ripple < RIPPLE_S || !springs.every((s) => s.resting(s === melt ? 0.002 : 0.1));
     if (!running) springs.forEach((s) => s.jump());
     paint();
     if (running) requestAnimationFrame(frame);
@@ -120,44 +177,47 @@ export function createLiquid(bar) {
       requestAnimationFrame(frame);
     }
   }
+  function splash(x, force) {
+    splashAt = x;
+    ripple = 0;
+    squash.v += force;
+    wake();
+  }
 
   new ResizeObserver(() => {
     paint(); // the outline must never lag behind the bar itself
     wake();
   }).observe(bar);
-  aim();
-  paint();
 
   return {
     highlight(next) {
       if (next === link) return;
-      const from = isShown(link);
+      const from = inBar(link);
       link = next;
-      if (isShown(next)) {
-        movingRight = next.offsetLeft > left.x;
-        if (!from) left.x = right.x = next.offsetLeft + next.offsetWidth / 2; // grow from its middle
+      if (!from && inBar(next)) {
+        left.x = right.x = tail.x = next.offsetLeft + next.offsetWidth / 2; // grow from its middle
       }
       wake();
     },
-    pop(next) {
-      const [title, note] = tip.children;
+    // a link was chosen
+    pick(next) {
+      clearTimeout(landing);
+      if (inBar(next)) {
+        landing = setTimeout(() => {
+          splash(list.offsetLeft + next.offsetLeft + next.offsetWidth / 2, 42);
+        }, LANDS_MS);
+        return;
+      }
+      const [title, note] = message.querySelectorAll('b, span');
       title.textContent = next.textContent;
       note.textContent = next.dataset.note;
-      const closed = depth.x < 0.05;
-      owner = next;
-      half.to = tip.offsetWidth / 2 + SIDE_PAD;
-      depth.to = 1;
-      aim();
-      if (closed) {
-        centre.jump();
-        half.x = half.to * 0.35;
-      }
+      melt.to = 1;
+      splash(bar.offsetWidth / 2, 22);
       clearTimeout(closing);
       closing = setTimeout(() => {
-        depth.to = 0;
-        wake();
-      }, NOTCH_MS);
-      wake();
+        melt.to = 0;
+        splash(bar.offsetWidth / 2, 0);
+      }, CAPSULE_MS);
     },
   };
 }

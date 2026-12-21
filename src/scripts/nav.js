@@ -1,5 +1,5 @@
 // Floating navbar: phone menu, scroll ring around the monogram, active-section highlight, and the
-// liquid notch that names a section when its link is clicked (drawn by nav-liquid.js).
+// liquid drop that runs to the chosen link (drawn by nav-liquid.js).
 import { createLiquid } from './nav-liquid.js';
 
 const FOLD_AT = 120; // px scrolled before the social icons tuck away
@@ -21,11 +21,7 @@ export function initNav() {
   let hovered = null;
   let current = null;
   let release = 0;
-  const highlight = () => {
-    const link = clicked ?? hovered ?? current;
-    links.forEach((a) => a.classList.toggle('lit', a === link));
-    liquid.highlight(link);
-  };
+  const highlight = () => liquid.highlight(clicked ?? hovered ?? current);
 
   const setMenu = (open) => {
     menu.classList.toggle('open', open);
@@ -51,7 +47,7 @@ export function initNav() {
         highlight();
       }, FOLLOW_CLICK_MS);
       highlight();
-      liquid.pop(a);
+      liquid.pick(a);
     });
     a.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse') return;

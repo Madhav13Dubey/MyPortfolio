@@ -1,4 +1,4 @@
-/* ---------- floating navbar (outline, notch and highlight are moved by nav-liquid.js) ---------- */
+/* ---------- floating navbar (outline and highlight are drawn by nav-liquid.js) ---------- */
 .nav {
   position: sticky;
   top: 0;
@@ -44,24 +44,36 @@
   fill: var(--card);
   stroke: none;
 }
-.tip {
+/* what the bar says while it is melted into a capsule (small screens) */
+.message {
   position: absolute;
   top: 0;
-  left: 0;
-  text-align: center;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 100%;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
+  transform: translateX(calc(-50% + 18px));
 }
-.tip b {
-  display: block;
-  font: 600 0.9375rem / 1.3 var(--font-head);
+.message b {
+  font: 600 0.9375rem var(--font-head);
 }
-.tip span {
-  display: block;
+.message i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.message span {
   color: var(--muted);
   font-size: 0.8125rem;
-  line-height: 1.5;
+}
+.melted > * {
+  pointer-events: none;
+  transition: none;
 }
 
 /* monogram inside a ring that fills as the page scrolls */
@@ -119,14 +131,31 @@
 .links a.active {
   color: var(--ink);
 }
-.links a.lit {
-  color: var(--on-ink);
+.links a:focus-visible {
+  z-index: 3;
 }
-.glow {
+.drop {
   position: absolute;
-  left: 0;
-  border-radius: 999px;
-  background: var(--ink);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--ink);
+}
+/* a copy of the labels, clipped to the drop */
+.labels {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  color: var(--on-ink);
+  clip-path: inset(100%);
+  pointer-events: none;
+}
+.labels b {
+  padding: 9px 15px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  white-space: nowrap;
 }
 .social {
   display: flex;
@@ -238,7 +267,8 @@
     display: grid;
     order: 2;
   }
-  .glow {
+  .drop,
+  .labels {
     display: none;
   }
   .menu {
@@ -274,8 +304,7 @@
     width: 100%;
     counter-reset: link;
   }
-  .links a,
-  .links a.lit {
+  .links a {
     display: flex;
     align-items: center;
     justify-content: space-between;

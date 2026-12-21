@@ -231,17 +231,19 @@ test('activity graphs read out a day and switch year', async ({ page }) => {
   await expect(leetcode.locator('.act-stats b').first()).toHaveText('839');
 });
 
-test('clicking a nav link opens the liquid notch, then it closes again', async ({ page }) => {
+test('the liquid drop runs to the clicked link and the bar stays on screen', async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
   await page.goto('/');
-  const tip = page.locator('.tip');
-  await expect(tip).toHaveCSS('opacity', '0');
-  await page.locator('#links').getByText('Projects').click();
-  await expect(tip).toHaveCSS('opacity', '1');
-  await expect(tip).toHaveText(/Projects\s*What I built in college/);
+  const link = page.locator('#links a', { hasText: 'Projects' });
+  await link.click();
   await expect(page.locator('#links a.active')).toHaveText('Projects');
-  await expect(page.locator('#bar')).toBeInViewport({ ratio: 1 }); // the bar stays while scrolling
-  await expect(tip).toHaveCSS('opacity', '0', { timeout: 6000 });
+  await expect(page.locator('#bar')).toBeInViewport({ ratio: 1 }); // it stays while scrolling
+  const gap = async () => {
+    const [a, b] = [await link.boundingBox(), await page.locator('.drop path').boundingBox()];
+    return Math.abs(a.x - b.x) + Math.abs(a.width - b.width);
+  };
+  await expect.poll(gap).toBeLessThan(1);
+  await expect(page.locator('.message')).toHaveCSS('opacity', '0'); // small screens only
 });
 
 test('the phone menu opens, jumps to a section and closes', async ({ page }) => {
@@ -252,9 +254,12 @@ test('the phone menu opens, jumps to a section and closes', async ({ page }) => 
   await expect(menu).toBeHidden();
   await page.locator('#menuBtn').click();
   await expect(menu.locator('.social a').first()).toBeVisible();
-  await menu.getByText('Stack').click();
+  await menu.getByRole('link', { name: 'Stack' }).click();
   await expect(menu).toBeHidden();
+  await expect(page.locator('.message')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.message b')).toHaveText('Stack');
   await expect(page.locator('.here')).toHaveText('Stack');
+  await expect(page.locator('.message')).toHaveCSS('opacity', '0');
   await page.locator('#menuBtn').click();
   await page.keyboard.press('Escape');
   await expect(menu).toBeHidden();
