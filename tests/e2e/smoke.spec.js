@@ -331,6 +331,61 @@ test('reduced motion shows the signature already written', async ({ page }) => {
   await expect(page.locator('#signature [data-mask][mask]')).toHaveCount(0);
 });
 
+test.describe('the contact card', () => {
+  test.use({ timezoneId: 'Europe/London' });
+  const fillIn = async (form) => {
+    await form.getByLabel('Message').fill('Can we talk about SQLMind?');
+    await form.getByLabel('From').fill('Priya Sharma');
+    await form.getByLabel('Reply to').fill('priya@example.com');
+  };
+  test.beforeEach(({ page }) => page.addInitScript(() => sessionStorage.setItem('welcomed', '1')));
+
+  test('says what is missing, then flies across the globe once it is sent', async ({ page }) => {
+    let posted = '';
+    await page.route(/script\.google\.com/, (route) => {
+      posted = route.request().postData();
+      return route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, body: '{}' });
+    });
+    await page.goto('/');
+    const form = page.locator('#form');
+    await form.scrollIntoViewIfNeeded();
+    await expect(page.locator('#clock')).toContainText(/h 30 min behind me\.$/);
+    await expect(page.locator('.globe-tag').first()).toHaveText('You, in United Kingdom');
+    await page.getByLabel('Pretend I am in').selectOption('India');
+    await expect(page.locator('#clock')).toContainText('We share the same clock.');
+    await page.getByLabel('State', { exact: true }).selectOption('Punjab');
+    await expect(page.locator('.globe-tag').first()).toHaveText('You, in Punjab');
+    await expect(page.locator('#distance')).toHaveText(/^1,\d00 km to fly\.$/);
+
+    const post = form.getByRole('button', { name: 'Post it' });
+    await post.click();
+    await expect(page.locator('#msg')).toHaveText('Write a line or two first.');
+    await expect(form.getByLabel('Message')).toBeFocused();
+
+    await fillIn(form);
+    await expect(form.locator('#stamp')).toHaveAttribute('data-topic', 'hi');
+    await form.getByRole('radio', { name: 'A project' }).check();
+    await expect(form.locator('#stamp')).toHaveAttribute('data-topic', 'project');
+    await post.click();
+    await expect(page.locator('#sent')).toContainText('Thank you, Priya.', { timeout: 15000 });
+    await expect(page.locator('#sent')).toContainText('flew from Punjab, India to me in Pune');
+    expect(posted).toContain('[A project] Can we talk about SQLMind?');
+
+    await page.getByRole('button', { name: 'Write another' }).click();
+    await expect(form.getByLabel('Message')).toHaveValue('');
+  });
+
+  test('keeps what was written when sending fails', async ({ page }) => {
+    await page.route(/script\.google\.com/, (route) => route.abort());
+    await page.goto('/');
+    const form = page.locator('#form');
+    await fillIn(form);
+    await form.getByRole('button', { name: 'Post it' }).click();
+    await expect(page.locator('#msg')).toContainText('didn’t go through');
+    await expect(form.getByLabel('Message')).toHaveValue('Can we talk about SQLMind?');
+  });
+});
+
 test('the contact details fit a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/');

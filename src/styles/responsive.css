@@ -29,7 +29,6 @@
     justify-content: center;
   }
   .about-grid,
-  .contact-grid,
   .feature {
     grid-template-columns: 1fr;
     gap: 36px;

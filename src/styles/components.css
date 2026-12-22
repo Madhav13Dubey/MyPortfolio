@@ -203,55 +203,7 @@
   font-weight: 600;
 }
 
-/* ---------- contact form ---------- */
-.form {
-  display: grid;
-  gap: 18px;
-  padding: 30px;
-}
-.form:hover {
-  transform: none;
-  box-shadow: none;
-  border-color: var(--line);
-}
-.form label {
-  display: grid;
-  gap: 7px;
-  font-size: var(--fs-small);
-  font-weight: 500;
-}
-.form input,
-.form textarea {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--card);
-  color: var(--ink);
-  font: inherit;
-  resize: vertical;
-  transition: border-color 0.2s;
-}
-.form input:focus,
-.form textarea:focus {
-  outline: 0;
-  border-color: var(--ink);
-  box-shadow: var(--shadow-sm);
-}
-.form input:user-invalid,
-.form textarea:user-invalid {
-  border-color: var(--ink);
-  border-style: dashed;
-}
-#msg {
-  min-height: 1.4em;
-  font-size: var(--fs-small);
-  font-weight: 600;
-  color: var(--ink);
-}
-#msg.err {
-  text-decoration: underline;
-}
+/* ---------- honeypot field ---------- */
 .hp {
   position: absolute;
   left: -9999px;

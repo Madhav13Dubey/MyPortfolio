@@ -189,21 +189,8 @@
 }
 
 /* ---------- contact ---------- */
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
-  align-items: start;
-}
-.contact-list {
-  margin-top: 28px;
-  display: grid;
-  gap: 10px;
-  max-width: 400px;
-  padding: 0;
-  list-style: none;
-}
 .c-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -240,21 +227,26 @@
   width: 17px;
   height: 17px;
 }
+/* says "Copied" for a moment */
 .c-hint {
-  margin-left: auto;
-  color: var(--muted);
+  position: absolute;
+  right: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--accent-2);
   font-size: var(--fs-micro);
   opacity: 0;
-  transform: translateX(-8px);
-  transition:
-    opacity 0.25s,
-    transform 0.25s;
+  transition: opacity 0.25s;
+}
+.c-row.done .c-hint {
+  opacity: 1;
 }
 .c-row:hover,
 .c-row:focus-visible {
   border-color: var(--accent);
   box-shadow: 4px 4px 0 var(--accent);
-  transform: translateX(6px);
+  transform: translate(-3px, -3px);
 }
 .c-row:hover .c-ic,
 .c-row:focus-visible .c-ic {
@@ -262,39 +254,11 @@
   color: var(--bg);
   transform: rotate(-8deg) scale(1.08);
 }
-.c-row:hover .c-hint,
-.c-row:focus-visible .c-hint,
-.c-row.done .c-hint {
-  opacity: 1;
-  transform: none;
-}
-.c-row.done .c-hint {
-  color: var(--accent-2);
-}
-/* touch screens have no hover: keep the hint visible */
-@media (hover: none) {
-  .c-hint {
-    opacity: 0.8;
-    transform: none;
-  }
-}
-/* phones: no room beside the email, so the hint only shows up to say "Copied" */
 @media (max-width: 480px) {
   .c-row {
-    position: relative;
     gap: 10px;
     padding-inline: 12px;
     font-size: 0.9rem;
-  }
-  .c-hint {
-    position: absolute;
-    right: 12px;
-    padding: 4px 8px;
-    border-radius: 6px;
-    background: var(--card);
-  }
-  .c-row:not(.done) .c-hint {
-    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,377 @@
+/* ---------- contact: a postcard that flies around the globe ----------
+   Behaviour in contact-form.js (the card and stamps) and globe.js. */
+#contact h2 {
+  max-width: none;
+  margin-bottom: 10px;
+}
+.clock {
+  min-height: 1.7em; /* filled in by globe.js */
+  margin-bottom: 26px;
+}
+.clock b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.contact-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px 56px;
+}
+.post {
+  display: grid;
+  align-items: center;
+  perspective: 1400px;
+}
+.post [hidden] {
+  display: none;
+}
+
+/* the card: always paper, in both themes */
+.postcard {
+  --hand: 'Caveat', cursive;
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 30px 34px 28px;
+  border: 1px solid #1b1a17;
+  border-radius: 8px;
+  background: #fffdf6;
+  color: #1b1a17;
+  color-scheme: light;
+  box-shadow: 8px 8px 0 #1b1a17;
+  rotate: -1deg;
+}
+[data-theme='dark'] .postcard {
+  box-shadow: 8px 8px 0 var(--accent);
+}
+.postcard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 9px solid;
+  border-image: repeating-linear-gradient(
+      135deg,
+      #c0492a 0 14px,
+      transparent 14px 26px,
+      #2f5d50 26px 40px,
+      transparent 40px 52px
+    )
+    9;
+  pointer-events: none;
+}
+.postcard ::placeholder {
+  color: #736d62;
+  opacity: 1;
+}
+.dear {
+  padding: 8px 0 18px;
+  color: inherit;
+  font: 500 2rem/1 var(--hand);
+}
+.postcard textarea {
+  width: 100%;
+  height: 132px;
+  border: 0;
+  outline: 0;
+  background: repeating-linear-gradient(transparent 0 42px, #c9d6df 42px 44px) local;
+  color: #24456b;
+  font: 500 1.65rem/44px var(--hand);
+  resize: none;
+}
+.card-line {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  align-items: baseline;
+  border-bottom: 2px solid #1b1a17;
+  color: #5e5a52;
+  font-size: 0.82rem;
+}
+.card-line input {
+  width: 100%;
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #24456b;
+  font: 500 1.55rem/1.3 var(--hand);
+}
+.card-line input[type='email'] {
+  font: 500 1.02rem/1.95 var(--font-body);
+}
+.card-line:focus-within,
+.card-line:has([aria-invalid]) {
+  border-color: #c0492a;
+}
+.postcard textarea:focus-visible,
+.postcard textarea[aria-invalid] {
+  background-image: repeating-linear-gradient(transparent 0 42px, #c0492a 42px 44px);
+}
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#msg {
+  color: #a83a1e;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.postcard .btn {
+  flex: none;
+  border-color: #1b1a17;
+  background: #1b1a17;
+  color: #fbf7ef;
+}
+.postcard .btn:hover {
+  box-shadow: 3px 3px 0 #c0492a;
+}
+
+/* the sheet of stamps: the picked one leaves a gap and sticks to the corner */
+.stamp {
+  display: grid;
+  place-items: center;
+  outline: 4px dotted #fffdf6;
+  outline-offset: -2px;
+  background: #2f5d50;
+}
+.stamp[data-topic='project'] {
+  background: #f6d860;
+}
+.stamp[data-topic='question'] {
+  background: #b8d3e3;
+}
+.stamp[data-topic='hi'] {
+  background: #c0492a;
+}
+.stamp svg {
+  width: 78%;
+}
+#stamp {
+  position: absolute;
+  top: 22px;
+  right: 28px;
+  z-index: 1;
+  width: 68px;
+  height: 76px;
+  outline-width: 5px;
+  rotate: 4deg;
+}
+.postmark {
+  position: absolute;
+  top: 16px;
+  right: 62px;
+  z-index: 2;
+  width: 118px;
+  opacity: 0;
+  rotate: -12deg;
+}
+.posted .postmark {
+  animation: postmark 0.3s cubic-bezier(0.6, 0, 1, 0.6) forwards;
+}
+@keyframes postmark {
+  from {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+  to {
+    opacity: 0.75;
+    transform: none;
+  }
+}
+.stamps {
+  min-width: 0;
+  border: 0;
+}
+.stamps legend {
+  margin-bottom: 9px;
+  color: #5e5a52;
+  font-size: 0.82rem;
+}
+.stamp-sheet {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.stamp-sheet label {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  cursor: pointer;
+}
+.stamp-sheet input {
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* above a stamp that lifts on hover */
+  opacity: 0;
+  cursor: pointer;
+}
+.stamp-sheet .stamp {
+  height: 62px;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.stamp-sheet .stamp svg {
+  width: auto;
+  height: 82%;
+}
+.stamp-sheet label:hover input:not(:checked) + .stamp {
+  transform: translateY(-5px) rotate(-3deg);
+}
+.stamp-sheet input:checked + .stamp {
+  outline: 1.5px dashed #a79e8c;
+  background: #f1e9da;
+}
+.stamp-sheet input:checked + .stamp svg {
+  opacity: 0;
+}
+.stamp-sheet input:focus-visible + .stamp {
+  outline: 3px solid #c0492a;
+  outline-offset: 2px;
+}
+.stamp-name {
+  color: #5e5a52;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+}
+.stamp-sheet input:checked ~ .stamp-name {
+  color: #1b1a17;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #c0492a;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* after it has flown */
+.sent {
+  animation: sent-in 0.5s both;
+}
+.sent b {
+  display: block;
+  margin-bottom: 8px;
+  font: 600 clamp(1.7rem, 3.4vw, 2.5rem) / 1.15 var(--font-head);
+  letter-spacing: -0.02em;
+}
+.sent p {
+  margin-bottom: 18px;
+}
+@keyframes sent-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* the globe */
+.globe-side {
+  display: grid;
+  justify-items: center;
+  justify-self: end;
+  width: min(100%, 640px);
+  margin-top: -130px;
+}
+.globe {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.globe:active {
+  cursor: grabbing;
+}
+.globe canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.globe-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 4px 11px;
+  border: 1px solid var(--ink);
+  border-radius: 99px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.globe-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+  margin-top: -20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.globe-bar label {
+  color: var(--ink);
+  font-weight: 500;
+}
+.globe-bar select {
+  max-width: 190px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.globe-bar [hidden] {
+  display: none;
+}
+.globe-bar select:hover {
+  box-shadow: var(--shadow-sm);
+}
+html:not(.js) :is(.globe-side, .clock) {
+  display: none;
+}
+
+/* the other ways to reach me */
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 12px;
+  margin-top: 40px;
+}
+
+@media (max-width: 900px) {
+  .contact-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .post {
+    align-items: start; /* the thank-you sits right under the globe */
+  }
+  .globe-side {
+    order: -1;
+    justify-self: center;
+    width: min(100%, 460px);
+    margin: -20px 0 16px;
+  }
+  .contact-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .postcard {
+    padding: 28px 24px 24px;
+    rotate: 0deg;
+  }
+  .contact-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
