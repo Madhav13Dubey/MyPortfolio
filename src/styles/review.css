@@ -1,0 +1,693 @@
+/* ---------- "For future teammates" as a pull request (behaviour in review.js) ----------
+   States on .pr: .go (in view, branch draws), .ready (drawn), .busy, .merged, .stamped, .hit */
+.pr {
+  --pr-ok: var(--accent-2);
+  --pr-merged: #6b4fa3;
+  --pr-add: #dcebdf;
+  --pr-del: #f8ddd1;
+  --mono: ui-monospace, 'Cascadia Code', consolas, monospace;
+  --pop: cubic-bezier(0.3, 1.7, 0.5, 1);
+  position: relative;
+  border: 1px solid var(--ink);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 8px 8px 0 var(--pr-edge, var(--ink));
+}
+[data-theme='dark'] .pr {
+  --pr-merged: #b79cf0;
+  --pr-add: #1f3a31;
+  --pr-del: #472519;
+}
+.pr.merged {
+  --pr-edge: var(--pr-merged);
+  transition: box-shadow 0.5s 0.7s;
+}
+.pr.hit {
+  animation: pr-hit 0.35s;
+}
+@keyframes pr-hit {
+  30% {
+    transform: translate(3px, 4px) rotate(0.25deg);
+  }
+  65% {
+    transform: translate(-2px, 1px);
+  }
+}
+.pr [hidden] {
+  display: none;
+}
+.pr code {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--sand);
+  color: var(--ink);
+  font: 0.8rem var(--mono);
+  white-space: nowrap;
+}
+.pr b {
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+@keyframes pr-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* title and status */
+.pr-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 12px 20px;
+  padding: 28px 32px 20px;
+}
+.pr-top h3 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+.pr-top h3 span {
+  color: var(--muted);
+  font-weight: 500;
+}
+.pr-top p {
+  grid-column: 1 / -1;
+  font-size: 0.95rem;
+}
+.pr-pill {
+  display: grid;
+  overflow: hidden;
+  height: 36px;
+  border-radius: 99px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.pr-pill span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  background: var(--pr-ok);
+  color: var(--card);
+}
+.pr-pill span + span {
+  background: var(--pr-merged);
+}
+.pr-pill svg,
+.pr-log svg {
+  width: 16px;
+  height: 16px;
+}
+.merged .pr-pill span {
+  transform: translateY(-36px);
+  transition: transform 0.5s cubic-bezier(0.5, 0, 0.2, 1) 0.75s;
+}
+
+/* the branch: one dot per milestone, its text underneath */
+.pr-tree {
+  border-block: 1px solid var(--line);
+  background: var(--bg);
+}
+.pr-graph {
+  display: block;
+  width: calc(100% - 64px);
+  height: 148px;
+  margin: 8px 32px 0;
+  overflow: visible;
+}
+.pr-graph path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.pr-graph .main {
+  stroke: var(--ink);
+}
+.pr-graph .after {
+  stroke: var(--pr-merged);
+}
+.pr-graph :is(.branch, .join, .after) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.go .branch,
+.merged :is(.join, .after) {
+  stroke-dashoffset: 0;
+}
+.go .branch {
+  transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.3, 1);
+}
+.merged .join {
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.5, 0, 0.4, 1);
+}
+.merged .after {
+  transition: stroke-dashoffset 0.5s ease-out 0.6s;
+}
+.pr-graph text {
+  fill: var(--muted);
+  font: 600 0.8rem var(--mono);
+}
+.pr-graph circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pr-dot {
+  cursor: pointer;
+}
+.pr-dot .hit-area {
+  fill: transparent;
+}
+.pr-dot .face {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 4;
+  transform: scale(0);
+}
+.go .pr-dot .face {
+  transform: scale(1);
+  transition: transform 0.45s var(--pop) calc(var(--n) * 330ms + 580ms);
+}
+.ready .pr-dot .face {
+  transition:
+    transform 0.3s var(--pop),
+    fill 0.2s;
+}
+.pr-dot.on .face {
+  fill: var(--accent);
+}
+.ready .pr-dot.on .face {
+  transform: scale(1.45);
+}
+.pr-dot text {
+  font-weight: 500;
+  opacity: 0;
+  text-anchor: middle;
+}
+.go .pr-dot text {
+  opacity: 1;
+  transition: opacity 0.4s calc(var(--n) * 330ms + 730ms);
+}
+.pr-dot.on text {
+  fill: var(--ink);
+  font-weight: 700;
+}
+.pr-dot:focus-visible {
+  outline: none;
+}
+.pr-dot:focus-visible .hit-area {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.pr-node {
+  fill: var(--pr-merged);
+  transform: scale(0);
+}
+.merged .pr-node {
+  transform: scale(1);
+  transition: transform 0.5s var(--pop) 0.55s;
+}
+.pr-ring {
+  fill: none;
+  stroke: var(--pr-merged);
+  stroke-width: 3;
+  opacity: 0;
+}
+.merged .pr-ring {
+  animation: pr-ring 0.8s ease-out 0.6s;
+}
+@keyframes pr-ring {
+  from {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+.pr-commits {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.pr-commits li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 13px 32px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.pr-commits time {
+  flex: none;
+  color: var(--accent);
+  font: 600 0.8rem var(--mono);
+}
+/* with scripts, all lines share one spot and only the chosen one shows */
+.js .pr-commits li {
+  grid-area: 1 / 1;
+}
+.js .pr-commits li:not(.on) {
+  visibility: hidden;
+}
+.js .pr-commits .on {
+  animation: pr-in 0.3s;
+}
+
+/* the letter, and what happened to the request */
+.pr-cols {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+}
+.pr-talk {
+  min-width: 0;
+  padding: 30px 32px;
+  border-right: 1px solid var(--line);
+}
+.pr-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.pr-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--card);
+  font: 700 0.875rem var(--font-head);
+}
+.pr-talk > p {
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+.pr-talk .salute {
+  font: 600 1.15rem var(--font-head);
+}
+.pr-talk mark {
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 100% / 0 100%;
+  color: inherit;
+  transition: background-size 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.pr-talk mark.on {
+  background-size: 100% 100%;
+}
+/* the signature: written by signature.js, complete without it */
+.sig {
+  display: block;
+  overflow: visible;
+  width: min(100%, 250px);
+  margin-top: 18px;
+  fill: currentcolor;
+}
+.sig-mask {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sig-pen {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.sig-pen.on {
+  opacity: 1;
+}
+.pr-talk .sig-by {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font: 0.78rem var(--mono);
+}
+.pr-log {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-height: 146px; /* room for all three lines, so the button below never moves */
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.pr-log li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: pr-in 0.45s both;
+}
+.pr-log li:last-child {
+  animation-delay: 0.35s;
+}
+.pr-log i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--sand);
+}
+.pr-log .approved i {
+  background: var(--pr-ok);
+  color: var(--card);
+}
+.pr-log .joined i {
+  background: var(--pr-merged);
+  color: var(--card);
+}
+
+/* how I work, as a diff */
+.pr-work {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+  padding: 30px 32px;
+}
+.pr-diff {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: 0.84rem/1.55 var(--mono);
+}
+.pr-file {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 14px;
+  background: var(--sand);
+}
+.pr-file .plus {
+  color: var(--pr-ok);
+}
+.pr-file .minus {
+  margin-left: 8px;
+  color: var(--accent);
+}
+.pr-line {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  gap: 4px;
+  width: 100%;
+  padding: 7px 14px;
+  border: 0;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.js .pr-line {
+  clip-path: inset(0 100% 0 0);
+}
+.js .go .pr-line {
+  clip-path: inset(0);
+  transition: clip-path 0.45s calc(var(--n) * 160ms + 300ms);
+}
+.pr-line.del {
+  background: var(--pr-del);
+}
+.pr-line.del del {
+  text-decoration-color: var(--accent);
+}
+.pr-line.add {
+  background: var(--pr-add);
+  cursor: pointer;
+}
+.pr-line.add ins {
+  text-decoration: none;
+}
+.pr-line.add::after {
+  content: 'in the letter';
+  align-self: center;
+  color: var(--muted);
+  font: var(--fs-micro) var(--font-body);
+  opacity: 0;
+}
+.pr-line.add:is(:hover, :focus-visible, .on)::after {
+  opacity: 1;
+}
+.pr-line.add:is(:hover, .on) {
+  box-shadow: inset 4px 0 0 var(--pr-ok);
+}
+.pr-line.add:focus-visible {
+  outline-offset: -3px;
+}
+.pr-hint {
+  margin-top: -12px;
+  font-size: 0.84rem;
+}
+.pr-checks {
+  display: grid;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+.pr-checks li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.pr-checks span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+.pr-checks i {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+}
+.go .pr-checks i {
+  animation: pr-spin 0.7s linear infinite;
+}
+.pr-checks .ok i {
+  border-color: var(--pr-ok);
+  background: var(--pr-ok);
+  animation: pr-pop 0.4s var(--pop);
+}
+.pr-checks .ok i::after {
+  content: '';
+  position: absolute;
+  top: 1.5px;
+  left: 5.5px;
+  width: 4.5px;
+  height: 9px;
+  border: solid var(--card);
+  border-width: 0 2.5px 2.5px 0;
+  rotate: 42deg;
+}
+@keyframes pr-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes pr-pop {
+  from {
+    transform: scale(0.3);
+  }
+}
+
+/* the merge box */
+.pr-merge {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 18px 28px;
+  padding: 26px 32px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 13px 13px;
+  background: var(--sand);
+}
+.pr-say b {
+  display: block;
+  font: 600 1.15rem/1.3 var(--font-head);
+}
+.pr-say {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.pr-act {
+  display: flex;
+  gap: 10px;
+}
+html:not(.js) .pr-act {
+  display: none;
+}
+.pr-act input {
+  width: 170px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+.pr-go {
+  position: relative;
+  overflow: hidden;
+  min-width: 210px;
+  border-color: var(--pr-ok);
+  background: var(--pr-ok);
+  color: var(--card);
+}
+.pr-go::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--pr-merged);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.busy .pr-go::before {
+  transform: none;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pr-go span {
+  position: relative;
+}
+.pr-hello {
+  border-color: var(--pr-merged);
+  background: var(--pr-merged);
+}
+.pr-undo {
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* the stamp and the burst, once per merge */
+.pr-stamp {
+  position: absolute;
+  top: 42%;
+  right: 7%;
+  z-index: 1;
+  max-width: 80%;
+  padding: 10px 26px 8px;
+  border: 5px solid var(--pr-merged);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--pr-merged);
+  font: 700 clamp(2rem, 5vw, 3.4rem) / 1 var(--font-head);
+  letter-spacing: 0.03em;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  rotate: -9deg;
+}
+.pr-stamp small {
+  display: block;
+  margin-top: 6px;
+  font: 600 0.8rem var(--mono);
+  letter-spacing: 0;
+}
+.stamped .pr-stamp {
+  animation:
+    pr-slam 0.3s cubic-bezier(0.6, 0, 1, 0.6) forwards,
+    pr-lift 0.5s 1.9s forwards;
+}
+@keyframes pr-slam {
+  from {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pr-lift {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+.pr-bit {
+  position: absolute;
+  z-index: 1;
+  font: 700 1.25rem var(--mono);
+  pointer-events: none;
+}
+
+@media (max-width: 1100px) {
+  .pr-line.add::after {
+    content: none;
+  }
+}
+@media (max-width: 820px) {
+  .pr-top {
+    grid-template-columns: 1fr;
+    padding: 22px 20px 16px;
+  }
+  .pr-pill {
+    order: -1;
+    justify-self: start;
+  }
+  .pr-graph {
+    width: calc(100% - 40px);
+    height: 112px;
+    margin-inline: 20px;
+  }
+  .pr-dot text {
+    display: none;
+  }
+  .pr-commits li {
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 20px;
+  }
+  .pr-cols {
+    grid-template-columns: 1fr;
+  }
+  .pr-talk {
+    padding: 22px 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .pr-log {
+    min-height: 0;
+  }
+  .pr-work {
+    padding: 22px 20px;
+  }
+  .pr-merge {
+    grid-template-columns: 1fr;
+    padding: 22px 20px;
+  }
+  .pr-act {
+    flex-direction: column;
+  }
+  .pr-act input {
+    width: 100%;
+  }
+  .pr-undo {
+    order: 1;
+    padding: 6px;
+  }
+  .pr-stamp {
+    top: auto;
+    right: 12%;
+    bottom: 260px;
+  }
+}

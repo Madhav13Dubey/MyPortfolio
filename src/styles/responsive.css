@@ -34,7 +34,6 @@
     grid-template-columns: 1fr;
     gap: 36px;
   }
-  .projects,
   .profiles {
     grid-template-columns: 1fr 1fr;
   }
@@ -42,7 +41,6 @@
 
 /* phone */
 @media (max-width: 720px) {
-  .projects,
   .profiles {
     grid-template-columns: 1fr;
   }

@@ -1,8 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-// Keep tests hermetic: never wait on Google Fonts.
-test.beforeEach(({ page }) => page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort()));
-
 test('renders every section without console errors', async ({ page }) => {
   const errors = [];
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
@@ -13,7 +10,22 @@ test('renders every section without console errors', async ({ page }) => {
   for (const id of ['home', 'about', 'stack', 'featured', 'projects', 'profiles', 'contact']) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
-  expect(errors.filter((e) => !/fonts\.(googleapis|gstatic)|ERR_/.test(e))).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('the fonts come from the site itself', async ({ page }) => {
+  const outside = [];
+  page.on(
+    'request',
+    (r) => /^http/.test(r.url()) && !r.url().includes('127.0.0.1') && outside.push(r.url()),
+  );
+  await page.goto('/');
+  const loaded = () =>
+    page.evaluate(
+      () => document.fonts.check('700 20px Poppins') && document.fonts.check('16px Inter'),
+    );
+  await expect.poll(loaded).toBe(true);
+  expect(outside).toEqual([]);
 });
 
 test('experience tab shows the Truvis roles', async ({ page }) => {
@@ -112,7 +124,7 @@ test('tech stack filter narrows the tiles and updates the count', async ({ page 
   await expect(page.locator('#tiles .tile:not([hidden])').filter({ hasText: 'Java' })).toHaveCount(
     1,
   );
-  await page.getByRole('button', { name: 'All' }).click();
+  await page.getByRole('button', { name: 'All', exact: true }).click();
   await expect(count).toHaveText('20 tools');
 });
 
@@ -229,6 +241,103 @@ test('activity graphs read out a day and switch year', async ({ page }) => {
   await leetcode.getByRole('button', { name: '2024' }).click();
   await expect(say).toHaveText('29 submissions on 19 Dec 2024');
   await expect(leetcode.locator('.act-stats b').first()).toHaveText('839');
+});
+
+test('a project book opens on a working demo and closes the last one', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
+  await page.goto('/');
+  const shelf = page.locator('#shelf');
+  const spine = (name) => shelf.getByRole('button', { name, exact: true });
+  await expect(shelf.locator('.book.open h3')).toHaveText('ChatXplore');
+  await expect(shelf.locator('.demo > *')).not.toHaveCount(0);
+
+  await spine('URL Shortener').click();
+  await expect(shelf.locator('.book.open')).toHaveCount(1);
+  const shorten = shelf.getByRole('button', { name: 'Shorten', exact: true });
+  for (let i = 0; i < 5; i++) await shorten.click();
+  await expect(shelf.locator('.link-out')).toHaveText(/^shrink\.ify\/[\w-]{6}$/);
+  await shorten.click();
+  await expect(shelf.locator('.link-out')).toContainText('Too many requests');
+
+  await spine('Currency Converter').press('Enter');
+  await expect(shelf.locator('#book-money .spread')).toBeFocused();
+  await expect(shelf.locator('.money-out')).toHaveText('₹8,300.00');
+  await shelf.getByRole('button', { name: 'Swap currencies' }).click();
+  await expect(shelf.locator('.money-out')).toHaveText('$1.20');
+  await expect(shorten).toBeHidden();
+});
+
+test('on a phone the project books open one by one without closing each other', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
+  await page.goto('/');
+  const shelf = page.locator('#shelf');
+  await shelf.getByRole('button', { name: 'Gemini Clone' }).click();
+  await expect(shelf.locator('.book.open')).toHaveCount(2);
+  await expect(shelf.locator('.bot-msg').last()).toContainText('Two slow days beat one long one.');
+  await shelf.getByRole('button', { name: 'Gemini Clone' }).click();
+  await expect(shelf.locator('#book-bot')).toBeHidden();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(false);
+});
+
+test('a visitor can merge the pull request and say hello', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
+  await page.goto('/');
+  const pr = page.locator('#pr');
+  await expect(pr.locator('.pr-dot')).toHaveCount(5);
+  await pr.locator('.pr-dot').nth(3).focus();
+  await expect(pr.locator('.pr-commits .on')).toContainText('Build SQLMind');
+  await pr.getByRole('button', { name: /speak up quickly/ }).click();
+  await expect(pr.locator('mark.on')).toHaveText('I’ll speak up quickly when I’m stuck,');
+
+  await pr.getByLabel('Your name (optional)').fill('<b>Priya</b>');
+  await pr.getByRole('button', { name: 'Approve and merge' }).click();
+  await expect(pr.getByRole('status')).toContainText('<b>Priya</b>, you have a new teammate');
+  await pr.getByRole('button', { name: 'Undo merge' }).click();
+  await expect(pr).not.toHaveClass(/merged/);
+
+  await pr.getByLabel('Your name (optional)').fill('Priya');
+  await page.keyboard.press('Enter');
+  const hello = pr.getByRole('link', { name: 'Say hello to Madhav' });
+  await expect(hello).toBeFocused();
+  await page.locator('#form [name=Name]').fill('Priya S');
+  await hello.click();
+  await expect(page.locator('#contact')).toBeInViewport();
+  await expect(page.locator('#form [name=Name]')).toHaveValue('Priya S'); // kept as typed
+  await expect(page.locator('#form [name=Message]')).toHaveValue(/^Hi Madhav, it's Priya\. I just/);
+});
+
+test('the letter is signed once it is in view', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
+  await page.goto('/');
+  const signature = page.getByRole('img', { name: 'Signature of Madhav Dubey' });
+  const unwritten = signature.locator('[data-mask][mask]');
+  await expect(unwritten).toHaveCount(11);
+  await signature.scrollIntoViewIfNeeded();
+  await expect(signature.locator('.sig-pen')).toHaveClass(/on/);
+  await expect(unwritten).toHaveCount(0, { timeout: 9000 });
+  await expect(signature.locator('.sig-pen')).not.toHaveClass(/on/);
+});
+
+test('reduced motion shows the signature already written', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('#signature [data-mask]')).toHaveCount(11);
+  await expect(page.locator('#signature [data-mask][mask]')).toHaveCount(0);
+});
+
+test('the contact details fit a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  for (const part of ['.contact-list', '#form']) {
+    const { x, width } = await page.locator(`#contact ${part}`).boundingBox();
+    expect(x + width).toBeLessThanOrEqual(320);
+  }
 });
 
 test('the liquid drop runs to the clicked link and the bar stays on screen', async ({ page }) => {

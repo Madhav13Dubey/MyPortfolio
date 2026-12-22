@@ -35,20 +35,27 @@
         ]
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media = 'all'"
+      rel="preload"
+      href="/src/assets/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+    <link
+      rel="preload"
+      href="/src/assets/fonts/poppins-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/src/assets/fonts/poppins-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/src/styles/main.css" />
     <script>
       document.documentElement.classList.add('js');
@@ -655,138 +662,303 @@
           <span class="mark">shipped</span>
           between classes.
         </h2>
-        <div class="projects">
-          <article class="card project reveal">
-            <img
-              src="/src/assets/images/projects/amazon-clone.webp"
-              alt="Amazon clone screenshot"
-              width="900"
-              height="560"
-              loading="lazy"
-            />
-            <div class="p-body">
-              <h3>Amazon Clone</h3>
-              <p>A pixel-faithful Amazon UI, built to practise front-end fundamentals.</p>
-              <ul class="tags">
-                <li>HTML</li>
-                <li>CSS</li>
-              </ul>
-              <a
-                class="link"
-                href="https://github.com/Madhav13Dubey/Mini-Amazon-UI"
-                target="_blank"
-                rel="noopener"
-              >
-                View on GitHub
-                <span class="arr" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-          <article class="card project reveal">
-            <img
-              src="/src/assets/images/projects/url-shortener.webp"
-              alt="URL shortener screenshot"
-              width="900"
-              height="560"
-              loading="lazy"
-            />
-            <div class="p-body">
-              <h3>URL Shortener</h3>
-              <p>Short links with redirection and rate limiting, so they're harder to abuse.</p>
-              <ul class="tags">
-                <li>Node.js</li>
-                <li>Express</li>
-              </ul>
-            </div>
-          </article>
-          <article class="card project reveal">
-            <img
-              src="/src/assets/images/projects/currency.webp"
-              alt="Currency converter screenshot"
-              width="900"
-              height="560"
-              loading="lazy"
-            />
-            <div class="p-body">
-              <h3>Currency Converter</h3>
-              <p>Converts between currencies in real time using a live exchange-rate API.</p>
-              <ul class="tags">
-                <li>JavaScript</li>
-                <li>API</li>
-              </ul>
-            </div>
-          </article>
-          <article class="card project reveal">
-            <img
-              src="/src/assets/images/projects/gemini.webp"
-              alt="Gemini clone screenshot"
-              width="900"
-              height="560"
-              loading="lazy"
-            />
-            <div class="p-body">
-              <h3>Gemini Clone</h3>
-              <p>A chatbot interface that answers through an API, with dynamic responses.</p>
-              <ul class="tags">
-                <li>React</li>
-                <li>Node.js</li>
-              </ul>
-            </div>
-          </article>
-          <article class="card project reveal">
-            <img
-              src="/src/assets/images/projects/chatxplore.webp"
-              alt="Chat analyzer screenshot"
-              width="900"
-              height="560"
-              loading="lazy"
-            />
-            <div class="p-body">
-              <h3>ChatXplore</h3>
-              <p>Analyzes WhatsApp group chats: message frequency, active hours and engagement.</p>
-              <ul class="tags">
-                <li>Python</li>
-                <li>Data</li>
-              </ul>
-              <a
-                class="link"
-                href="https://github.com/Madhav13Dubey/ChatXplore"
-                target="_blank"
-                rel="noopener"
-              >
-                View on GitHub
-                <span class="arr" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-          <article class="card project reveal">
-            <img
-              src="/src/assets/images/projects/portfolio.webp"
-              alt="Portfolio site preview"
-              width="900"
-              height="560"
-              loading="lazy"
-            />
-            <div class="p-body">
-              <h3>This Portfolio</h3>
-              <p>A fast, accessible personal site built with Vite and a full CI pipeline.</p>
-              <ul class="tags">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JS</li>
-                <li>Vite</li>
-              </ul>
-              <a
-                class="link"
-                href="https://github.com/Madhav13Dubey/MyPortfolio"
-                target="_blank"
-                rel="noopener"
-              >
-                View on GitHub
-                <span class="arr" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+        <div class="shelf reveal" id="shelf">
+          <div class="shelf-row">
+            <article
+              class="book open"
+              data-demo="chat"
+              style="--cover: #2f5d50; --title: #fbf7ef; --tall: 410px; --long: 96%"
+            >
+              <button class="spine" type="button" aria-expanded="true" aria-controls="book-chat">
+                <span class="spine-no" aria-hidden="true">01</span>
+                <span class="spine-name">ChatXplore</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 5h16v11H10l-5 4v-4H4z" />
+                  <path d="M8 12v-1M12 12V8M16 12v-2" />
+                </svg>
+              </button>
+              <div class="pages" id="book-chat">
+                <div class="spread" tabindex="-1">
+                  <div class="page page-text">
+                    <h3>ChatXplore</h3>
+                    <p>
+                      Reads an exported WhatsApp chat and shows who talks most, when, and about
+                      what.
+                    </p>
+                    <ul class="tags">
+                      <li>Python</li>
+                      <li>React</li>
+                    </ul>
+                    <div class="page-links">
+                      <a
+                        class="btn small primary"
+                        href="https://chatdetective.vercel.app"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Open the app: ChatXplore"
+                      >
+                        Open the app
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a
+                        class="btn small"
+                        href="https://github.com/Madhav13Dubey/ChatXplore"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Code: ChatXplore"
+                      >
+                        Code
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="page page-demo"><div class="demo"></div></div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="book"
+              data-demo="link"
+              style="--cover: var(--c-yellow); --title: #1b1a17; --tall: 372px; --long: 86%"
+            >
+              <button class="spine" type="button" aria-expanded="false" aria-controls="book-link">
+                <span class="spine-no" aria-hidden="true">02</span>
+                <span class="spine-name">URL Shortener</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"
+                  />
+                </svg>
+              </button>
+              <div class="pages" id="book-link">
+                <div class="spread" tabindex="-1">
+                  <div class="page page-text">
+                    <h3>URL Shortener</h3>
+                    <p>Turns long links into six characters, and stops anyone hammering it.</p>
+                    <ul class="tags">
+                      <li>Node.js</li>
+                      <li>Express</li>
+                      <li>MongoDB</li>
+                    </ul>
+                    <div class="page-links">
+                      <a
+                        class="btn small primary"
+                        href="https://github.com/Madhav13Dubey/Shrinkify"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Code: URL Shortener"
+                      >
+                        Code
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="page page-demo"><div class="demo"></div></div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="book"
+              data-demo="money"
+              style="--cover: var(--c-sage); --title: #1b1a17; --tall: 436px; --long: 100%"
+            >
+              <button class="spine" type="button" aria-expanded="false" aria-controls="book-money">
+                <span class="spine-no" aria-hidden="true">03</span>
+                <span class="spine-name">Currency Converter</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 9h15l-4-4M20 15H5l4 4" />
+                </svg>
+              </button>
+              <div class="pages" id="book-money">
+                <div class="spread" tabindex="-1">
+                  <div class="page page-text">
+                    <h3>Currency Converter</h3>
+                    <p>Pick two of 160+ currencies and get the amount from an exchange-rate API.</p>
+                    <ul class="tags">
+                      <li>JavaScript</li>
+                      <li>REST API</li>
+                    </ul>
+                  </div>
+                  <div class="page page-demo"><div class="demo"></div></div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="book"
+              data-demo="bot"
+              style="--cover: var(--c-sky); --title: #1b1a17; --tall: 390px; --long: 90%"
+            >
+              <button class="spine" type="button" aria-expanded="false" aria-controls="book-bot">
+                <span class="spine-no" aria-hidden="true">04</span>
+                <span class="spine-name">Gemini Clone</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z" />
+                </svg>
+              </button>
+              <div class="pages" id="book-bot">
+                <div class="spread" tabindex="-1">
+                  <div class="page page-text">
+                    <h3>Gemini Clone</h3>
+                    <p>
+                      A chat interface that sends your question to an API and types back the answer.
+                    </p>
+                    <ul class="tags">
+                      <li>React</li>
+                      <li>Node.js</li>
+                    </ul>
+                    <div class="page-links">
+                      <a
+                        class="btn small primary"
+                        href="https://github.com/Madhav13Dubey/Gemini_clone"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Code: Gemini Clone"
+                      >
+                        Code
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="page page-demo"><div class="demo"></div></div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="book"
+              data-demo="store"
+              style="--cover: var(--c-clay); --title: #1b1a17; --tall: 352px; --long: 82%"
+            >
+              <button class="spine" type="button" aria-expanded="false" aria-controls="book-store">
+                <span class="spine-no" aria-hidden="true">05</span>
+                <span class="spine-name">Amazon Clone</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 4h3l2 11h10l2-8H7" />
+                  <circle cx="9" cy="19" r="1.3" />
+                  <circle cx="17" cy="19" r="1.3" />
+                </svg>
+              </button>
+              <div class="pages" id="book-store">
+                <div class="spread" tabindex="-1">
+                  <div class="page page-text">
+                    <h3>Amazon Clone</h3>
+                    <p>
+                      My first web project: the Amazon home page rebuilt with nothing but HTML and
+                      CSS.
+                    </p>
+                    <ul class="tags">
+                      <li>HTML</li>
+                      <li>CSS</li>
+                    </ul>
+                    <div class="page-links">
+                      <a
+                        class="btn small primary"
+                        href="https://github.com/Madhav13Dubey/Mini-Amazon-UI"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Code: Amazon Clone"
+                      >
+                        Code
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="page page-demo"><div class="demo"></div></div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="book"
+              data-demo="site"
+              style="--cover: #c0492a; --title: #fbf7ef; --tall: 420px; --long: 94%"
+            >
+              <button class="spine" type="button" aria-expanded="false" aria-controls="book-site">
+                <span class="spine-no" aria-hidden="true">06</span>
+                <span class="spine-name">This Portfolio</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 4h18v16H3zM3 9h18M7 6.5h.01M10 6.5h.01" />
+                </svg>
+              </button>
+              <div class="pages" id="book-site">
+                <div class="spread" tabindex="-1">
+                  <div class="page page-text">
+                    <h3>This Portfolio</h3>
+                    <p>
+                      The site you are on. No framework, tested on every push, and it opens with a
+                      curtain.
+                    </p>
+                    <ul class="tags">
+                      <li>Vite</li>
+                      <li>JavaScript</li>
+                      <li>CI</li>
+                    </ul>
+                    <div class="page-links">
+                      <a
+                        class="btn small primary"
+                        href="https://github.com/Madhav13Dubey/MyPortfolio"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Code: This Portfolio"
+                      >
+                        Code
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="page page-demo"><div class="demo"></div></div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="shelf-plank"></div>
+          <p class="shelf-hint">Pick a book to open it. The apps inside work.</p>
         </div>
       </section>
 
@@ -1650,22 +1822,304 @@
           For future
           <span class="mark">teammates.</span>
         </h2>
-        <article class="letter reveal">
-          <p class="salute">Dear future teammate,</p>
-          <p>
-            I do my best work alongside curious, kind people who aren’t afraid to ask good
-            questions. I’d much rather ship something small, working, and honest than something
-            massive and vague.
-          </p>
-          <p>
-            I’m early in my career, and I own that it means I bring fresh energy, zero ego, and a
-            genuine hunger to grow. I’ll speak up quickly when I’m stuck, and I’ll document and
-            share what I learn so the next person doesn't hit the same wall.
-          </p>
-          <p>
-            If that sounds like the kind of energy your team values, let’s talk. Thanks for reading.
-          </p>
-          <p class="sign">Madhav Dubey</p>
+        <article class="pr reveal" id="pr">
+          <header class="pr-top">
+            <h3>
+              Add Madhav to your team
+              <span>#1</span>
+            </h3>
+            <div class="pr-pill">
+              <span>
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="4" cy="3.5" r="1.8" />
+                  <circle cx="4" cy="12.5" r="1.8" />
+                  <circle cx="12" cy="12.5" r="1.8" />
+                  <path d="M4 5.5v5M12 10.5V6q0-2.5-3-2.5M10.5 1.5l-2 2 2 2" />
+                </svg>
+                Open
+              </span>
+              <span aria-hidden="true">
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="4" cy="3.5" r="1.8" />
+                  <circle cx="4" cy="12.5" r="1.8" />
+                  <circle cx="12" cy="8" r="1.8" />
+                  <path d="M4 5.5v5M4 5.5q1 2.5 6 2.5" />
+                </svg>
+                Merged
+              </span>
+            </div>
+            <p data-when="open">
+              <b>Madhav</b>
+              wants to merge 5 commits into
+              <code>your-team</code>
+              from
+              <code>madhav</code>
+            </p>
+            <p data-when="merged" hidden>
+              <b data-who>You</b>
+              merged 5 commits into
+              <code>your-team</code>
+            </p>
+          </header>
+          <div class="pr-tree">
+            <svg
+              class="pr-graph"
+              role="group"
+              aria-label="Milestones, as commits on a branch"
+            ></svg>
+            <ol class="pr-commits">
+              <li class="on">
+                <time>2022</time>
+                <span>Start B.Tech in CSE (AI &amp; ML) at BIT Mesra</span>
+              </li>
+              <li>
+                <time>2025</time>
+                <span>Ship college projects between classes</span>
+              </li>
+              <li>
+                <time>Dec 2025</time>
+                <span>Join Truvis.ai as a Software Development Engineer Intern</span>
+              </li>
+              <li>
+                <time>2026</time>
+                <span>Build SQLMind, which turns plain English into SQL</span>
+              </li>
+              <li>
+                <time>Jul 2026</time>
+                <span>Become Software Development Engineer I</span>
+              </li>
+              <li>
+                <time>Now</time>
+                <span>Join your team</span>
+              </li>
+            </ol>
+          </div>
+          <div class="pr-cols">
+            <div class="pr-talk">
+              <div class="pr-who">
+                <span class="pr-avatar" aria-hidden="true">MD</span>
+                <span>
+                  <b>Madhav Dubey</b>
+                  wrote a note
+                </span>
+              </div>
+              <p class="salute">Dear future teammate,</p>
+              <p>
+                I do my best work alongside curious, kind people who aren’t afraid to ask good
+                questions.
+                <mark data-habit="small">
+                  I’d much rather ship something small, working, and honest than something massive
+                  and vague.
+                </mark>
+              </p>
+              <p>
+                I’m early in my career, and I own that it means I bring fresh energy, zero ego, and
+                a genuine hunger to grow.
+                <mark data-habit="speak">I’ll speak up quickly when I’m stuck,</mark>
+                and
+                <mark data-habit="share">
+                  I’ll document and share what I learn so the next person doesn’t hit the same wall.
+                </mark>
+              </p>
+              <p>
+                If that sounds like the kind of energy your team values, let’s talk. Thanks for
+                reading.
+              </p>
+              <!-- prettier-ignore -->
+              <svg class="sig" id="signature" viewBox="-20 -850 4300 1240" role="img" aria-label="Signature of Madhav Dubey">
+<defs><mask id="sig-0" class="sig-mask" maskUnits="userSpaceOnUse" x="-100" y="-900" width="4500" height="1400" stroke-width="66"><path d="M358 -514C348 -504 326 -481 300 -457C274 -433 233 -398 200 -372C168 -346 129 -318 105 -303C81 -288 69 -284 55 -283C42 -282 30 -285 24 -295C18 -305 17 -321 21 -345C25 -369 36 -407 50 -440C64 -472 80 -504 105 -540C130 -576 163 -618 200 -655C238 -692 290 -737 330 -762C370 -787 410 -794 440 -803C470 -812 491 -816 510 -815C529 -814 547 -807 555 -795C563 -783 564 -767 560 -745C556 -722 545 -691 530 -660C515 -629 500 -604 470 -560C440 -516 395 -452 350 -395C305 -338 254 -281 200 -218C146 -155 54 -49 25 -15C39 -27 73 -53 110 -88C148 -122 202 -177 250 -222C298 -267 350 -312 400 -358C450 -403 495 -447 550 -495C605 -543 700 -620 730 -645C723 -632 720 -611 690 -565C660 -519 598 -435 550 -370C502 -305 450 -235 400 -175C350 -115 275 -39 250 -12C263 -24 292 -49 330 -83C368 -117 427 -167 480 -215C533 -263 588 -314 650 -370C712 -426 792 -499 850 -552C908 -605 953 -647 1000 -688C1047 -728 1110 -777 1132 -795C1124 -779 1102 -732 1082 -700C1062 -667 1043 -642 1010 -600C977 -558 917 -492 882 -450C847 -408 827 -383 800 -350C773 -317 752 -292 718 -250C684 -208 630 -142 598 -100C566 -58 550 -34 527 0C504 34 478 73 462 102C446 131 436 159 430 175C424 191 420 197 424 200C428 204 441 202 455 196C469 190 492 178 510 166C529 155 557 134 566 127" /></mask>
+<mask id="sig-1" class="sig-mask" maskUnits="userSpaceOnUse" x="-100" y="-900" width="4500" height="1400" stroke-width="50"><path d="M1025 -262C1013 -261 976 -263 950 -257C924 -251 898 -242 870 -226C842 -209 804 -184 780 -158C756 -132 738 -93 728 -70C718 -47 720 -32 721 -22C722 -12 720 -7 733 -12C746 -17 777 -36 800 -52C823 -67 848 -86 870 -105C893 -124 913 -143 935 -165C957 -187 986 -219 1000 -235C1015 -250 1018 -254 1022 -258C1012 -245 982 -205 960 -178C938 -151 910 -123 892 -98C874 -73 860 -45 852 -30C844 -15 844 -13 846 -9C848 -5 845 0 862 -8C879 -16 920 -37 950 -55C980 -72 1025 -103 1040 -113" /></mask>
+<mask id="sig-2" class="sig-mask" maskUnits="userSpaceOnUse" x="-100" y="-900" width="4500" height="1400" stroke-width="50"><path d="M1330 -258C1315 -254 1273 -248 1240 -235C1207 -222 1161 -202 1130 -180C1099 -158 1074 -129 1055 -105C1036 -81 1022 -51 1016 -35C1010 -19 1012 -11 1018 -9C1024 -6 1031 -10 1050 -20C1069 -30 1103 -52 1130 -70C1157 -88 1183 -104 1210 -128C1237 -152 1270 -190 1290 -212C1310 -234 1322 -250 1328 -258" /><path d="M1690 -652C1678 -640 1652 -615 1620 -580C1588 -545 1546 -493 1500 -440C1454 -387 1388 -314 1345 -262C1302 -210 1268 -168 1240 -130C1212 -92 1188 -56 1175 -35C1162 -14 1161 -7 1163 -2C1166 3 1176 2 1190 -3C1205 -8 1230 -21 1250 -32C1270 -42 1289 -52 1310 -66C1331 -79 1367 -105 1378 -113" /></mask>
+<mask id="sig-3" class="sig-mask" maskUnits="userSpaceOnUse" x="-100" y="-900" width="4500" height="1400" stroke-width="50"><path d="M1482 -232C1497 -243 1534 -270 1570 -300C1606 -330 1653 -368 1700 -412C1747 -456 1814 -524 1850 -562C1886 -600 1901 -619 1915 -640C1929 -660 1932 -676 1932 -685C1932 -694 1925 -696 1915 -692C1905 -688 1893 -679 1870 -660C1848 -640 1808 -603 1780 -575C1752 -547 1738 -532 1700 -490C1662 -447 1600 -377 1550 -320C1500 -262 1445 -198 1400 -145C1355 -92 1300 -27 1280 -3C1293 -12 1332 -35 1360 -55C1388 -74 1415 -95 1450 -120C1485 -145 1538 -182 1570 -203C1602 -224 1623 -236 1640 -245C1657 -254 1668 -260 1674 -258C1680 -256 1680 -247 1674 -235C1668 -223 1657 -205 1640 -185C1623 -164 1593 -136 1570 -112C1547 -88 1515 -59 1500 -42C1485 -25 1479 -16 1478 -10C1477 -4 1480 -5 1492 -8C1504 -11 1530 -18 1550 -26C1570 -34 1585 -40 1610 -55C1635 -69 1683 -103 1698 -113" /></mask>
+<mask id="sig-4" class="sig-mask" maskUnits="userSpaceOnUse" x="-100" y="-900" width="4500" height="1400" stroke-width="50"><path d="M1979 -262C1967 -261 1930 -263 1904 -257C1878 -251 1852 -242 1824 -226C1796 -209 1758 -184 1734 -158C1710 -132 1692 -93 1682 -70C1672 -47 1674 -32 1675 -22C1676 -12 1674 -7 1687 -12C1700 -17 1731 -36 1754 -52C1777 -67 1802 -86 1824 -105C1847 -124 1867 -143 1889 -165C1911 -187 1940 -219 1954 -235C1969 -250 1972 -254 1976 -258C1966 -245 1936 -205 1914 -178C1892 -151 1864 -123 1846 -98C1828 -73 1814 -45 1806 -30C1798 -15 1798 -13 1800 -9C1802 -5 1799 0 1816 -8C1833 -16 1874 -37 1904 -55C1934 -72 1979 -103 1994 -113" /></mask>
+<mask id="sig-5" class="sig-mask" maskUnits="userSpaceOnUse" x="-100" y="-900" width="4500" height="1400" stroke-width="54"><path d="M2118 -258C2108 -245 2080 -206 2060 -178C2040 -150 2017 -114 2000 -88C1983 -62 1967 -35 1960 -22C1953 -8 1954 -10 1956 -7C1958 -4 1961 -4 1972 -6C1983 -8 2000 -9 2020 -20C2040 -31 2068 -53 2090 -72C2112 -91 2130 -113 2150 -135C2170 -157 2197 -187 2210 -205C2223 -223 2227 -237 2229 -245C2231 -253 2227 -255 2222 -254C2217 -253 2210 -250 2200 -238C2191 -226 2175 -200 2165 -180C2155 -160 2144 -136 2138 -120C2132 -104 2130 -92 2131 -85C2132 -78 2132 -75 2142 -76C2152 -77 2175 -85 2190 -92C2205 -99 2224 -112 2231 -116" /></mask>
+<mask id="sig-6" class="sig-mask" maskUnits="userSpaceOnUse" x="-100" y="-900" width="4500" height="1400" stroke-width="60"><path d="M3050 -600C3035 -578 3002 -524 2960 -470C2918 -416 2852 -338 2800 -275C2748 -212 2693 -143 2650 -90C2607 -37 2572 6 2540 42C2508 78 2478 109 2460 125C2443 141 2441 144 2435 138C2429 132 2423 110 2422 90C2421 70 2423 48 2428 20C2433 -8 2442 -49 2450 -80C2458 -111 2470 -145 2478 -165C2486 -185 2496 -192 2500 -198C2498 -187 2486 -157 2488 -135C2490 -113 2496 -86 2510 -65C2524 -44 2545 -22 2570 -10C2595 3 2622 11 2660 10C2698 9 2743 5 2800 -18C2857 -41 2937 -81 3000 -128C3063 -175 3128 -239 3180 -298C3232 -357 3283 -428 3310 -480C3337 -532 3342 -573 3342 -610C3342 -647 3327 -681 3310 -702C3293 -723 3267 -730 3240 -735C3213 -740 3190 -740 3150 -734C3110 -728 3050 -718 3000 -698C2950 -678 2898 -655 2850 -615C2802 -575 2748 -515 2710 -460C2672 -405 2637 -330 2620 -285C2603 -240 2605 -216 2607 -190C2609 -164 2618 -144 2632 -130C2646 -116 2665 -108 2690 -107C2715 -106 2745 -110 2780 -125C2815 -140 2867 -172 2900 -195C2933 -218 2957 -243 2980 -263C3003 -282 3028 -304 3037 -312" /></mask>
+<mask id="sig-7" class="sig-mask" maskUnits="userSpaceOnUse" x="-100" y="-900" width="4500" height="1400" stroke-width="48"><path d="M3103 -105C3116 -113 3156 -135 3180 -152C3205 -169 3232 -189 3250 -205C3268 -221 3282 -242 3288 -250C3280 -238 3261 -206 3240 -178C3219 -150 3180 -108 3160 -83C3140 -57 3125 -37 3118 -25C3111 -13 3113 -12 3116 -10C3119 -8 3121 -7 3135 -14C3149 -21 3174 -35 3200 -52C3226 -69 3260 -91 3290 -115C3320 -138 3348 -168 3380 -193C3413 -217 3468 -250 3485 -262C3471 -248 3429 -212 3400 -180C3371 -148 3332 -100 3310 -72C3288 -44 3277 -24 3270 -12C3263 0 3264 -4 3266 -2C3269 0 3271 4 3285 -2C3299 -8 3320 -19 3350 -38C3380 -57 3448 -101 3467 -114" /></mask>
+<mask id="sig-8" class="sig-mask" maskUnits="userSpaceOnUse" x="-100" y="-900" width="4500" height="1400" stroke-width="50"><path d="M3540 -187C3558 -201 3610 -238 3650 -272C3690 -305 3735 -347 3780 -388C3825 -429 3883 -482 3920 -520C3957 -558 3982 -592 4000 -615C4018 -638 4025 -652 4027 -660C4029 -668 4023 -668 4010 -662C3997 -656 3982 -650 3950 -625C3918 -600 3865 -552 3820 -510C3775 -468 3725 -423 3680 -372C3635 -321 3587 -255 3550 -205C3513 -155 3480 -102 3460 -70C3441 -38 3436 -25 3433 -15C3430 -4 3433 -6 3442 -7C3452 -8 3470 -10 3490 -22C3510 -34 3538 -59 3560 -80C3582 -101 3602 -125 3620 -148C3638 -171 3659 -203 3670 -220C3681 -237 3686 -245 3686 -250C3686 -255 3681 -256 3672 -250C3663 -244 3645 -232 3630 -215C3615 -197 3591 -164 3580 -145C3569 -125 3564 -110 3563 -98C3562 -86 3567 -77 3575 -74C3583 -71 3593 -72 3610 -79C3627 -86 3667 -110 3678 -116" /></mask>
+<mask id="sig-9" class="sig-mask" maskUnits="userSpaceOnUse" x="-100" y="-900" width="4500" height="1400" stroke-width="54"><path d="M3692 -102C3707 -109 3750 -125 3780 -142C3810 -159 3849 -186 3870 -204C3891 -222 3903 -240 3908 -250C3913 -260 3908 -265 3900 -266C3892 -267 3877 -265 3860 -258C3843 -251 3822 -237 3800 -222C3778 -207 3750 -189 3730 -170C3710 -150 3693 -125 3680 -105C3667 -85 3659 -65 3654 -50C3649 -35 3650 -23 3652 -15C3654 -7 3655 -3 3668 -4C3681 -5 3708 -13 3730 -22C3752 -30 3773 -40 3800 -55C3827 -70 3878 -104 3893 -114" /></mask>
+<mask id="sig-10" class="sig-mask" maskUnits="userSpaceOnUse" x="-100" y="-900" width="4500" height="1400" stroke-width="56"><path d="M3878 -105C3892 -113 3935 -136 3960 -153C3985 -170 4013 -192 4030 -208C4047 -224 4057 -243 4062 -250C4053 -237 4030 -201 4010 -175C3990 -149 3959 -119 3940 -95C3921 -71 3903 -46 3895 -32C3887 -18 3889 -13 3891 -10C3894 -7 3897 -6 3910 -12C3923 -18 3943 -28 3970 -46C3997 -64 4040 -94 4070 -118C4100 -142 4122 -164 4150 -188C4178 -212 4225 -248 4240 -260C4228 -247 4198 -219 4170 -185C4142 -151 4102 -95 4070 -55C4038 -15 4012 18 3980 55C3948 93 3917 129 3880 170C3843 211 3790 270 3760 300C3730 330 3714 341 3700 350C3687 359 3682 359 3679 353C3676 347 3673 335 3680 315C3687 295 3697 265 3720 235C3743 205 3780 170 3820 137C3860 104 3925 60 3960 38C3995 16 4003 18 4030 5C4057 -8 4086 -18 4120 -38C4154 -58 4217 -100 4236 -113" /></mask></defs>
+<path data-mask="sig-0" d="M27-5Q4-5 0-17Q0-30 86-133Q172-236 275-356Q378-477 464-601Q550-726 550-777Q550-809 517-809Q463-809 403-780Q343-752 291-706Q238-661 189-605Q140-549 106-494Q29-374 29-319Q29-290 53-290Q86-290 160-346Q234-402 291-458L348-513Q350-515 355-515Q359-515 359-512L357-508Q348-499 333-483Q317-467 274-427Q231-388 194-357Q156-327 113-302Q70-277 45-277Q9-277 9-320Q9-364 35-426Q60-489 109-557Q157-625 218-685Q278-745 357-784Q436-823 514-823Q534-823 553-808Q572-794 572-764Q572-735 551-687Q529-639 486-575Q443-511 407-459Q370-408 310-334Q249-260 225-231Q201-203 154-147Q155-146 163-152Q589-538 644-587Q699-636 704-641Q708-646 710-648Q718-656 731-656Q743-656 743-644Q743-614 656-492Q568-370 481-259Q394-148 394-144L395-143Q456-196 646-372Q835-549 977-677Q1118-805 1134-805Q1145-805 1145-791Q1145-764 1100-695Q1054-626 937-478Q932-472 775-284Q429 129 429 193Q429 197 436 197Q442 197 486 175Q529 152 546 137Q563 122 566 122Q569 122 569 127Q569 131 567 133Q556 147 500 179Q443 211 428 211Q413 211 413 198Q413 135 520-24Q688-275 927-539Q957-573 1038-673Q1119-773 1119-781Q1119-783 1118-783Q1112-783 749-449Q385-115 278-13Q266-1 255-1Q226-1 226-8Q226-15 240-32Q254-50 390-216Q710-607 710-626L709-627Q700-623 447-393Q77-59 27-5" />
+<path data-mask="sig-1" d="M997-92L1038-119L1039-106Q878 1 843 1Q837 1 837-6Q837-27 853-66L858-80Q858-82 855-82Q851-82 796-42Q742-2 726-2Q709-2 709-32Q709-115 804-194Q898-273 1031-273Q1043-273 1043-263Q1043-253 949-146Q855-40 855-18Q855-14 861-14Q867-14 912-40Q957-66 997-92M879-118Q896-131 945-187Q994-243 994-252Q994-256 986-256Q940-256 879-213Q818-171 776-117Q733-63 733-30Q733-24 739-24Q745-24 759-31Q772-39 792-52Q811-66 825-76Q873-112 879-118" />
+<path data-mask="sig-2" d="M1028-17Q1055-17 1161-95Q1267-174 1313-246Q1313-253 1301-253Q1273-253 1206-211Q1139-169 1082-112Q1024-56 1024-22Q1024-17 1028-17M1166 6Q1154 6 1154-7Q1154-21 1161-35Q1167-49 1180-70Q1197-97 1202-111L1201-112Q1050-2 1015-2Q1004-2 1004-22Q1004-74 1042-122Q1079-170 1132-200Q1185-231 1238-249Q1291-267 1327-267Q1528-488 1641-634Q1664-664 1693-665Q1702-665 1702-657Q1702-649 1569-498Q1436-347 1303-190Q1170-33 1170-10Q1170-6 1175-6Q1180-6 1215-23Q1250-40 1278-57L1376-119L1377-106Q1211 6 1166 6" />
+<path data-mask="sig-3" d="M1659-426L1514-257Q1593-310 1757-477Q1921-644 1921-676Q1921-681 1916-681Q1911-681 1905-678Q1840-642 1747-531Q1743-527 1706-481Q1668-436 1659-426M1945-687Q1945-640 1772-467Q1598-295 1481-218L1465-199Q1440-176 1364-74Q1358-64 1358-63Q1358-62 1360-62Q1361-62 1371-68Q1381-75 1446-122Q1596-231 1665-265Q1671-267 1673-267Q1684-267 1684-248Q1684-230 1655-191Q1626-153 1591-120Q1497-31 1497-20Q1497-14 1501-14Q1557-32 1599-57L1697-119L1698-106Q1593-36 1542-17Q1490 2 1476 2Q1461 2 1461-7Q1461-25 1512-79Q1563-133 1614-184Q1664-236 1664-246Q1664-248 1661-248Q1648-248 1537-173Q1426-98 1371-55Q1315-13 1309-6Q1303 0 1278 3Q1268 3 1268-2Q1268-7 1282-26Q1354-114 1514-300Q1674-487 1686-498Q1698-510 1721-533Q1743-556 1761-573Q1778-591 1806-616Q1833-642 1853-659Q1904-701 1928-701Q1935-701 1940-696Q1945-692 1945-687" />
+<path data-mask="sig-4" d="M1951-92L1992-119L1993-106Q1832 1 1797 1Q1791 1 1791-6Q1791-27 1807-66L1812-80Q1812-82 1809-82Q1805-82 1750-42Q1696-2 1680-2Q1663-2 1663-32Q1663-115 1758-194Q1852-273 1985-273Q1997-273 1997-263Q1997-253 1903-146Q1809-40 1809-18Q1809-14 1815-14Q1821-14 1866-40Q1911-66 1951-92M1833-118Q1850-131 1899-187Q1948-243 1948-252Q1948-256 1940-256Q1894-256 1833-213Q1772-171 1730-117Q1687-63 1687-30Q1687-24 1693-24Q1699-24 1713-31Q1726-39 1746-52Q1765-66 1779-76Q1827-112 1833-118" />
+<path data-mask="sig-5" d="M2218-243Q2209-243 2190-212Q2170-182 2155-148Q2221-221 2221-240Q2221-243 2218-243M2102-264L2109-264Q2134-264 2134-256Q2134-253 2130-247Q2125-242 2105-215Q2084-188 2064-160Q2044-133 2021-101Q1969-29 1969-16Q1969-15 1971-15Q2025-15 2129-121Q2143-165 2176-213Q2208-262 2226-262Q2235-262 2235-253Q2235-218 2145-124Q2139-108 2139-96Q2139-85 2147-85Q2175-85 2228-120L2233-111Q2168-68 2139-68Q2123-68 2123-89Q2123-98 2124-103Q2018 3 1956 3Q1941 3 1941-18Q1941-39 1980-101Q2018-163 2057-213Q2096-264 2102-264" />
+<path data-mask="sig-6" d="M2474-113L2470-125Q2467-125 2459-93Q2436-1 2436 61Q2436 122 2457 122Q2460 122 2564-2Q2528-20 2504-50Q2480-80 2474-113M3031-596Q3045-616 3054-616Q3063-616 3063-591Q3063-547 2689-114L2702-114Q2741-114 2788-134Q2835-154 2874-182Q2951-236 3000-287L3020-307Q3029-317 3035-317Q3041-317 3041-313Q3041-307 3033-299L3012-278Q2998-264 2958-230Q2917-196 2879-170Q2840-144 2790-122Q2739-101 2699-101Q2685-101 2679-102Q2638-59 2595-7Q2628 5 2658 5Q2756 5 2878-64Q3000-134 3098-231Q3196-328 3264-437Q3331-546 3331-621Q3331-731 3189-731Q3102-731 3014-692Q2925-654 2857-593Q2789-532 2735-460Q2680-389 2651-320Q2622-251 2622-196Q2622-141 2661-122Q2974-513 3031-596M2507-195L2501-153Q2501-112 2521-75Q2541-38 2576-17L2650-109Q2591-134 2591-211Q2591-288 2636-377Q2681-467 2758-549Q2834-631 2952-687Q3070-743 3199-743Q3277-743 3315-708Q3353-673 3353-609Q3353-546 3315-462Q3276-379 3206-295Q3136-212 3050-141Q2964-71 2857-27Q2750 17 2649 17Q2614 17 2584 6Q2510 88 2471 128Q2451 148 2436 148Q2409 148 2409 80Q2409 11 2442-96Q2475-204 2500-204Q2507-204 2507-195" />
+<path data-mask="sig-7" d="M3248-216Q3257-227 3269-244Q3281-261 3289-261Q3297-261 3306-246Q3306-228 3216-128Q3125-28 3125-19Q3125-17 3131-17Q3137-17 3201-58Q3335-144 3432-247Q3456-269 3474-269Q3475-269 3476-269Q3495-268 3495-264L3494-262Q3451-222 3366-127Q3281-32 3281-15Q3281-11 3288-11Q3294-11 3424-93L3465-119L3466-107Q3454-99 3435-87Q3286 7 3261 7Q3252 7 3252-3Q3252-13 3277-60Q3301-107 3312-120L3296-111Q3145-3 3115-3Q3103-3 3103-16Q3103-30 3114-51Q3125-73 3135-86Q3144-99 3163-121Q3182-144 3183-145L3105-99L3102-110L3136-131Q3223-187 3248-216" />
+<path data-mask="sig-8" d="M3572-108Q3572-100 3573-97Q3613-138 3646-182Q3678-227 3678-240Q3678-243 3675-243Q3656-243 3614-189Q3572-136 3572-108M4012-657Q3986-657 3827-500Q3667-344 3553-203Q3644-270 3829-443Q4014-616 4014-654Q4014-656 4012-657M4031-675Q4040-675 4040-664Q4040-617 3851-442Q3662-267 3533-178Q3441-61 3441-22Q3441-15 3448-15Q3487-15 3557-81Q3554-89 3554-101Q3554-136 3609-199Q3663-262 3683-262Q3693-262 3693-247Q3693-232 3659-183Q3625-135 3579-88Q3583-83 3593-83Q3619-83 3675-120L3680-110Q3611-64 3582-64Q3569-64 3562-71Q3483 3 3435 3Q3423 3 3423-16Q3423-74 3504-187Q3585-301 3690-407Q3794-514 3895-594Q3995-675 4031-675" />
+<path data-mask="sig-9" d="M3891-257Q3891-260 3887-260Q3860-260 3803-213Q3746-166 3704-110Q3754-126 3823-182Q3891-238 3891-257M3660-21Q3660-8 3670-8Q3682-8 3724-24Q3766-41 3793-57L3891-119L3892-106Q3787-36 3736-17Q3684 2 3667 2Q3639 2 3639-33Q3639-80 3673-127Q3707-174 3753-204Q3798-234 3841-253Q3883-272 3905-272Q3927-272 3927-257Q3927-220 3840-167Q3752-114 3694-97Q3660-48 3660-21" />
+<path data-mask="sig-10" d="M4049-251Q4056-261 4064-261Q4072-261 4081-246Q4081-228 3991-128Q3900-28 3900-19Q3900-17 3906-17Q3912-17 3976-58Q4040-99 4074-126Q4128-170 4173-224L4191-247Q4215-269 4233-269Q4234-269 4235-269Q4254-268 4254-264L4253-262Q4220-224 4141-128Q4062-32 4051-13Q4059-13 4105-39Q4151-65 4193-92L4234-118L4235-106Q4171-62 4115-32L4024 15Q3945 122 3827 245Q3708 367 3687 367Q3666 367 3666 353Q3666 304 3711 250Q3763 189 3806 154Q3848 119 3869 102Q3944 44 3972 24Q4013-26 4033-48Q4075-97 4105-133L4093-125Q4079-116 4071-111Q3920-3 3890-3Q3878-3 3878-16Q3878-30 3890-52Q3902-75 3913-90Q3924-105 3944-128Q3964-152 3965-153L3880-99L3877-110L3915-136Q3986-185 4008-203Q4029-222 4049-251M3695 344Q3701 344 3763 274Q3824 204 3883 134L3941 63Q3941 61 3939 61Q3692 241 3692 338Q3692 344 3695 344" />
+<g class="sig-pen"><g transform="scale(12.4)"><path d="M0 0L7-17 11-15 15-11 17-7z" fill="currentColor" /><path d="M0 0L10-10" stroke="var(--card)" /><path d="M7-17L12-23 23-12 17-7 15-11 11-15z" fill="#dfa02e" /><path d="M12-23L44-55q8-6 13-1 5 5-1 13L23-12z" fill="#c0492a" stroke="#1b1a17" stroke-width="1.2" /><path d="M36-47l11 11" stroke="#dfa02e" stroke-width="3" /></g></g>
+</svg>
+              <p class="sig-by">Signed-off-by: Madhav Dubey</p>
+              <ul class="pr-log">
+                <li>
+                  <i>
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M1.5 8Q8 1 14.5 8 8 15 1.5 8z" />
+                      <circle cx="8" cy="8" r="1.6" />
+                    </svg>
+                  </i>
+                  <span>
+                    <b>You</b>
+                    were asked to review this
+                  </span>
+                </li>
+                <li class="approved" data-when="merged" hidden>
+                  <i>
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M3 8.5l3.2 3.2L13 5" />
+                    </svg>
+                  </i>
+                  <span>
+                    <b data-who>You</b>
+                    approved these changes
+                  </span>
+                </li>
+                <li class="joined" data-when="merged" hidden>
+                  <i>
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="4" cy="3.5" r="1.8" />
+                      <circle cx="4" cy="12.5" r="1.8" />
+                      <circle cx="12" cy="8" r="1.8" />
+                      <path d="M4 5.5v5M4 5.5q1 2.5 6 2.5" />
+                    </svg>
+                  </i>
+                  <span>
+                    <b data-who>You</b>
+                    merged
+                    <code>madhav</code>
+                    into
+                    <code>your-team</code>
+                  </span>
+                </li>
+              </ul>
+            </div>
+            <div class="pr-work">
+              <div class="pr-diff">
+                <div class="pr-file">
+                  <span>how-i-work.md</span>
+                  <span>
+                    <span class="plus">+3</span>
+                    <span class="minus">−3</span>
+                  </span>
+                </div>
+                <p class="pr-line del" style="--n: 0">
+                  <span aria-hidden="true">−</span>
+                  <del>ship something massive and vague</del>
+                </p>
+                <button type="button" class="pr-line add" data-habit="small" style="--n: 1">
+                  <span aria-hidden="true">+</span>
+                  <ins>ship something small, working and honest</ins>
+                </button>
+                <p class="pr-line del" style="--n: 2">
+                  <span aria-hidden="true">−</span>
+                  <del>stay stuck quietly</del>
+                </p>
+                <button type="button" class="pr-line add" data-habit="speak" style="--n: 3">
+                  <span aria-hidden="true">+</span>
+                  <ins>speak up quickly when I’m stuck</ins>
+                </button>
+                <p class="pr-line del" style="--n: 4">
+                  <span aria-hidden="true">−</span>
+                  <del>let the next person hit the same wall</del>
+                </p>
+                <button type="button" class="pr-line add" data-habit="share" style="--n: 5">
+                  <span aria-hidden="true">+</span>
+                  <ins>document and share what I learn</ins>
+                </button>
+              </div>
+              <p class="pr-hint">Pick a green line to find it in the letter.</p>
+              <ul class="pr-checks">
+                <li>
+                  <i></i>
+                  Fresh energy
+                  <span>checking</span>
+                </li>
+                <li>
+                  <i></i>
+                  Zero ego
+                  <span>checking</span>
+                </li>
+                <li>
+                  <i></i>
+                  Hunger to grow
+                  <span>checking</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="pr-merge">
+            <div class="pr-say" role="status">
+              <p data-when="open">
+                <b>No conflicts with your team</b>
+                All it needs is one approving review. Yours.
+              </p>
+              <p data-when="merged" hidden>
+                <b data-new>You have a new teammate</b>
+                The next step is a conversation.
+              </p>
+            </div>
+            <form class="pr-act" data-when="open">
+              <input
+                type="text"
+                name="reviewer"
+                aria-label="Your name (optional)"
+                placeholder="Your name"
+                maxlength="24"
+                autocomplete="given-name"
+              />
+              <button class="btn pr-go" type="submit"><span>Approve and merge</span></button>
+            </form>
+            <div class="pr-act" data-when="merged" hidden>
+              <button class="pr-undo" type="button">Undo merge</button>
+              <a class="btn pr-go pr-hello" href="#contact"><span>Say hello to Madhav</span></a>
+            </div>
+          </div>
+          <div class="pr-stamp" aria-hidden="true">
+            MERGED
+            <small data-by>by you</small>
+          </div>
         </article>
       </section>
 

@@ -33,8 +33,9 @@ npm run dev        # http://localhost:5173
 index.html              Page markup (single entry, Vite root)
 src/
   main.js               Entry: wires all behaviour modules
-  styles/               tokens -> base -> nav -> layout -> components -> feature -> viewer -> activity -> effects -> responsive
-  scripts/              nav, tabs, theme, reveal, flow, gallery, contact-form, config
+  styles/               fonts -> tokens -> base -> nav -> layout -> components -> shelf -> demos -> feature -> viewer -> activity -> review -> effects -> responsive
+  scripts/              nav, tabs, theme, reveal, shelf (project books), demos (the apps inside them), flow, gallery, review (the pull request), signature, contact-form, config
+  assets/fonts/         Poppins and Inter (latin woff2), served from the site
   assets/images/        Optimized WebP images (profile/, projects/)
 public/                 Served as-is: favicon, robots.txt, 404.html, og-image.jpg, Madhav_Resume.pdf, Project_Detailed_Overview.pptx
 scripts/                Repo guardrails: check-structure / check-assets / check-hygiene / optimize-images
