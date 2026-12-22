@@ -304,6 +304,32 @@
 .pr-talk mark.on {
   background-size: 100% 100%;
 }
+/* the signature: written by signature.js, complete without it */
+.sig {
+  display: block;
+  overflow: visible;
+  width: min(100%, 250px);
+  margin-top: 18px;
+  fill: currentcolor;
+}
+.sig-mask {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sig-pen {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.sig-pen.on {
+  opacity: 1;
+}
+.pr-talk .sig-by {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font: 0.78rem var(--mono);
+}
 .pr-log {
   display: grid;
   align-content: start;

@@ -312,6 +312,25 @@ test('a visitor can merge the pull request and say hello', async ({ page }) => {
   await expect(page.locator('#form [name=Message]')).toHaveValue(/^Hi Madhav, it's Priya\. I just/);
 });
 
+test('the letter is signed once it is in view', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
+  await page.goto('/');
+  const signature = page.getByRole('img', { name: 'Signature of Madhav Dubey' });
+  const unwritten = signature.locator('[data-mask][mask]');
+  await expect(unwritten).toHaveCount(11);
+  await signature.scrollIntoViewIfNeeded();
+  await expect(signature.locator('.sig-pen')).toHaveClass(/on/);
+  await expect(unwritten).toHaveCount(0, { timeout: 9000 });
+  await expect(signature.locator('.sig-pen')).not.toHaveClass(/on/);
+});
+
+test('reduced motion shows the signature already written', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('#signature [data-mask]')).toHaveCount(11);
+  await expect(page.locator('#signature [data-mask][mask]')).toHaveCount(0);
+});
+
 test('the contact details fit a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/');
