@@ -1,8 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-// Keep tests hermetic: never wait on Google Fonts.
-test.beforeEach(({ page }) => page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort()));
-
 test('renders every section without console errors', async ({ page }) => {
   const errors = [];
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
@@ -13,7 +10,22 @@ test('renders every section without console errors', async ({ page }) => {
   for (const id of ['home', 'about', 'stack', 'featured', 'projects', 'profiles', 'contact']) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
-  expect(errors.filter((e) => !/fonts\.(googleapis|gstatic)|ERR_/.test(e))).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('the fonts come from the site itself', async ({ page }) => {
+  const outside = [];
+  page.on(
+    'request',
+    (r) => /^http/.test(r.url()) && !r.url().includes('127.0.0.1') && outside.push(r.url()),
+  );
+  await page.goto('/');
+  const loaded = () =>
+    page.evaluate(
+      () => document.fonts.check('700 20px Poppins') && document.fonts.check('16px Inter'),
+    );
+  await expect.poll(loaded).toBe(true);
+  expect(outside).toEqual([]);
 });
 
 test('experience tab shows the Truvis roles', async ({ page }) => {
