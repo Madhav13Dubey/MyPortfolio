@@ -124,7 +124,7 @@ test('tech stack filter narrows the tiles and updates the count', async ({ page 
   await expect(page.locator('#tiles .tile:not([hidden])').filter({ hasText: 'Java' })).toHaveCount(
     1,
   );
-  await page.getByRole('button', { name: 'All' }).click();
+  await page.getByRole('button', { name: 'All', exact: true }).click();
   await expect(count).toHaveText('20 tools');
 });
 
@@ -283,6 +283,33 @@ test('on a phone the project books open one by one without closing each other', 
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
   );
   expect(overflow).toBe(false);
+});
+
+test('a visitor can merge the pull request and say hello', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
+  await page.goto('/');
+  const pr = page.locator('#pr');
+  await expect(pr.locator('.pr-dot')).toHaveCount(5);
+  await pr.locator('.pr-dot').nth(3).focus();
+  await expect(pr.locator('.pr-commits .on')).toContainText('Build SQLMind');
+  await pr.getByRole('button', { name: /speak up quickly/ }).click();
+  await expect(pr.locator('mark.on')).toHaveText('I’ll speak up quickly when I’m stuck,');
+
+  await pr.getByLabel('Your name (optional)').fill('<b>Priya</b>');
+  await pr.getByRole('button', { name: 'Approve and merge' }).click();
+  await expect(pr.getByRole('status')).toContainText('<b>Priya</b>, you have a new teammate');
+  await pr.getByRole('button', { name: 'Undo merge' }).click();
+  await expect(pr).not.toHaveClass(/merged/);
+
+  await pr.getByLabel('Your name (optional)').fill('Priya');
+  await page.keyboard.press('Enter');
+  const hello = pr.getByRole('link', { name: 'Say hello to Madhav' });
+  await expect(hello).toBeFocused();
+  await page.locator('#form [name=Name]').fill('Priya S');
+  await hello.click();
+  await expect(page.locator('#contact')).toBeInViewport();
+  await expect(page.locator('#form [name=Name]')).toHaveValue('Priya S'); // kept as typed
+  await expect(page.locator('#form [name=Message]')).toHaveValue(/^Hi Madhav, it's Priya\. I just/);
 });
 
 test('the liquid drop runs to the clicked link and the bar stays on screen', async ({ page }) => {

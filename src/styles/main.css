@@ -1,4 +1,4 @@
-/* Single stylesheet entry. Order matters: fonts -> tokens -> base -> nav -> layout -> components -> shelf -> demos -> stack -> feature -> tour -> viewer -> activity -> effects -> responsive. */
+/* Single stylesheet entry. Order matters: fonts -> tokens -> base -> nav -> layout -> components -> shelf -> demos -> stack -> feature -> tour -> viewer -> activity -> review -> effects -> responsive. */
 @import './fonts.css';
 @import './tokens.css';
 @import './base.css';
@@ -12,5 +12,6 @@
 @import './tour.css';
 @import './viewer.css';
 @import './activity.css';
+@import './review.css';
 @import './effects.css';
 @import './responsive.css';
