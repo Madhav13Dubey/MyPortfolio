@@ -312,6 +312,15 @@ test('a visitor can merge the pull request and say hello', async ({ page }) => {
   await expect(page.locator('#form [name=Message]')).toHaveValue(/^Hi Madhav, it's Priya\. I just/);
 });
 
+test('the contact details fit a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  for (const part of ['.contact-list', '#form']) {
+    const { x, width } = await page.locator(`#contact ${part}`).boundingBox();
+    expect(x + width).toBeLessThanOrEqual(320);
+  }
+});
+
 test('the liquid drop runs to the clicked link and the bar stays on screen', async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
   await page.goto('/');

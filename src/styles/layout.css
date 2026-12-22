@@ -278,6 +278,25 @@
     transform: none;
   }
 }
+/* phones: no room beside the email, so the hint only shows up to say "Copied" */
+@media (max-width: 480px) {
+  .c-row {
+    position: relative;
+    gap: 10px;
+    padding-inline: 12px;
+    font-size: 0.9rem;
+  }
+  .c-hint {
+    position: absolute;
+    right: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--card);
+  }
+  .c-row:not(.done) .c-hint {
+    opacity: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .c-row:hover,
   .c-row:focus-visible,
