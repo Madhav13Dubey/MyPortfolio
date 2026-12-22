@@ -2127,150 +2127,312 @@
       <section class="section" id="contact">
         <p class="eyebrow reveal">Contact</p>
         <h2 class="reveal">
-          Let's
-          <span class="mark">talk.</span>
+          Send it across the
+          <span class="mark">world.</span>
         </h2>
-        <div class="contact-grid">
-          <div class="reveal">
-            <p class="lead">
-              Have an opportunity, a project, or just want to say hi? My inbox is open.
-            </p>
-            <ul class="contact-list">
-              <li>
-                <button
-                  class="c-row"
-                  type="button"
-                  data-copy="madhavdubey139@gmail.com"
-                  aria-label="Copy email madhavdubey139@gmail.com"
+        <p class="clock" id="clock"></p>
+        <div class="contact-cols">
+          <div class="post reveal">
+            <form class="postcard" id="form" name="contact" novalidate>
+              <p class="dear">Dear Madhav,</p>
+              <span class="stamp" id="stamp" data-topic="job" aria-hidden="true">
+                <svg
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
                 >
-                  <span class="c-ic">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"
-                      />
-                      <path d="M3 7l9 6l9 -6" />
-                    </svg>
-                  </span>
-                  <span class="c-t">madhavdubey139@gmail.com</span>
-                  <span class="c-hint" aria-live="polite">Click to copy</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  class="c-row"
-                  type="button"
-                  data-copy="+91 6006901010"
-                  aria-label="Copy phone number +91 6006901010"
-                >
-                  <span class="c-ic">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"
-                      />
-                    </svg>
-                  </span>
-                  <span class="c-t">+91 6006901010</span>
-                  <span class="c-hint" aria-live="polite">Click to copy</span>
-                </button>
-              </li>
-              <li>
-                <a
-                  class="c-row"
-                  href="https://www.linkedin.com/in/madhav-dubey-53b95631a/"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <span class="c-ic">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M8 11v5" />
-                      <path d="M8 8v.01" />
-                      <path d="M12 16v-5" />
-                      <path d="M16 16v-3a2 2 0 1 0 -4 0" />
-                      <path
-                        d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"
-                      />
-                    </svg>
-                  </span>
-                  <span class="c-t">LinkedIn</span>
-                  <span class="c-hint" aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  class="c-row"
-                  href="https://github.com/Madhav13Dubey"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <span class="c-ic">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -5a3.9 3.9 0 0 0 -1.1 -3a5.2 5.2 0 0 0 0 -3s-1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.5 -1.6 -3.5 -1.3 -3.5 -1.3a5.2 5.2 0 0 0 0 3a3.9 3.9 0 0 0 -1.1 3c0 3.6 2.7 4.7 5.5 5c-.6 .6 -.6 1.2 -.5 2v3.5"
-                      />
-                    </svg>
-                  </span>
-                  <span class="c-t">GitHub</span>
-                  <span class="c-hint" aria-hidden="true">↗</span>
-                </a>
-              </li>
-            </ul>
+                  <circle cx="47" cy="17" r="8" fill="#f6d860" />
+                  <path d="M24 27v-7h16v7" stroke="#fbf7ef" stroke-width="4" />
+                  <rect x="11" y="27" width="42" height="26" rx="3" fill="#fbf7ef" />
+                  <path d="M11 39h42" stroke="#2f5d50" stroke-width="3" />
+                  <rect x="28" y="35" width="8" height="8" rx="1" fill="#c0492a" />
+                </svg>
+              </span>
+              <svg
+                class="postmark"
+                viewBox="0 0 150 80"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                aria-hidden="true"
+              >
+                <circle cx="40" cy="40" r="34" />
+                <circle cx="40" cy="40" r="23" />
+                <path
+                  d="M78 22q9-8 18 0t18 0 18 0 18 0M80 36q9-8 18 0t18 0 18 0 18 0M80 50q9-8 18 0t18 0 18 0 18 0M78 64q9-8 18 0t18 0 18 0 18 0"
+                />
+              </svg>
+              <textarea
+                name="Message"
+                aria-label="Message"
+                placeholder="Write your message here…"
+                required
+              ></textarea>
+              <fieldset class="stamps">
+                <legend>What is it about? Tear off a stamp.</legend>
+                <div class="stamp-sheet">
+                  <label data-topic="job">
+                    <input type="radio" name="Topic" value="A job" checked />
+                    <span class="stamp" data-topic="job">
+                      <svg
+                        viewBox="0 0 64 64"
+                        fill="none"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="47" cy="17" r="8" fill="#f6d860" />
+                        <path d="M24 27v-7h16v7" stroke="#fbf7ef" stroke-width="4" />
+                        <rect x="11" y="27" width="42" height="26" rx="3" fill="#fbf7ef" />
+                        <path d="M11 39h42" stroke="#2f5d50" stroke-width="3" />
+                        <rect x="28" y="35" width="8" height="8" rx="1" fill="#c0492a" />
+                      </svg>
+                    </span>
+                    <span class="stamp-name">A job</span>
+                  </label>
+                  <label data-topic="project">
+                    <input type="radio" name="Topic" value="A project" />
+                    <span class="stamp" data-topic="project">
+                      <svg
+                        viewBox="0 0 64 64"
+                        fill="none"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="9" y="13" width="46" height="38" rx="3" fill="#1b1a17" />
+                        <path d="M9 23h46" stroke="#f6d860" stroke-width="2" />
+                        <path d="M14 18h.1M20 18h.1" stroke="#c0492a" stroke-width="4" />
+                        <path
+                          d="M23 31l-6 6 6 6M41 31l6 6-6 6M35 29l-6 16"
+                          stroke="#f6d860"
+                          stroke-width="3"
+                        />
+                      </svg>
+                    </span>
+                    <span class="stamp-name">A project</span>
+                  </label>
+                  <label data-topic="question">
+                    <input type="radio" name="Topic" value="A question" />
+                    <span class="stamp" data-topic="question">
+                      <svg
+                        viewBox="0 0 64 64"
+                        fill="none"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M9 13h46v30H31L19 53V43H9z"
+                          fill="#fffdf6"
+                          stroke="#1b1a17"
+                          stroke-width="2.5"
+                        />
+                        <path
+                          d="M26 23q1-5 6-5t6 5q0 4-6 6v2M32 37v.1"
+                          stroke="#c0492a"
+                          stroke-width="4"
+                        />
+                      </svg>
+                    </span>
+                    <span class="stamp-name">A question</span>
+                  </label>
+                  <label data-topic="hi">
+                    <input type="radio" name="Topic" value="Just hi" />
+                    <span class="stamp" data-topic="hi">
+                      <svg
+                        viewBox="0 0 64 64"
+                        fill="none"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M24 22q-5-5 0-11M35 22q-5-5 0-11"
+                          stroke="#f6d860"
+                          stroke-width="3.5"
+                        />
+                        <path d="M44 33h4a6 6 0 0 1 0 12h-4" stroke="#fbf7ef" stroke-width="4" />
+                        <path d="M14 28h31v16a9 9 0 0 1-9 9H23a9 9 0 0 1-9-9z" fill="#fbf7ef" />
+                      </svg>
+                    </span>
+                    <span class="stamp-name">Just hi</span>
+                  </label>
+                </div>
+              </fieldset>
+              <label class="card-line">
+                <span>From</span>
+                <input
+                  type="text"
+                  name="Name"
+                  autocomplete="name"
+                  placeholder="Your name"
+                  required
+                />
+              </label>
+              <label class="card-line">
+                <span>Reply to</span>
+                <input
+                  type="email"
+                  name="Email"
+                  autocomplete="email"
+                  placeholder="you@email.com"
+                  required
+                />
+              </label>
+              <input
+                class="hp"
+                type="text"
+                name="_gotcha"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+              />
+              <div class="card-foot">
+                <p id="msg" role="status"></p>
+                <button class="btn" type="submit">Post it</button>
+              </div>
+            </form>
+            <div class="sent" id="sent" role="status" hidden>
+              <b></b>
+              <p></p>
+              <button class="btn small" type="button">Write another</button>
+            </div>
           </div>
-          <form class="card form reveal" id="form" name="contact" novalidate>
-            <label>
-              Name
-              <input type="text" name="Name" autocomplete="name" required />
-            </label>
-            <label>
-              Email
-              <input type="email" name="Email" autocomplete="email" required />
-            </label>
-            <label>
-              Message
-              <textarea name="Message" rows="5" required></textarea>
-            </label>
-            <input
-              class="hp"
-              type="text"
-              name="_gotcha"
-              tabindex="-1"
-              autocomplete="off"
-              aria-hidden="true"
-            />
-            <button class="btn primary" type="submit">Send message</button>
-            <p id="msg" role="status" aria-live="polite"></p>
-          </form>
+          <div class="globe-side">
+            <div
+              class="globe"
+              id="globe"
+              role="img"
+              aria-label="A globe with a route from you to Madhav in India"
+            >
+              <canvas></canvas>
+              <span class="globe-tag"></span>
+              <span class="globe-tag"></span>
+            </div>
+            <div class="globe-bar">
+              <label>
+                Pretend I am in
+                <select id="place"></select>
+              </label>
+              <span id="distance" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <ul class="contact-list">
+            <li>
+              <button
+                class="c-row"
+                type="button"
+                data-copy="madhavdubey139@gmail.com"
+                aria-label="Copy email madhavdubey139@gmail.com"
+              >
+                <span class="c-ic">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"
+                    />
+                    <path d="M3 7l9 6l9 -6" />
+                  </svg>
+                </span>
+                <span class="c-t">madhavdubey139@gmail.com</span>
+                <span class="c-hint" aria-live="polite">Click to copy</span>
+              </button>
+            </li>
+            <li>
+              <button
+                class="c-row"
+                type="button"
+                data-copy="+91 6006901010"
+                aria-label="Copy phone number +91 6006901010"
+              >
+                <span class="c-ic">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"
+                    />
+                  </svg>
+                </span>
+                <span class="c-t">+91 6006901010</span>
+                <span class="c-hint" aria-live="polite">Click to copy</span>
+              </button>
+            </li>
+            <li>
+              <a
+                class="c-row"
+                href="https://www.linkedin.com/in/madhav-dubey-53b95631a/"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="c-ic">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 11v5" />
+                    <path d="M8 8v.01" />
+                    <path d="M12 16v-5" />
+                    <path d="M16 16v-3a2 2 0 1 0 -4 0" />
+                    <path
+                      d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"
+                    />
+                  </svg>
+                </span>
+                <span class="c-t">LinkedIn</span>
+                <span class="c-hint" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="c-row"
+                href="https://github.com/Madhav13Dubey"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="c-ic">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -5a3.9 3.9 0 0 0 -1.1 -3a5.2 5.2 0 0 0 0 -3s-1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.5 -1.6 -3.5 -1.3 -3.5 -1.3a5.2 5.2 0 0 0 0 3a3.9 3.9 0 0 0 -1.1 3c0 3.6 2.7 4.7 5.5 5c-.6 .6 -.6 1.2 -.5 2v3.5"
+                    />
+                  </svg>
+                </span>
+                <span class="c-t">GitHub</span>
+                <span class="c-hint" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
         </div>
       </section>
     </main>

@@ -33,9 +33,9 @@ npm run dev        # http://localhost:5173
 index.html              Page markup (single entry, Vite root)
 src/
   main.js               Entry: wires all behaviour modules
-  styles/               fonts -> tokens -> base -> nav -> layout -> components -> shelf -> demos -> feature -> viewer -> activity -> review -> effects -> responsive
-  scripts/              nav, tabs, theme, reveal, shelf (project books), demos (the apps inside them), flow, gallery, review (the pull request), signature, contact-form, config
-  assets/fonts/         Poppins and Inter (latin woff2), served from the site
+  styles/               fonts -> tokens -> base -> nav -> layout -> components -> shelf -> demos -> feature -> viewer -> activity -> review -> contact -> effects -> responsive
+  scripts/              nav, tabs, theme, reveal, shelf (project books), demos (the apps inside them), flow, gallery, review (the pull request), signature, contact-form, globe + land (the contact globe), config
+  assets/fonts/         Poppins, Inter and Caveat (latin woff2), served from the site
   assets/images/        Optimized WebP images (profile/, projects/)
 public/                 Served as-is: favicon, robots.txt, 404.html, og-image.jpg, Madhav_Resume.pdf, Project_Detailed_Overview.pptx
 scripts/                Repo guardrails: check-structure / check-assets / check-hygiene / optimize-images
@@ -92,3 +92,7 @@ Set `SITE_URL` (canonical / Open Graph URL) and `VITE_FORM_ENDPOINT` in Vercel's
 
 The phone number is shown on the contact section on purpose (it copies to the clipboard on click and is
 not a `tel:` link). `npm run hygiene:check` still blocks debug leftovers and secrets.
+
+## Credits
+
+The land on the contact globe comes from [Natural Earth](https://www.naturalearthdata.com/) (public domain).

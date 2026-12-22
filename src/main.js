@@ -23,7 +23,7 @@ initSplash();
 initNav();
 initTypewriter();
 initNetwork('home', '.hero-text, .hero-art img, .hero-chips li');
-initNetwork('contact', '.eyebrow, h2, .lead, .contact-list, .form');
+initNetwork('contact', '.eyebrow, h2, .clock, .contact-list, .post, .globe-side');
 initReveal();
 initTabs();
 initTimeline();

@@ -14,6 +14,19 @@ describe('sendMessage', () => {
     expect(fetchImpl).toHaveBeenCalledOnce();
   });
 
+  it('puts the chosen stamp in front of the message', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue({ ok: true });
+    const form = makeForm();
+    form.insertAdjacentHTML(
+      'beforeend',
+      '<input name="Topic" value="A project"><input name="Message" value="Hello">',
+    );
+    await sendMessage(form, 'https://x.test', fetchImpl);
+    const { body } = fetchImpl.mock.calls[0][1];
+    expect(body.get('Message')).toBe('[A project] Hello');
+    expect(body.has('Topic')).toBe(false);
+  });
+
   it('treats an opaque response as success (Google Apps Script)', async () => {
     const fetchImpl = vi.fn().mockResolvedValue({ ok: false, type: 'opaque' });
     expect((await sendMessage(makeForm(), 'https://x.test', fetchImpl)).ok).toBe(true);
