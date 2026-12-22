@@ -231,6 +231,48 @@ test('activity graphs read out a day and switch year', async ({ page }) => {
   await expect(leetcode.locator('.act-stats b').first()).toHaveText('839');
 });
 
+test('a project book opens on a working demo and closes the last one', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
+  await page.goto('/');
+  const shelf = page.locator('#shelf');
+  const spine = (name) => shelf.getByRole('button', { name, exact: true });
+  await expect(shelf.locator('.book.open h3')).toHaveText('ChatXplore');
+  await expect(shelf.locator('.demo > *')).not.toHaveCount(0);
+
+  await spine('URL Shortener').click();
+  await expect(shelf.locator('.book.open')).toHaveCount(1);
+  const shorten = shelf.getByRole('button', { name: 'Shorten', exact: true });
+  for (let i = 0; i < 5; i++) await shorten.click();
+  await expect(shelf.locator('.link-out')).toHaveText(/^shrink\.ify\/[\w-]{6}$/);
+  await shorten.click();
+  await expect(shelf.locator('.link-out')).toContainText('Too many requests');
+
+  await spine('Currency Converter').press('Enter');
+  await expect(shelf.locator('#book-money .spread')).toBeFocused();
+  await expect(shelf.locator('.money-out')).toHaveText('₹8,300.00');
+  await shelf.getByRole('button', { name: 'Swap currencies' }).click();
+  await expect(shelf.locator('.money-out')).toHaveText('$1.20');
+  await expect(shorten).toBeHidden();
+});
+
+test('on a phone the project books open one by one without closing each other', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
+  await page.goto('/');
+  const shelf = page.locator('#shelf');
+  await shelf.getByRole('button', { name: 'Gemini Clone' }).click();
+  await expect(shelf.locator('.book.open')).toHaveCount(2);
+  await expect(shelf.locator('.bot-msg').last()).toContainText('Two slow days beat one long one.');
+  await shelf.getByRole('button', { name: 'Gemini Clone' }).click();
+  await expect(shelf.locator('#book-bot')).toBeHidden();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(false);
+});
+
 test('the liquid drop runs to the clicked link and the bar stays on screen', async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem('welcomed', '1'));
   await page.goto('/');

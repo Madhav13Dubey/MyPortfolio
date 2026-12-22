@@ -655,138 +655,303 @@
           <span class="mark">shipped</span>
           between classes.
         </h2>
-        <div class="projects">
-          <article class="card project reveal">
-            <img
-              src="/src/assets/images/projects/amazon-clone.webp"
-              alt="Amazon clone screenshot"
-              width="900"
-              height="560"
-              loading="lazy"
-            />
-            <div class="p-body">
-              <h3>Amazon Clone</h3>
-              <p>A pixel-faithful Amazon UI, built to practise front-end fundamentals.</p>
-              <ul class="tags">
-                <li>HTML</li>
-                <li>CSS</li>
-              </ul>
-              <a
-                class="link"
-                href="https://github.com/Madhav13Dubey/Mini-Amazon-UI"
-                target="_blank"
-                rel="noopener"
-              >
-                View on GitHub
-                <span class="arr" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-          <article class="card project reveal">
-            <img
-              src="/src/assets/images/projects/url-shortener.webp"
-              alt="URL shortener screenshot"
-              width="900"
-              height="560"
-              loading="lazy"
-            />
-            <div class="p-body">
-              <h3>URL Shortener</h3>
-              <p>Short links with redirection and rate limiting, so they're harder to abuse.</p>
-              <ul class="tags">
-                <li>Node.js</li>
-                <li>Express</li>
-              </ul>
-            </div>
-          </article>
-          <article class="card project reveal">
-            <img
-              src="/src/assets/images/projects/currency.webp"
-              alt="Currency converter screenshot"
-              width="900"
-              height="560"
-              loading="lazy"
-            />
-            <div class="p-body">
-              <h3>Currency Converter</h3>
-              <p>Converts between currencies in real time using a live exchange-rate API.</p>
-              <ul class="tags">
-                <li>JavaScript</li>
-                <li>API</li>
-              </ul>
-            </div>
-          </article>
-          <article class="card project reveal">
-            <img
-              src="/src/assets/images/projects/gemini.webp"
-              alt="Gemini clone screenshot"
-              width="900"
-              height="560"
-              loading="lazy"
-            />
-            <div class="p-body">
-              <h3>Gemini Clone</h3>
-              <p>A chatbot interface that answers through an API, with dynamic responses.</p>
-              <ul class="tags">
-                <li>React</li>
-                <li>Node.js</li>
-              </ul>
-            </div>
-          </article>
-          <article class="card project reveal">
-            <img
-              src="/src/assets/images/projects/chatxplore.webp"
-              alt="Chat analyzer screenshot"
-              width="900"
-              height="560"
-              loading="lazy"
-            />
-            <div class="p-body">
-              <h3>ChatXplore</h3>
-              <p>Analyzes WhatsApp group chats: message frequency, active hours and engagement.</p>
-              <ul class="tags">
-                <li>Python</li>
-                <li>Data</li>
-              </ul>
-              <a
-                class="link"
-                href="https://github.com/Madhav13Dubey/ChatXplore"
-                target="_blank"
-                rel="noopener"
-              >
-                View on GitHub
-                <span class="arr" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-          <article class="card project reveal">
-            <img
-              src="/src/assets/images/projects/portfolio.webp"
-              alt="Portfolio site preview"
-              width="900"
-              height="560"
-              loading="lazy"
-            />
-            <div class="p-body">
-              <h3>This Portfolio</h3>
-              <p>A fast, accessible personal site built with Vite and a full CI pipeline.</p>
-              <ul class="tags">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JS</li>
-                <li>Vite</li>
-              </ul>
-              <a
-                class="link"
-                href="https://github.com/Madhav13Dubey/MyPortfolio"
-                target="_blank"
-                rel="noopener"
-              >
-                View on GitHub
-                <span class="arr" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+        <div class="shelf reveal" id="shelf">
+          <div class="shelf-row">
+            <article
+              class="book open"
+              data-demo="chat"
+              style="--cover: #2f5d50; --title: #fbf7ef; --tall: 410px; --long: 96%"
+            >
+              <button class="spine" type="button" aria-expanded="true" aria-controls="book-chat">
+                <span class="spine-no" aria-hidden="true">01</span>
+                <span class="spine-name">ChatXplore</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 5h16v11H10l-5 4v-4H4z" />
+                  <path d="M8 12v-1M12 12V8M16 12v-2" />
+                </svg>
+              </button>
+              <div class="pages" id="book-chat">
+                <div class="spread" tabindex="-1">
+                  <div class="page page-text">
+                    <h3>ChatXplore</h3>
+                    <p>
+                      Reads an exported WhatsApp chat and shows who talks most, when, and about
+                      what.
+                    </p>
+                    <ul class="tags">
+                      <li>Python</li>
+                      <li>React</li>
+                    </ul>
+                    <div class="page-links">
+                      <a
+                        class="btn small primary"
+                        href="https://chatdetective.vercel.app"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Open the app: ChatXplore"
+                      >
+                        Open the app
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a
+                        class="btn small"
+                        href="https://github.com/Madhav13Dubey/ChatXplore"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Code: ChatXplore"
+                      >
+                        Code
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="page page-demo"><div class="demo"></div></div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="book"
+              data-demo="link"
+              style="--cover: var(--c-yellow); --title: #1b1a17; --tall: 372px; --long: 86%"
+            >
+              <button class="spine" type="button" aria-expanded="false" aria-controls="book-link">
+                <span class="spine-no" aria-hidden="true">02</span>
+                <span class="spine-name">URL Shortener</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"
+                  />
+                </svg>
+              </button>
+              <div class="pages" id="book-link">
+                <div class="spread" tabindex="-1">
+                  <div class="page page-text">
+                    <h3>URL Shortener</h3>
+                    <p>Turns long links into six characters, and stops anyone hammering it.</p>
+                    <ul class="tags">
+                      <li>Node.js</li>
+                      <li>Express</li>
+                      <li>MongoDB</li>
+                    </ul>
+                    <div class="page-links">
+                      <a
+                        class="btn small primary"
+                        href="https://github.com/Madhav13Dubey/Shrinkify"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Code: URL Shortener"
+                      >
+                        Code
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="page page-demo"><div class="demo"></div></div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="book"
+              data-demo="money"
+              style="--cover: var(--c-sage); --title: #1b1a17; --tall: 436px; --long: 100%"
+            >
+              <button class="spine" type="button" aria-expanded="false" aria-controls="book-money">
+                <span class="spine-no" aria-hidden="true">03</span>
+                <span class="spine-name">Currency Converter</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 9h15l-4-4M20 15H5l4 4" />
+                </svg>
+              </button>
+              <div class="pages" id="book-money">
+                <div class="spread" tabindex="-1">
+                  <div class="page page-text">
+                    <h3>Currency Converter</h3>
+                    <p>Pick two of 160+ currencies and get the amount from an exchange-rate API.</p>
+                    <ul class="tags">
+                      <li>JavaScript</li>
+                      <li>REST API</li>
+                    </ul>
+                  </div>
+                  <div class="page page-demo"><div class="demo"></div></div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="book"
+              data-demo="bot"
+              style="--cover: var(--c-sky); --title: #1b1a17; --tall: 390px; --long: 90%"
+            >
+              <button class="spine" type="button" aria-expanded="false" aria-controls="book-bot">
+                <span class="spine-no" aria-hidden="true">04</span>
+                <span class="spine-name">Gemini Clone</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z" />
+                </svg>
+              </button>
+              <div class="pages" id="book-bot">
+                <div class="spread" tabindex="-1">
+                  <div class="page page-text">
+                    <h3>Gemini Clone</h3>
+                    <p>
+                      A chat interface that sends your question to an API and types back the answer.
+                    </p>
+                    <ul class="tags">
+                      <li>React</li>
+                      <li>Node.js</li>
+                    </ul>
+                    <div class="page-links">
+                      <a
+                        class="btn small primary"
+                        href="https://github.com/Madhav13Dubey/Gemini_clone"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Code: Gemini Clone"
+                      >
+                        Code
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="page page-demo"><div class="demo"></div></div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="book"
+              data-demo="store"
+              style="--cover: var(--c-clay); --title: #1b1a17; --tall: 352px; --long: 82%"
+            >
+              <button class="spine" type="button" aria-expanded="false" aria-controls="book-store">
+                <span class="spine-no" aria-hidden="true">05</span>
+                <span class="spine-name">Amazon Clone</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 4h3l2 11h10l2-8H7" />
+                  <circle cx="9" cy="19" r="1.3" />
+                  <circle cx="17" cy="19" r="1.3" />
+                </svg>
+              </button>
+              <div class="pages" id="book-store">
+                <div class="spread" tabindex="-1">
+                  <div class="page page-text">
+                    <h3>Amazon Clone</h3>
+                    <p>
+                      My first web project: the Amazon home page rebuilt with nothing but HTML and
+                      CSS.
+                    </p>
+                    <ul class="tags">
+                      <li>HTML</li>
+                      <li>CSS</li>
+                    </ul>
+                    <div class="page-links">
+                      <a
+                        class="btn small primary"
+                        href="https://github.com/Madhav13Dubey/Mini-Amazon-UI"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Code: Amazon Clone"
+                      >
+                        Code
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="page page-demo"><div class="demo"></div></div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="book"
+              data-demo="site"
+              style="--cover: #c0492a; --title: #fbf7ef; --tall: 420px; --long: 94%"
+            >
+              <button class="spine" type="button" aria-expanded="false" aria-controls="book-site">
+                <span class="spine-no" aria-hidden="true">06</span>
+                <span class="spine-name">This Portfolio</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 4h18v16H3zM3 9h18M7 6.5h.01M10 6.5h.01" />
+                </svg>
+              </button>
+              <div class="pages" id="book-site">
+                <div class="spread" tabindex="-1">
+                  <div class="page page-text">
+                    <h3>This Portfolio</h3>
+                    <p>
+                      The site you are on. No framework, tested on every push, and it opens with a
+                      curtain.
+                    </p>
+                    <ul class="tags">
+                      <li>Vite</li>
+                      <li>JavaScript</li>
+                      <li>CI</li>
+                    </ul>
+                    <div class="page-links">
+                      <a
+                        class="btn small primary"
+                        href="https://github.com/Madhav13Dubey/MyPortfolio"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Code: This Portfolio"
+                      >
+                        Code
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="page page-demo"><div class="demo"></div></div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="shelf-plank"></div>
+          <p class="shelf-hint">Pick a book to open it. The apps inside work.</p>
         </div>
       </section>
 

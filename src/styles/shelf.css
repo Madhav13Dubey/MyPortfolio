@@ -1,0 +1,302 @@
+/* ---------- college projects: a bookshelf (behaviour in shelf.js, demos in demos.css) ----------
+   Each book is a spine until it is picked, then it widens and its two pages fold open.
+   Inline on every .book: --cover, --title (spine text), --tall (spine height), --long (phone width). */
+.shelf {
+  --spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141 4.4%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017 19.4%,
+    1.05 22.4%,
+    1.054 25.5%,
+    1.006 38%,
+    0.998 46%,
+    1
+  );
+  --wood: #a9764a;
+  --wood-edge: #7c5232;
+  container-type: inline-size;
+  perspective: 1600px;
+}
+[data-theme='dark'] .shelf {
+  --wood: #7d5636;
+  --wood-edge: #523722;
+}
+.shelf-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 480px;
+  padding: 0 10px;
+}
+.shelf-plank {
+  height: 20px;
+  border-bottom: 7px solid var(--wood-edge);
+  border-radius: 3px;
+  background: var(--wood);
+}
+.shelf-hint {
+  margin-top: 14px;
+  font-size: var(--fs-small);
+}
+
+.book {
+  position: relative;
+  flex: 78 1 0;
+  min-width: 0;
+  height: var(--tall);
+  transition:
+    flex-grow 0.85s var(--spring),
+    height 0.6s cubic-bezier(0.3, 1.2, 0.4, 1),
+    translate 0.35s;
+}
+.book.open {
+  flex-grow: 760;
+  height: 450px;
+}
+
+/* the spine */
+.spine {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 0;
+  border: 1px solid #1b1a1733;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--cover);
+  color: var(--title);
+  box-shadow:
+    inset 7px 0 0 #ffffff22,
+    inset -7px 0 0 #00000018;
+  cursor: pointer;
+  transition:
+    opacity 0.2s 0.12s,
+    visibility 0s;
+}
+.spine::before,
+.spine::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 7px;
+  border-block: 2px solid currentColor;
+  opacity: 0.55;
+}
+.spine::before {
+  top: 62px;
+}
+.spine::after {
+  bottom: 66px;
+}
+.spine-no {
+  font: 600 var(--fs-small) var(--font-head);
+}
+.spine-name {
+  font: 600 1.2rem var(--font-head);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.spine svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* the open book: always light paper, in both themes */
+.pages {
+  --ink: #1b1a17;
+  --on-ink: #fbf7ef;
+  --muted: #5e5a52;
+  --line: #d9d0be;
+  --card: #fdf9f0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--cover);
+  color: var(--ink);
+  color-scheme: light;
+}
+.spread {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  width: calc((100cqw - 40px) * 0.66 - 20px); /* its final width, so nothing reflows mid-way */
+  height: 100%;
+}
+.page {
+  min-width: 0;
+  background: var(--card);
+}
+.page-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 22px;
+  border-right: 1px solid var(--line);
+  border-radius: 4px 0 0 4px;
+  transform-origin: right;
+}
+.page-text h3 {
+  font-size: 1.45rem;
+}
+.page-text p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+.page-links .btn {
+  padding-inline: 12px;
+}
+.page-demo {
+  padding: 14px;
+  border-radius: 0 4px 4px 0;
+  background: #f4ecdc;
+  transform-origin: left;
+}
+
+/* closed books, only once scripts can open them again */
+.js .book:not(.open) .pages {
+  visibility: hidden;
+  transition: visibility 0s 0.3s;
+}
+.js .page {
+  transition: transform 0.3s;
+}
+.js .book:not(.open) .page-text {
+  transform: rotateY(75deg);
+}
+.js .book:not(.open) .page-demo {
+  transform: rotateY(-75deg);
+}
+.js .book.open .page {
+  transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) 0.1s;
+}
+
+@media (hover: hover) {
+  .book:not(.open):hover {
+    translate: 0 -16px;
+  }
+}
+
+@media (min-width: 901px) {
+  .book.open .spine {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.12s,
+      visibility 0s 0.12s;
+  }
+}
+
+/* tablet and phone: a pile of books lying flat, each opens in place */
+@media (max-width: 900px) {
+  .shelf-row {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding: 0;
+  }
+  .book,
+  .book.open {
+    display: grid;
+    flex: none;
+    grid-template-rows: auto 0fr;
+    width: var(--long);
+    height: auto;
+    border-radius: 5px;
+    background: var(--cover);
+    transition:
+      grid-template-rows 0.5s cubic-bezier(0.3, 1, 0.4, 1),
+      width 0.4s;
+  }
+  .book.open {
+    grid-template-rows: auto 1fr;
+    width: 100%;
+  }
+  .book:not(.open):hover {
+    translate: none;
+  }
+  .spine {
+    position: relative;
+    flex-direction: row;
+    gap: 14px;
+    height: 62px;
+    padding: 0 18px;
+  }
+  .spine::before,
+  .spine::after {
+    content: none;
+  }
+  .spine-name {
+    flex: 1;
+    font-size: 1.1rem;
+    text-align: left;
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+  .pages {
+    position: static;
+    min-height: 0;
+    padding: 0 8px;
+    background: none;
+  }
+  .spread {
+    display: block;
+    width: auto;
+    height: auto;
+    padding-bottom: 8px;
+  }
+  .js .book .page {
+    transform: none;
+  }
+  .page-text {
+    padding: 16px;
+    border-right: 0;
+    border-radius: 4px 4px 0 0;
+  }
+  .page-text h3 {
+    display: none; /* the spine above already says it */
+  }
+  .page-links {
+    margin-top: 4px;
+  }
+  .page-demo {
+    border-radius: 0 0 4px 4px;
+  }
+}
+
+/* no scripts: plain open pages, one under the other */
+html:not(.js) .shelf-row {
+  display: block;
+  height: auto;
+}
+html:not(.js) :is(.spine, .page-demo, .shelf-hint) {
+  display: none;
+}
+html:not(.js) .book {
+  height: auto;
+  margin-bottom: 12px;
+}
+html:not(.js) .pages {
+  position: static;
+}
+html:not(.js) .spread {
+  display: block;
+  width: auto;
+}
