@@ -208,10 +208,8 @@ export function initReview() {
 
   // the link itself goes to #contact; fill the form in, but never over the visitor's own words
   hello.addEventListener('click', () => {
-    const form = document.getElementById('form');
-    const { Name, Message } = form.elements;
+    const { Name, Message } = document.getElementById('form').elements;
     Name.value ||= name;
     Message.value ||= helloMessage(name);
-    form.dispatchEvent(new Event('input'));
   });
 }

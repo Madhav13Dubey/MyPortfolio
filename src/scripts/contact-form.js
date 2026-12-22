@@ -1,6 +1,6 @@
 // The contact card: posts to FORM_ENDPOINT (Formspree or Google Apps Script), with a honeypot.
-// The globe beside it follows along: its route fills in with the card, and only once the message
-// has really been sent does the card fold up and fly across.
+// Picking a stamp draws the line on the globe beside it, and only once the message has really been
+// sent does the card fold up and fly across.
 const FIELDS = [
   ['Message', 'Write a line or two first.'],
   ['Name', 'Who is it from?'],
@@ -69,20 +69,21 @@ export function initContactForm(endpoint) {
       { duration: 480, easing: 'cubic-bezier(0.4, 0, 0.3, 1)' },
     );
   }
-  form.addEventListener('change', (e) => e.target.name === 'Topic' && stick(true));
+  form.addEventListener('change', (e) => {
+    if (e.target.name !== 'Topic') return;
+    stick(true);
+    globe?.connect();
+  });
 
   // the globe loads only when the visitor gets near them
   let globe = null;
-  const progress = () =>
-    globe?.fill(FIELDS.filter(([name]) => isValid(name)).length / FIELDS.length);
   new IntersectionObserver(
     async ([e], io) => {
       if (!e.isIntersecting) return;
       io.disconnect();
       const { initGlobe } = await import('./globe.js');
-      globe = initGlobe(box, document.getElementById('clock'));
+      globe = await initGlobe(box, document.getElementById('clock'));
       globe.tint(topic());
-      progress();
     },
     { rootMargin: '900px' },
   ).observe(box);
@@ -90,7 +91,6 @@ export function initContactForm(endpoint) {
   form.addEventListener('input', (e) => {
     e.target.removeAttribute('aria-invalid');
     msg.textContent = '';
-    progress();
   });
 
   form.addEventListener('submit', async (e) => {
@@ -140,7 +140,6 @@ export function initContactForm(endpoint) {
     sent.hidden = true;
     form.hidden = false;
     form.parentElement.style.minHeight = '';
-    progress();
     form.elements.Message.focus();
   });
 }

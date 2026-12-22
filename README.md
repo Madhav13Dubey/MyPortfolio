@@ -34,7 +34,8 @@ index.html              Page markup (single entry, Vite root)
 src/
   main.js               Entry: wires all behaviour modules
   styles/               fonts -> tokens -> base -> nav -> layout -> components -> shelf -> demos -> feature -> viewer -> activity -> review -> contact -> effects -> responsive
-  scripts/              nav, tabs, theme, reveal, shelf (project books), demos (the apps inside them), flow, gallery, review (the pull request), signature, contact-form, globe + land (the contact globe), config
+  scripts/              nav, tabs, theme, reveal, shelf (project books), demos (the apps inside them), flow, gallery, review (the pull request), signature, contact-form, globe (the contact globe), config
+  assets/geo/           world.json: land, countries and states for the contact globe
   assets/fonts/         Poppins, Inter and Caveat (latin woff2), served from the site
   assets/images/        Optimized WebP images (profile/, projects/)
 public/                 Served as-is: favicon, robots.txt, 404.html, og-image.jpg, Madhav_Resume.pdf, Project_Detailed_Overview.pptx
@@ -95,4 +96,4 @@ not a `tel:` link). `npm run hygiene:check` still blocks debug leftovers and sec
 
 ## Credits
 
-The land on the contact globe comes from [Natural Earth](https://www.naturalearthdata.com/) (public domain).
+The land, countries and states on the contact globe come from [Natural Earth](https://www.naturalearthdata.com/) (public domain).

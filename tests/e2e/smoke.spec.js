@@ -350,11 +350,12 @@ test.describe('the contact card', () => {
     const form = page.locator('#form');
     await form.scrollIntoViewIfNeeded();
     await expect(page.locator('#clock')).toContainText(/h 30 min behind me\.$/);
-    await expect(page.locator('.globe-tag').first()).toHaveText('You, in London');
-    await expect(page.locator('#distance')).toContainText('km to fly.');
-    await page.getByLabel('Pretend I am in').selectOption('Sydney');
-    await expect(page.locator('.globe-tag').first()).toHaveText('You, in Sydney');
-    await expect(page.locator('#clock')).toContainText('ahead of me.');
+    await expect(page.locator('.globe-tag').first()).toHaveText('You, in United Kingdom');
+    await page.getByLabel('Pretend I am in').selectOption('India');
+    await expect(page.locator('#clock')).toContainText('We share the same clock.');
+    await page.getByLabel('State', { exact: true }).selectOption('Punjab');
+    await expect(page.locator('.globe-tag').first()).toHaveText('You, in Punjab');
+    await expect(page.locator('#distance')).toHaveText(/^1,\d00 km to fly\.$/);
 
     const post = form.getByRole('button', { name: 'Post it' });
     await post.click();
@@ -362,12 +363,12 @@ test.describe('the contact card', () => {
     await expect(form.getByLabel('Message')).toBeFocused();
 
     await fillIn(form);
-    await expect(form.locator('#stamp')).toHaveAttribute('data-topic', 'job');
+    await expect(form.locator('#stamp')).toHaveAttribute('data-topic', 'hi');
     await form.getByRole('radio', { name: 'A project' }).check();
     await expect(form.locator('#stamp')).toHaveAttribute('data-topic', 'project');
     await post.click();
     await expect(page.locator('#sent')).toContainText('Thank you, Priya.', { timeout: 15000 });
-    await expect(page.locator('#sent')).toContainText('flew from Sydney to me in India');
+    await expect(page.locator('#sent')).toContainText('flew from Punjab, India to me in Pune');
     expect(posted).toContain('[A project] Can we talk about SQLMind?');
 
     await page.getByRole('button', { name: 'Write another' }).click();
