@@ -1,193 +1,265 @@
-/* ---------- tech stack: running ribbon + filterable logo tiles ---------- */
-.ribbon {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 36px;
-  /* soft edges so pills glide in and out (an invisible mask, not a visible gradient) */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+/* ---------- tools: the 3D keyboard ----------
+   #stack gets .ready once the buttons work and .live when there is a 3D keyboard.
+   Without .live, the plain list of tools shows in its place. */
+#stack > h2 {
+  margin-bottom: 12px;
 }
-.rail {
-  display: flex;
-  overflow: hidden;
-  padding: 2px 0 8px;
+.keys-lead {
+  max-width: 52ch;
+  color: var(--muted);
 }
-/* two identical tracks, each shifting by its own width, loop without a jump */
-.track {
-  display: flex;
-  flex: none;
-  min-width: 100%;
-  gap: 12px;
-  padding-right: 12px;
-  animation: marquee 38s linear infinite;
+#stack:not(.live) :is(.keys-drag, .keys canvas, .keys-actions),
+#stack:not(.ready) :is(.key-card, .songs) {
+  display: none;
 }
-.rail.rev .track {
-  animation-direction: reverse;
-  animation-duration: 44s;
+/* keys may fly behind the words above the stage, never over them */
+#stack > :is(.eyebrow, h2, .keys-lead) {
+  position: relative;
+  z-index: 1;
 }
-.rail:hover .track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-100%);
-  }
+.live > :is(.eyebrow, h2, .keys-lead) {
+  pointer-events: none;
 }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 7px 16px 7px 8px;
+.live .keys {
+  position: relative;
+  height: 560px;
+  margin-inline: calc(-1 * var(--gutter));
+}
+.keys canvas {
+  position: absolute;
+  top: -110px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 150px);
+  /* falling keys fade in below the heading (a mask, not a visible gradient) */
+  -webkit-mask-image: linear-gradient(transparent 40px, #000 150px);
+  mask-image: linear-gradient(transparent 40px, #000 150px);
+  cursor: grab;
+  touch-action: pan-y;
+}
+.keys canvas[data-pointer='key'] {
+  cursor: pointer;
+}
+.keys canvas[data-pointer='drag'] {
+  cursor: grabbing;
+}
+
+/* ---------- what the pressed key says ---------- */
+.key-card {
+  padding: 20px 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+#stack:not(.live) .key-card {
+  max-width: 420px;
+  margin-top: 28px;
+}
+.live .key-card {
+  position: absolute;
+  top: 50%;
+  right: var(--gutter);
+  width: 300px;
+  translate: 0 -50%;
+  transition:
+    opacity 0.25s,
+    translate 0.25s,
+    visibility 0.25s;
+}
+.key-kind {
+  color: var(--accent);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.key-card h3 {
+  margin: 2px 0 6px;
+  font-size: 1.7rem;
+}
+.key-more {
+  margin-top: 12px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.key-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.key-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 7px;
+}
+.key-chips button {
+  padding: 4px 13px;
   border: 1.5px solid var(--ink);
   border-radius: 999px;
-  box-shadow: var(--shadow-sm);
-  color: #1b1a17;
+  background: none;
   font-size: var(--fs-small);
   font-weight: 500;
-  white-space: nowrap;
+  cursor: pointer;
 }
-.pill.y {
+.key-chips button:hover {
   background: var(--c-yellow);
-}
-.pill.s {
-  background: var(--c-sage);
-}
-.pill.c {
-  background: var(--c-clay);
-}
-.pill.k {
-  background: var(--c-sky);
-}
-.pill.w {
-  border-style: dashed;
-  background: #fff;
-}
-.pill-logo {
-  display: inline-grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border: 1.5px solid #1b1a17;
-  border-radius: 50%;
-  background: #fff;
   color: #1b1a17;
 }
-.pill-logo img,
-.pill-logo svg {
-  width: 16px;
-  height: 16px;
+
+/* handwritten names of the layers, placed by keyboard.js */
+.key-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--accent);
+  font:
+    600 1.55rem / 1 'Caveat',
+    cursive;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+#stack:not(.live) .key-layer {
+  display: none;
+}
+.apart .key-layer {
+  opacity: 1;
 }
 
-/* ---------- filter ---------- */
-.stack-head {
+/* ---------- play a project, take it apart ---------- */
+.songs,
+.keys-actions {
+  position: relative; /* above the canvas, which reaches a little below its stage */
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
-  margin-bottom: 18px;
-}
-.stack-filter {
-  display: flex;
-  flex-wrap: wrap;
   gap: 8px;
 }
-.stack-filter button {
-  padding: 7px 14px;
+#stack:not(.live) .songs {
+  margin-top: 28px;
+}
+.songs p {
+  margin-right: 4px;
+  font-weight: 600;
+}
+.songs button,
+.keys-actions button {
+  padding: 8px 14px;
   border: 1.5px solid var(--ink);
   border-radius: var(--r);
   background: var(--card);
   font-size: var(--fs-small);
   font-weight: 500;
   cursor: pointer;
-  transition:
-    background 0.2s,
-    color 0.2s;
 }
-.stack-filter button:hover {
-  background: var(--mark);
+.songs button:hover {
+  background: var(--c-yellow);
   color: #1b1a17;
 }
-.stack-filter button[aria-pressed='true'] {
+.songs button[aria-pressed='true'] {
   background: var(--ink);
   color: var(--on-ink);
 }
-.stack-count {
-  font-size: var(--fs-small);
-  color: var(--muted);
+.keys-actions {
+  margin-top: 14px;
+}
+.keys-actions button {
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+.keys-actions button:active {
+  box-shadow: none;
+  translate: 3px 3px;
 }
 
-/* ---------- tiles ---------- */
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
-  gap: 12px;
-}
-.tile {
-  position: relative;
+/* ---------- the plain list ---------- */
+.tools {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 20px 8px 14px;
-  border: 1px solid var(--line);
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.tools li {
+  border: 1.5px solid var(--ink);
   border-radius: var(--r);
   background: var(--card);
   font-size: var(--fs-small);
   font-weight: 500;
-  text-align: center;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s,
-    border-color 0.2s;
 }
-.tile:hover {
-  transform: translate(-3px, -3px);
-  border-color: var(--ink);
-  box-shadow: var(--shadow-sm);
+.tools li:not(:has(button)),
+.tools button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px 8px 10px;
 }
-.tile img,
-.tile svg {
-  width: 36px;
-  height: 36px;
+.tools button {
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
 }
-[data-theme='dark'] .tile img.mono {
+.tools button[aria-pressed='true'] {
+  background: var(--c-yellow);
+  color: #1b1a17;
+}
+.tools img {
+  width: 24px;
+  height: 24px;
+}
+[data-theme='dark'] .tools button:not([aria-pressed='true']) .mono {
   filter: invert(1);
 }
-.tile.learning {
-  border-style: dashed;
+/* with the keyboard there, the list only appears while someone is tabbing through it */
+.live .tools {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 20px;
 }
-.tile.learning::after {
-  content: 'learning';
+.live .tools:not(:has(:focus-visible)) {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  padding: 0 7px;
-  border-radius: 999px;
-  background: var(--c-sage);
-  color: #1b3a2f;
-  font-size: var(--fs-micro);
-  font-weight: 600;
-}
-.tile[hidden] {
-  display: none;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-/* reduced motion: no scrolling; show one static, wrapped list instead */
-@media (prefers-reduced-motion: reduce) {
-  .ribbon {
-    -webkit-mask-image: none;
-    mask-image: none;
+@media (min-width: 901px) {
+  .apart .key-card {
+    visibility: hidden;
+    opacity: 0;
+    translate: 20px -50%;
   }
-  .rail {
-    flex-wrap: wrap;
+}
+@media (max-width: 900px) {
+  .live .keys {
+    height: auto;
   }
-  .track {
-    flex-wrap: wrap;
-    min-width: 0;
+  .live .keys canvas {
+    position: relative;
+    top: 0;
+    display: block;
+    height: 450px;
+    -webkit-mask-image: linear-gradient(transparent, #000 50px);
+    mask-image: linear-gradient(transparent, #000 50px);
   }
-  .track[aria-hidden='true'] {
+  .live .key-card {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: auto;
+    min-height: 190px;
+    margin: 0 var(--gutter) 24px;
+    translate: none;
+  }
+  .key-layer {
     display: none;
   }
 }

@@ -33,8 +33,8 @@ npm run dev        # http://localhost:5173
 index.html              Page markup (single entry, Vite root)
 src/
   main.js               Entry: wires all behaviour modules
-  styles/               fonts -> tokens -> base -> nav -> layout -> components -> shelf -> demos -> feature -> viewer -> activity -> review -> contact -> effects -> responsive
-  scripts/              nav, tabs, theme, reveal, shelf (project books), demos (the apps inside them), flow, gallery, review (the pull request), signature, contact-form, globe (the contact globe), config
+  styles/               fonts -> tokens -> base -> nav -> layout -> components -> shelf -> demos -> stack -> feature -> viewer -> activity -> review -> contact -> effects -> responsive
+  scripts/              nav, tabs, theme, reveal, shelf (project books), demos (the apps inside them), flow, gallery, review (the pull request), signature, contact-form, globe (the contact globe), stack + keyboard + keyboard-gl (the 3D tools keyboard, WebGL2 without a library), tools-data (which project used which tool), config
   assets/geo/           world.json: land, countries and states for the contact globe
   assets/fonts/         Poppins, Inter and Caveat (latin woff2), served from the site
   assets/images/        Optimized WebP images (profile/, projects/)

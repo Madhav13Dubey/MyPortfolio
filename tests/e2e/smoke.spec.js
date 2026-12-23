@@ -108,24 +108,79 @@ test('presentation viewer opens on request and the PPT download is named correct
   await expect(page.locator('#viewerDownload')).toBeVisible();
 });
 
-test('tech stack filter narrows the tiles and updates the count', async ({ page }) => {
+test('the tools keyboard: projects are chords, typing finds a key, links open the book', async ({
+  page,
+}) => {
   await page.goto('/');
-  const count = page.locator('#stackCount');
-  await expect(count).toHaveText('20 tools');
-  await page.getByRole('button', { name: 'Currently learning' }).click();
-  await expect(count).toHaveText('3 tools');
-  await expect(page.locator('#tiles .tile:not([hidden])')).toHaveText([
-    /scikit-learn/,
-    /TensorFlow/,
-    /System design/,
-  ]);
-  await page.getByRole('button', { name: 'Backend and database' }).click();
-  await expect(count).toHaveText('5 tools'); // Node.js, Express.js, MongoDB, PostgreSQL and Java
-  await expect(page.locator('#tiles .tile:not([hidden])').filter({ hasText: 'Java' })).toHaveCount(
-    1,
-  );
-  await page.getByRole('button', { name: 'All', exact: true }).click();
-  await expect(count).toHaveText('20 tools');
+  const card = page.locator('#keyCard');
+  await page.locator('#keys').scrollIntoViewIfNeeded();
+  await expect(page.locator('#stack')).toHaveClass(/live/);
+  await page.getByRole('button', { name: 'URL Shortener', exact: true }).last().click();
+  await expect(card).toContainText('Node.js + Express.js + MongoDB');
+  await expect(page.locator('#tools button[aria-pressed="true"]')).toHaveCount(3);
+
+  await page.locator('#keys').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  await page.waitForTimeout(150); // typing only counts while the keyboard is on screen
+  await page.keyboard.type('postgr');
+  await expect(card.getByRole('heading')).toHaveText('PostgreSQL');
+  await card.getByRole('button', { name: 'SQLMind' }).click();
+  await expect(card.getByRole('link')).toHaveAttribute('href', '#featured');
+
+  await page.getByRole('button', { name: 'Take it apart' }).click();
+  await expect(page.locator('.key-layer').first()).toHaveCSS('opacity', '1');
+  await page.getByRole('button', { name: 'Put it back' }).click();
+
+  await page.locator('#songs').getByRole('button', { name: 'Gemini Clone' }).click();
+  await card.getByRole('link', { name: 'See the project' }).click();
+  await expect(page.locator('.book[data-demo="bot"]')).toHaveClass(/open/);
+});
+
+test('pressing a key on the 3D keyboard itself', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // every key is in place at once
+  await page.goto('/');
+  const canvas = page.locator('#keys canvas');
+  await page.locator('#stack').scrollIntoViewIfNeeded();
+  await expect(canvas).toBeVisible();
+  await canvas.scrollIntoViewIfNeeded();
+  await expect(page.locator('#keysRain')).toBeVisible();
+  const box = await canvas.boundingBox();
+  const heading = page.locator('#keyCard h3');
+  // the space bar picks a tool, the paper beside the board puts it back
+  await expect
+    .poll(async () => {
+      await canvas.click({ position: { x: box.width * 0.38, y: box.height * 0.64 } });
+      await page.waitForTimeout(250);
+      return heading.textContent();
+    })
+    .not.toBe('Press any key');
+  await canvas.click({ position: { x: box.width * 0.6, y: box.height * 0.85 } });
+  await expect(heading).toHaveText('Press any key');
+});
+
+test('the page does not shift when the tools keyboard loads', async ({ page }) => {
+  await page.goto('/');
+  const height = () => page.locator('#stack').evaluate((el) => el.offsetHeight);
+  const before = await height();
+  const loaded = page.waitForResponse(/keyboard-.*\.js/);
+  await page.locator('#stack').scrollIntoViewIfNeeded();
+  await loaded;
+  await page.waitForTimeout(400);
+  expect(await height()).toBe(before);
+});
+
+test('without 3D the tools are a plain list that still works', async ({ page }) => {
+  await page.addInitScript(() => {
+    const real = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
+      return type === 'webgl2' ? null : real.call(this, type, ...rest);
+    };
+  });
+  await page.goto('/');
+  await page.locator('#stack').scrollIntoViewIfNeeded();
+  await expect(page.locator('#tools li')).toHaveCount(20);
+  await expect(page.locator('#keys canvas')).toBeHidden();
+  await page.locator('#tools').getByRole('button', { name: 'React' }).click();
+  await expect(page.locator('#keyCard')).toContainText('ChatXplore');
 });
 
 test('header shows the MD monogram and working social links', async ({ page }) => {
