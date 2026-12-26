@@ -28,7 +28,6 @@
   .hero .cta {
     justify-content: center;
   }
-  .about-grid,
   .feature {
     grid-template-columns: 1fr;
     gap: 36px;

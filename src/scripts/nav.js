@@ -49,8 +49,9 @@ export function initNav() {
       highlight();
       liquid.pick(a);
     });
-    a.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse') return;
+    // moving, not entering: when the bar folds, a link can slide under a mouse that stands still
+    a.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || hovered === a) return;
       hovered = a;
       highlight();
     });

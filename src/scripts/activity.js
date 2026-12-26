@@ -2,7 +2,7 @@
 // Hover, tap or use the arrow keys to read a day; the squares pop in and the numbers count up when
 // a graph first comes into view. The data is a saved snapshot, see activity-data.js.
 import { GITLAB, LEETCODE } from './activity-data.js';
-import { countUp } from './timeline.js';
+import { countUp } from './count-up.js';
 
 const DAY_MS = 86400000;
 const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');

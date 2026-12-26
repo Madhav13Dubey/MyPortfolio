@@ -1,5 +1,6 @@
 // App entry: wires every behaviour module. Styles are loaded from index.html (src/styles/main.css).
 import { FORM_ENDPOINT } from './scripts/config.js';
+import { initAbout } from './scripts/about.js';
 import { initActivity } from './scripts/activity.js';
 import { initContactCopy } from './scripts/contact-copy.js';
 import { initContactForm } from './scripts/contact-form.js';
@@ -14,10 +15,8 @@ import { initSignature } from './scripts/signature.js';
 import { initSplash } from './scripts/splash.js';
 import { initStack } from './scripts/stack.js';
 import { initTypewriter } from './scripts/typewriter.js';
-import { initTabs } from './scripts/tabs.js';
 import { initTheme } from './scripts/theme.js';
 import { initTour } from './scripts/tour.js';
-import { initTimeline } from './scripts/timeline.js';
 
 initSplash();
 initNav();
@@ -25,8 +24,7 @@ initTypewriter();
 initNetwork('home', '.hero-text, .hero-art img, .hero-chips li');
 initNetwork('contact', '.eyebrow, h2, .clock, .contact-list, .post, .globe-side');
 initReveal();
-initTabs();
-initTimeline();
+initAbout();
 initActivity();
 initShelf();
 initStack();

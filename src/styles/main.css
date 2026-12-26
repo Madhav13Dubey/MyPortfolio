@@ -1,10 +1,11 @@
-/* Single stylesheet entry. Order matters: fonts -> tokens -> base -> nav -> layout -> components -> shelf -> demos -> stack -> feature -> tour -> viewer -> activity -> review -> contact -> effects -> responsive. */
+/* Single stylesheet entry. Order matters: fonts -> tokens -> base -> nav -> layout -> components -> about -> shelf -> demos -> stack -> feature -> tour -> viewer -> activity -> review -> contact -> effects -> responsive. */
 @import './fonts.css';
 @import './tokens.css';
 @import './base.css';
 @import './nav.css';
 @import './layout.css';
 @import './components.css';
+@import './about.css';
 @import './shelf.css';
 @import './demos.css';
 @import './stack.css';
