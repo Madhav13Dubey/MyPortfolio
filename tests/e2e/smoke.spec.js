@@ -28,12 +28,6 @@ test('the fonts come from the site itself', async ({ page }) => {
   expect(outside).toEqual([]);
 });
 
-test('experience tab shows the Truvis roles', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('tab', { name: 'Experience' }).click();
-  await expect(page.getByText('Software Development Engineer I', { exact: true })).toBeVisible();
-});
-
 test('phone number is shown, copyable, and not a tel: link', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('[data-copy="+91 6006901010"]')).toBeAttached();
@@ -193,14 +187,6 @@ test('header shows the MD monogram and working social links', async ({ page }) =
   await expect(social.nth(1)).toHaveAttribute('href', 'https://github.com/Madhav13Dubey');
   await expect(social.nth(2)).toHaveAttribute('href', /linkedin\.com\/in\/madhav-dubey/);
   await expect(social.nth(3)).toHaveAttribute('href', 'mailto:madhavdubey139@gmail.com');
-});
-
-test('grades count up to their final values and the line is drawn', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#tab-edu').scrollIntoViewIfNeeded();
-  const scores = page.locator('#tab-edu .score');
-  await expect(scores).toHaveText(['CGPA 8.51', '97.6%', '98%']);
-  await expect(page.locator('#tab-edu')).toHaveClass(/seen/);
 });
 
 test('selected work tour loads its screens only when near and steps with the controls', async ({
@@ -462,6 +448,8 @@ test('the liquid drop runs to the clicked link and the bar stays on screen', asy
     return Math.abs(a.x - b.x) + Math.abs(a.width - b.width);
   };
   await expect.poll(gap).toBeLessThan(1);
+  await page.waitForTimeout(1800); // and it stays there, though the bar folds under the mouse
+  expect(await gap()).toBeLessThan(1);
   await expect(page.locator('.message')).toHaveCSS('opacity', '0'); // small screens only
 });
 
@@ -482,4 +470,54 @@ test('the phone menu opens, jumps to a section and closes', async ({ page }) => 
   await page.locator('#menuBtn').click();
   await page.keyboard.press('Escape');
   await expect(menu).toBeHidden();
+});
+
+test.describe('the About film', () => {
+  const goTo = (page, name) => page.locator('.film-marks').getByRole('button', { name }).click();
+
+  test('tells its chapters, counts the grades and runs the first heading', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#about').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+    await expect(page.locator('.chapter.on h3')).toContainText('I come from');
+    const soon = { timeout: 15000 }; // test machines draw the film without a graphics card
+    await expect(page.locator('.ending.now')).toContainText('mountains begin.', soon);
+    await expect(page.locator('.ending.now')).toContainText('meet cultures.', soon);
+
+    await goTo(page, 'Education');
+    const facts = page.locator('.chapter.on .fact');
+    await expect(facts).toHaveCount(3, soon);
+    await expect(facts.first()).toHaveClass(/now/);
+    await expect(facts.locator('em')).toHaveText(['CGPA 8.51', '97.6%', '98%']);
+    await expect(page.locator('.film-marks [aria-current]')).toHaveText('Education');
+  });
+
+  test('ends in a badge that opens a quality and turns over', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#about').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+    await goTo(page, 'Badge');
+    await expect(page.locator('.film-stage')).toHaveClass(/solid/, { timeout: 15000 });
+    await page.waitForTimeout(1500); // it swings a little on arrival
+    await page.locator('.badge-qualities li').nth(2).click({ force: true });
+    await expect(page.locator('.badge-note')).toHaveText(/stays with it until it ships/);
+    await page.getByRole('button', { name: 'Turn it over' }).click();
+    await expect(page.getByRole('button', { name: 'Turn it back' })).toBeVisible();
+    await expect(page.locator('.badge-back dt span').first()).toHaveText('8.51');
+  });
+
+  test('a link past the film still lands on its section', async ({ page }) => {
+    await page.goto('/#projects');
+    await expect(page.locator('#about')).toHaveClass(/live/);
+    const top = () => page.locator('#projects').evaluate((el) => el.getBoundingClientRect().top);
+    await expect.poll(async () => Math.abs(await top())).toBeLessThan(120);
+  });
+
+  test('is a plain page to read with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(page.locator('#about')).not.toHaveClass(/live/);
+    await expect(page.locator('.film-points')).toBeHidden();
+    await expect(page.locator('#about .chapter h3:visible')).toHaveCount(6);
+    for (const text of ['CGPA 8.51', 'Software Development Engineer Intern', 'Fast Learner'])
+      await expect(page.locator('.chapters').getByText(text)).toBeVisible();
+  });
 });

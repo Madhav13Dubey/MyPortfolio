@@ -329,126 +329,236 @@
         </div>
       </section>
 
-      <!-- ABOUT -->
+      <!-- ABOUT: a film made of points, then an ID badge (about.js); without it, a plain page to read -->
       <section class="section" id="about">
-        <p class="eyebrow reveal">About</p>
-        <h2 class="reveal">
-          A bit
-          <span class="mark">about me.</span>
-        </h2>
-        <div class="about-grid">
-          <!-- prettier-ignore -->
-          <div class="about-copy reveal">
-            <p class="about-lead">Originally from <strong>Kathua, Jammu &amp; Kashmir</strong>, my journey into software was shaped by late night debugging and a simple realization:</p>
-            <blockquote class="about-quote">The best way to understand how something works is to <span class="mark">break it and rebuild it better.</span></blockquote>
-            <p>I value <strong>deep comprehension</strong> over rushed shortcuts. Outside of work, you’ll usually find me grinding through <strong>Data Structures &amp; Algorithms</strong> across coding platforms, unpacking <strong>system design</strong> concepts, and analyzing real-world architectures.</p>
-            <p>Lately, I’ve also been experimenting with <strong>AI and ML</strong>, finding clever, practical ways to weave them into small, creative projects.</p>
+        <h2 class="about-title">About me</h2>
+        <div class="film-stage">
+          <canvas class="film-points" aria-hidden="true"></canvas>
+          <canvas class="badge-strap" aria-hidden="true"></canvas>
+          <div class="chapters">
+            <div class="chapter on" data-name="Origin">
+              <h3>
+                <span class="line"><b>I come from</b></span>
+                <span class="endings">
+                  <span class="ending now">
+                    <span class="line"><b>the crown of</b></span>
+                    <span class="line"><b>the Himalayas.</b></span>
+                  </span>
+                  <span class="ending" aria-hidden="true">
+                    <span class="line"><b>where the</b></span>
+                    <span class="line"><b>mountains begin.</b></span>
+                  </span>
+                  <span class="ending" aria-hidden="true">
+                    <span class="line"><b>where mountains</b></span>
+                    <span class="line"><b>meet cultures.</b></span>
+                  </span>
+                </span>
+              </h3>
+              <!-- prettier-ignore -->
+              <p class="chapter-text">Originally from <strong>Kathua, Jammu &amp; Kashmir</strong>, my journey into software was shaped by late night debugging and a simple realization.</p>
+            </div>
+            <div class="chapter" data-name="Belief">
+              <h3>
+                <span class="line"><b>I break</b></span>
+                <span class="line"><b>things.</b></span>
+              </h3>
+              <!-- prettier-ignore -->
+              <p class="chapter-text">The best way to understand how something works is to <strong>break it…</strong></p>
+            </div>
+            <div class="chapter">
+              <h3>
+                <span class="line"><b>Then rebuild</b></span>
+                <span class="line"><b>them better.</b></span>
+              </h3>
+              <!-- prettier-ignore -->
+              <p class="chapter-text">I value <strong>deep comprehension</strong> over rushed shortcuts. Outside of work, you’ll usually find me grinding through <strong>Data Structures &amp; Algorithms</strong> across coding platforms, unpacking <strong>system design</strong> concepts, and analyzing real-world architectures.</p>
+            </div>
+            <div class="chapter" data-name="Education">
+              <h3>
+                <span class="line"><b>I did the</b></span>
+                <span class="line"><b>homework.</b></span>
+              </h3>
+              <ul class="facts">
+                <li class="fact">
+                  <div class="fact-title">
+                    <span>B.Tech in CSE (AI &amp; ML)</span>
+                    <em>
+                      CGPA
+                      <span data-count="8.51" data-dec="2">8.51</span>
+                    </em>
+                  </div>
+                  <div class="fact-more">
+                    <span>Birla Institute of Technology, Mesra · 2022 – 2026</span>
+                  </div>
+                </li>
+                <li class="fact">
+                  <div class="fact-title">
+                    <span>Senior Secondary</span>
+                    <em><span data-count="97.6" data-dec="1" data-suffix="%">97.6%</span></em>
+                  </div>
+                  <div class="fact-more">
+                    <span>Government Higher Secondary School, Kootah · 2020 – 2022</span>
+                  </div>
+                </li>
+                <li class="fact">
+                  <div class="fact-title">
+                    <span>Matriculation</span>
+                    <em><span data-count="98" data-dec="0" data-suffix="%">98%</span></em>
+                  </div>
+                  <div class="fact-more">
+                    <span>Infant Jesus Higher Secondary School, Hiranagar · 2020</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="chapter" data-name="Qualities">
+              <h3>
+                <span class="line"><b>How I</b></span>
+                <span class="line"><b>work.</b></span>
+              </h3>
+              <ul class="facts" id="aboutQualities">
+                <li class="fact">
+                  <div class="fact-title"><span>Problem Solving</span></div>
+                  <div class="fact-more">
+                    <span>
+                      Breaks hard problems into small steps and thinks through edge cases before
+                      writing code.
+                    </span>
+                  </div>
+                </li>
+                <li class="fact">
+                  <div class="fact-title"><span>Teamwork &amp; Leadership</span></div>
+                  <div class="fact-more">
+                    <span>Clear communication, goal-driven collaboration.</span>
+                  </div>
+                </li>
+                <li class="fact">
+                  <div class="fact-title"><span>Ownership</span></div>
+                  <div class="fact-more">
+                    <span>
+                      Takes a feature from idea to a working tool, and stays with it until it ships.
+                    </span>
+                  </div>
+                </li>
+                <li class="fact">
+                  <div class="fact-title"><span>Fast Learner</span></div>
+                  <div class="fact-more">
+                    <span>
+                      Picks up new tools and ideas quickly, then puts them to work in real projects.
+                    </span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="chapter" data-name="Experience">
+              <h3>
+                <span class="line"><b>Now I build</b></span>
+                <span class="line"><b>with AI.</b></span>
+              </h3>
+              <ul class="facts">
+                <li class="fact now">
+                  <div class="fact-title">
+                    <span>Software Development Engineer&nbsp;I</span>
+                    <em>Now</em>
+                  </div>
+                  <div class="fact-more">
+                    <span>Truvis.ai · Full-time · Jul 2026 – Present</span>
+                  </div>
+                </li>
+                <li class="fact now">
+                  <div class="fact-title"><span>Software Development Engineer Intern</span></div>
+                  <div class="fact-more">
+                    <span>Truvis.ai · Internship · Dec 2025 – Jun 2026</span>
+                  </div>
+                </li>
+              </ul>
+              <!-- prettier-ignore -->
+              <p class="chapter-text">Lately, I’ve also been experimenting with <strong>AI and ML</strong>, finding clever, practical ways to weave them into small, creative projects.</p>
+            </div>
+            <div class="chapter chapter-badge" data-name="Badge">
+              <h3>
+                <span class="line"><b>All of it,</b></span>
+                <span class="line"><b>on one card.</b></span>
+              </h3>
+              <!-- prettier-ignore -->
+              <p class="chapter-text">Tap a quality to read it, or grab the badge and throw it. Education and experience are on the back.</p>
+              <button type="button" class="btn primary badge-flip" id="badgeFlip">
+                Turn it over
+              </button>
+            </div>
           </div>
-          <div class="card tabs reveal">
-            <div class="tab-list" role="tablist" aria-label="Background">
-              <button
-                type="button"
-                role="tab"
-                aria-selected="true"
-                aria-controls="tab-edu"
-                id="t-edu"
-              >
-                Education
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="tab-exp"
-                id="t-exp"
-                tabindex="-1"
-              >
-                Experience
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="tab-qual"
-                id="t-qual"
-                tabindex="-1"
-              >
-                Qualities
-              </button>
-            </div>
-            <div class="tab-panel" role="tabpanel" id="tab-edu" aria-labelledby="t-edu">
-              <ol class="timeline">
-                <li>
-                  <time>2022 – 2026</time>
-                  <b>B.Tech in CSE (AI &amp; ML)</b>
-                  <span>Birla Institute of Technology, Mesra</span>
-                  <span class="score">
-                    CGPA
+          <!-- everything on the badge is also said in the chapters above -->
+          <div class="badge-room" aria-hidden="true">
+            <div class="badge">
+              <div class="badge-core"></div>
+              <div class="badge-core"></div>
+              <div class="badge-core"></div>
+              <div class="badge-front">
+                <i class="badge-hole"></i>
+                <p class="badge-top">
+                  <span>Truvis.ai</span>
+                  <span>2026</span>
+                </p>
+                <p class="badge-role">
+                  Software
+                  <br />
+                  Development
+                  <br />
+                  Engineer I
+                </p>
+                <ul class="badge-qualities">
+                  <li>
+                    <i class="badge-icon badge-jigsaw"></i>
+                    Problem Solving
+                  </li>
+                  <li>
+                    <i class="badge-icon badge-rings"></i>
+                    Teamwork &amp; Leadership
+                  </li>
+                  <li>
+                    <i class="badge-icon badge-rocket"></i>
+                    Ownership
+                  </li>
+                  <li>
+                    <i class="badge-icon badge-spiral"></i>
+                    Fast Learner
+                  </li>
+                </ul>
+                <div class="badge-code"></div>
+                <p class="badge-note"></p>
+                <i class="badge-foil"></i>
+                <i class="badge-gloss"></i>
+              </div>
+              <div class="badge-back">
+                <i class="badge-hole"></i>
+                <h4>Education</h4>
+                <dl>
+                  <dt>
+                    B.Tech CSE (AI &amp; ML)
                     <span data-count="8.51" data-dec="2">8.51</span>
-                  </span>
-                </li>
-                <li>
-                  <time>2020 – 2022</time>
-                  <b>Senior Secondary</b>
-                  <span>Government Higher Secondary School, Kootah</span>
-                  <span class="score">
+                  </dt>
+                  <dd>BIT Mesra, 2022 – 2026</dd>
+                  <dt>
+                    Senior Secondary
                     <span data-count="97.6" data-dec="1" data-suffix="%">97.6%</span>
-                  </span>
-                </li>
-                <li>
-                  <time>2020</time>
-                  <b>Matriculation</b>
-                  <span>Infant Jesus Higher Secondary School, Hiranagar</span>
-                  <span class="score">
+                  </dt>
+                  <dd>GHSS Kootah, 2020 – 2022</dd>
+                  <dt>
+                    Matriculation
                     <span data-count="98" data-dec="0" data-suffix="%">98%</span>
-                  </span>
-                </li>
-              </ol>
-            </div>
-            <div class="tab-panel" role="tabpanel" id="tab-exp" aria-labelledby="t-exp" hidden>
-              <ol class="timeline">
-                <li>
-                  <time>Jul 2026 – Present</time>
-                  <b>Software Development Engineer I</b>
-                  <span>Truvis.ai · Full-time</span>
-                </li>
-                <li>
-                  <time>Dec 2025 – Jun 2026</time>
-                  <b>Software Development Engineer Intern</b>
-                  <span>Truvis.ai · Internship</span>
-                </li>
-              </ol>
-            </div>
-            <div class="tab-panel" role="tabpanel" id="tab-qual" aria-labelledby="t-qual" hidden>
-              <ol class="timeline">
-                <li>
-                  <time>Mindset</time>
-                  <b>Problem Solving</b>
-                  <span>
-                    Breaks hard problems into small steps and thinks through edge cases before
-                    writing code.
-                  </span>
-                </li>
-                <li>
-                  <time>Soft skills</time>
-                  <b>Teamwork &amp; Leadership</b>
-                  <span>Clear communication, goal-driven collaboration</span>
-                </li>
-                <li>
-                  <time>Drive</time>
-                  <b>Ownership</b>
-                  <span>
-                    Takes a feature from idea to a working tool, and stays with it until it ships.
-                  </span>
-                </li>
-                <li>
-                  <time>Growth</time>
-                  <b>Fast Learner</b>
-                  <span>
-                    Picks up new tools and ideas quickly, then puts them to work in real projects.
-                  </span>
-                </li>
-              </ol>
+                  </dt>
+                  <dd>Infant Jesus HSS, 2020</dd>
+                </dl>
+                <h4>Experience</h4>
+                <dl>
+                  <dt>SDE I</dt>
+                  <dd>Truvis.ai, Jul 2026 – Present</dd>
+                  <dt>SDE Intern</dt>
+                  <dd>Truvis.ai, Dec 2025 – Jun 2026</dd>
+                </dl>
+                <i class="badge-foil"></i>
+                <i class="badge-gloss"></i>
+              </div>
             </div>
           </div>
         </div>
