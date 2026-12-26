@@ -489,19 +489,10 @@ test.describe('the About film', () => {
     await expect(facts.first()).toHaveClass(/now/);
     await expect(facts.locator('em')).toHaveText(['CGPA 8.51', '97.6%', '98%']);
     await expect(page.locator('.film-marks [aria-current]')).toHaveText('Education');
-  });
 
-  test('ends in a badge that opens a quality and turns over', async ({ page }) => {
-    await page.goto('/');
-    await page.locator('#about').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
-    await goTo(page, 'Badge');
-    await expect(page.locator('.film-stage')).toHaveClass(/solid/, { timeout: 15000 });
-    await page.waitForTimeout(1500); // it swings a little on arrival
-    await page.locator('.badge-qualities li').nth(2).click({ force: true });
-    await expect(page.locator('.badge-note')).toHaveText(/stays with it until it ships/);
-    await page.getByRole('button', { name: 'Turn it over' }).click();
-    await expect(page.getByRole('button', { name: 'Turn it back' })).toBeVisible();
-    await expect(page.locator('.badge-back dt span').first()).toHaveText('8.51');
+    await expect(page.locator('.film-marks button').last()).toHaveText('Experience');
+    await goTo(page, 'Experience'); // the story ends here
+    await expect(page.locator('.chapter.on h3')).toContainText('Now I build', soon);
   });
 
   test('a link past the film still lands on its section', async ({ page }) => {

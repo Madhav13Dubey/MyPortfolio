@@ -100,7 +100,7 @@ export function createCursor(stage) {
     toX = toY = 0;
   });
   stage.addEventListener('click', (e) => {
-    if (!phone.matches && !e.target.closest('button, .badge')) blow(...at(e));
+    if (!phone.matches && !e.target.closest('button')) blow(...at(e));
   });
 
   /* ---------- touch: listening only, so the page still scrolls ---------- */

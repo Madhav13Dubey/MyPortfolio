@@ -20,7 +20,6 @@ const PALETTE = [
   [0.5, 0.36, 0.2, 1], // rocket
   [0.12, 0.9, 0.1, 1], // spiral
   [0.36, 0.62, 1, 0.3], // network
-  [0, 1, 0.8, 0.8], // badge
   [0.95, 1, 0.8, 0.6], // jigsaw
 ];
 
@@ -139,7 +138,7 @@ export async function createFilm(canvas, sparks) {
     readTheme,
     number,
     /** from, to: { shape, age }; part: 0 to 1 between them; the rest is described at each use. */
-    draw({ dt, time, from, to, part, view, place, cursor, rush, halo, fade }) {
+    draw({ dt, time, from, to, part, view, place, cursor, rush }) {
       pace(dt);
       const density = Math.min(devicePixelRatio || 1, sharpness);
       const { clientWidth, clientHeight } = canvas;
@@ -172,7 +171,6 @@ export async function createFilm(canvas, sparks) {
       gl.uniform3f(uniform.shock, cursor.shock.x, cursor.shock.y, cursor.shock.age);
       gl.uniform4fv(uniform.wake, cursor.wake);
 
-      gl.uniform1f(uniform.fade, 1);
       gl.uniform1f(uniform.kind, 1);
       gl.uniform4f(uniform.view, cursor.leanX, cursor.leanY, 1, 1);
       gl.bindVertexArray(lightInputs);
@@ -182,8 +180,6 @@ export async function createFilm(canvas, sparks) {
       gl.drawArrays(gl.POINTS, 0, sparks.length / 4);
 
       gl.uniform1f(uniform.kind, 0);
-      gl.uniform1f(uniform.fade, fade);
-      gl.uniform1f(uniform.halo, halo);
       gl.uniform1f(uniform.part, part);
       gl.uniform1f(uniform.swirl, from.shape === to.shape ? 0 : 1);
       gl.uniform1i(uniform.here, from.shape);

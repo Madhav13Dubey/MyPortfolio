@@ -1,12 +1,10 @@
 // The About film's story: which picture and which words belong to every point of the scroll, and the
 // loop that plays it. Loaded by about.js when the section is near.
-import { createBadge } from './badge.js';
 import { countUp } from './count-up.js';
 import { createCursor } from './cursor.js';
 import { createFilm } from './film-gl.js';
 import { padNumber } from './film-numbers.js';
 import {
-  BADGE,
   BROKEN,
   JIGSAW,
   LAND,
@@ -35,7 +33,6 @@ export const STOPS = [
   { chapter: 4, row: 2, shape: ROCKET, view: [0.05, 0.2, 0.1, 1, 0.46, 0.12] },
   { chapter: 4, row: 3, shape: SPIRAL, view: [0.24, 0, 0.05, 0.95, 0.46, 0.08] },
   { chapter: 5, shape: NETWORK, view: [0.16, -0.35, 0.12, 0.82, 0.4, 0.14] },
-  { chapter: 6, shape: BADGE, view: [0, 0, 0, 1, 0, 0] },
 ];
 const LAST = STOPS.length - 1;
 // Problem solving shows these one after another
@@ -46,7 +43,6 @@ const PICTURES = [
   { shape: JIGSAW, seconds: 3.2, view: [-0.12, -0.28, 0.07, 0.92, 0.43, 0.12] },
 ];
 const ENDING_SECONDS = 2; // each ending of the first heading
-const BADGE_HEIGHT = 2.4; // of the badge made of points, in the film's own units
 const NUMBER_TICK = 75; // ms between two readable numbers
 
 /** Where a scroll position is in the story: 0 is the first stop, `last` the final one. */
@@ -67,7 +63,6 @@ export async function playFilm(section, stage) {
   const chapters = [...stage.querySelectorAll('.chapter')];
   const cursor = createCursor(stage);
   const film = await createFilm(stage.querySelector('.film-points'), cursor.sparks);
-  const badge = createBadge(stage);
   const room = () => section.offsetHeight - stage.offsetHeight;
   const scrolled = () => -section.getBoundingClientRect().top;
 
@@ -179,9 +174,6 @@ export async function playFilm(section, stage) {
     }
   }
 
-  let solid = false; // the badge is real, not made of points
-  let halo = 0;
-  let fade = 1;
   let rush = 0;
   function draw(dt) {
     const i = Math.min(LAST - 1, Math.floor(scene));
@@ -204,35 +196,13 @@ export async function playFilm(section, stage) {
       fit = aspect * (0.9 + 0.85 * land * Math.min(1, 520 / width));
       place = [-0.03, 0.32];
     }
-    const arriving = to.shape === BADGE ? part : 0;
-    if (arriving) {
-      // the last picture lands exactly where the real badge hangs
-      const rest = badge.rest();
-      const onScreen = rest.height / (height / 2) / ((BADGE_HEIGHT * 2.75) / 5.2);
-      fit += (onScreen - fit) * arriving;
-      const start = upright ? place : from.view.slice(4);
-      const end = [(rest.x / width) * 2 - 1, 1 - (rest.y / height) * 2];
-      place = start.map((v, k) => v + (end[k] - v) * arriving);
-    }
-    const free = 1 - arriving;
     const view = [
-      tilt - cursor.leanY * 0.1 * free,
-      turn + (cursor.leanX * 0.22 + Math.sin(time * 0.5) * sway * 2.2) * free,
+      tilt - cursor.leanY * 0.1,
+      turn + cursor.leanX * 0.22 + Math.sin(time * 0.5) * sway * 2.2,
       size,
       fit,
     ];
-    film.draw({ dt, time, from, to, part, view, place, cursor, rush, halo, fade });
-  }
-
-  function playBadge(dt) {
-    if (scene > LAST - 0.14 !== solid) {
-      solid = !solid;
-      stage.classList.toggle('solid', solid);
-      if (solid) badge.drop();
-    }
-    if (solid) badge.update(Math.min(dt, 0.034)); // longer steps would shake the strap
-    halo = solid ? Math.min(1, halo + dt * 0.8) : Math.max(0, halo - dt * 3);
-    fade += ((solid ? 0.85 : 1) - fade) * Math.min(1, dt * 7);
+    film.draw({ dt, time, from, to, part, view, place, cursor, rush });
   }
 
   /* ---------- playing, only while it is on screen ---------- */
@@ -255,7 +225,6 @@ export async function playFilm(section, stage) {
     runEndings(dt);
     growOlder(dt);
     cursor.update(dt);
-    playBadge(dt);
     draw(dt);
     frame = seen && !stopped ? requestAnimationFrame(loop) : 0;
   }
@@ -270,13 +239,6 @@ export async function playFilm(section, stage) {
   new MutationObserver(film.readTheme).observe(document.documentElement, {
     attributeFilter: ['data-theme'],
   });
-  let width = innerWidth;
-  addEventListener('resize', () => {
-    if (innerWidth === width) return; // a phone's address bar sliding away
-    width = innerWidth;
-    badge.hang();
-  });
-
   return function stop() {
     stopped = true;
     watch.disconnect();

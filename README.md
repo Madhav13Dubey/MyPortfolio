@@ -34,7 +34,7 @@ index.html              Page markup (single entry, Vite root)
 src/
   main.js               Entry: wires all behaviour modules
   styles/               fonts -> tokens -> base -> nav -> layout -> components -> about -> shelf -> demos -> stack -> feature -> viewer -> activity -> review -> contact -> effects -> responsive
-  scripts/              nav, about + about-film (the About story), film-gl + film-shaders + film-shapes + film-numbers (its WebGL2 points), cursor (what follows the mouse, or a finger on wide touch screens), badge (the ID card on a strap), theme, reveal, shelf (project books), demos (the apps inside them), flow, gallery, review (the pull request), signature, contact-form, globe (the contact globe), stack + keyboard + keyboard-gl (the 3D tools keyboard, WebGL2 without a library), tools-data (which project used which tool), config
+  scripts/              nav, about + about-film (the About story), film-gl + film-shaders + film-shapes + film-numbers (its WebGL2 points), cursor (what follows the mouse, or a finger on wide touch screens), theme, reveal, shelf (project books), demos (the apps inside them), flow, gallery, review (the pull request), signature, contact-form, globe (the contact globe), stack + keyboard + keyboard-gl (the 3D tools keyboard, WebGL2 without a library), tools-data (which project used which tool), config
   assets/geo/           world.json: land, countries and states for the contact globe
   assets/fonts/         Poppins, Inter and Caveat (latin woff2), served from the site
   assets/images/        Optimized WebP images (profile/, projects/)

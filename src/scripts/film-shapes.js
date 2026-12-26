@@ -10,8 +10,7 @@ export const RINGS = 5;
 export const ROCKET = 6;
 export const SPIRAL = 7;
 export const NETWORK = 8;
-export const BADGE = 9;
-export const JIGSAW = 10;
+export const JIGSAW = 9;
 
 const ACCENT = 2;
 const WIRE = 3; // + 0..1: how far along a wire of the network
@@ -293,35 +292,6 @@ export async function createShapes(count) {
     }
     const at = [(col + x - WIDE / 2) * SIDE, (row + y - TALL / 2) * SIDE];
     return [...at, (random() - 0.5) * 0.1, PIECE + n + (outline ? 0.94 : 0.36)];
-  });
-
-  /* ---------- the badge, 2.4 units tall: strap, edge, and the four qualities in small ---------- */
-  const smallRocket = (k) => {
-    const [x, y, code] = [shapes[ROCKET][k], shapes[ROCKET][k + 1], shapes[ROCKET][k + 3] - PART];
-    const flame = code >= 5;
-    const [px, py] = flame ? [x * 0.2, -1.1 - y * 0.6] : [x, y];
-    return [px * 0.9 + py * 0.42, py * 0.9 - px * 0.42, flame ? ACCENT : 0.8];
-  };
-  const small = (n) => {
-    const k = Math.floor(random() * count) * 4;
-    if (n === 2) return smallRocket(k);
-    const from = shapes[[JIGSAW, RINGS, ROCKET, SPIRAL][n]];
-    return [from[k], from[k + 1], n ? from[k + 3] : from[k + 3] % 1];
-  };
-  shapes[BADGE] = await shape((i) => {
-    const [halfWide, halfTall] = [0.82, 1.2];
-    const turn = i % 10;
-    if (turn === 0) return [(random() - 0.5) * 0.17, 1.24 + random() * 1.5, 0, ACCENT];
-    if (turn < 3) {
-      if (random() < 0.4) return [(random() * 2 - 1) * halfWide, either() * halfTall, 0, 0.9];
-      return [either() * halfWide, (random() * 2 - 1) * halfTall, 0, 0.9];
-    }
-    if (turn < 9) {
-      const n = i % 4;
-      const [x, y, look] = small(n);
-      return [(n % 2 ? 0.38 : -0.38) + x * 0.2, (n < 2 ? 0.28 : -0.42) + y * 0.2, 0, look];
-    }
-    return [(random() * 2 - 1) * halfWide, (random() * 2 - 1) * halfTall, 0, 0.3];
   });
 
   return shapes;

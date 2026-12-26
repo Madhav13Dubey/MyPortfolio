@@ -18,7 +18,7 @@ describe('about film', () => {
     expect(chapterAt(0.2)).toBe(0);
     expect(chapterAt(0.5)).toBe(-1);
     expect(chapterAt(4.5)).toBe(3); // still education, between two grades
-    expect(chapterAt(STOPS.length - 1)).toBe(6);
+    expect(chapterAt(STOPS.length - 1)).toBe(5);
   });
 
   it('has words for every chapter and a row for every fact it points at', () => {
@@ -27,7 +27,6 @@ describe('about film', () => {
     expect(chapters).toHaveLength(Math.max(...STOPS.map((s) => s.chapter)) + 1);
     for (const { chapter, row } of STOPS)
       if (row !== undefined) expect(chapters[chapter].querySelectorAll('.fact')[row]).toBeTruthy();
-    expect(about.querySelectorAll('.badge-qualities li')).toHaveLength(4);
   });
 
   it('keeps a running number as long as its final value', () => {
