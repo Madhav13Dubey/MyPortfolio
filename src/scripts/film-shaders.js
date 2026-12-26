@@ -12,7 +12,6 @@ uniform vec3 accent, spec[6];     // the shared rainbow, round and round
 uniform vec4 hereW, nextW;       // each picture's part of it: start, width, direction
 uniform vec4 wake[8];            // where the cursor has been, and which way it was going
 uniform vec3 snow;
-uniform float halo;              // how far the badge's points have let go
 uniform float sinceHere, sinceNext; // seconds each picture has been on screen
 out float vAlpha; out vec3 vColor; out float vSoft;
 
@@ -126,7 +125,7 @@ vec4 alive(vec4 p, int id, float s) {
     p.xy = rot(-.42) * p.xy * 1.02;
     p.xy += .009 * vec2(sin(time * 43.), cos(time * 37.)) * (1. - smoothstep(6.4, 6.9, s)) + vec2(.05, .08) * sin(time * 1.3);
     p.w = min(glow, 1.4);
-  } else if (id == 10) {         // jigsaw: piece by piece
+  } else if (id == 9) {          // jigsaw: piece by piece
     float n = floor(p.w - 10.), glow = p.w - 10. - n, at = .55 + .075 * mod(n * 5., 12.);
     vec2 home = (vec2(mod(n, 4.), floor(n / 4.)) - vec2(1.5, 1.)) * .62;
     float loose = 1. - smoothstep(at, at + .2, s);
@@ -169,12 +168,6 @@ void main() {
   float flying = k * (1. - k) * 4. * swirl;
   vec4 a = alive(from, here, sinceHere); vec3 ownA = vec3(tint, hidden, pale);
   vec4 b = alive(to, next, sinceNext); vec3 ownB = vec3(tint, hidden, pale);
-  if (halo > 0. && next == 9) {  // the badge is real now: its points let go and circle it
-    float an = seed * 6.2832 + time * (.1 + .16 * fract(seed * 7.)), rad = 1.5 + .6 * pow(fract(seed * 13.), 2.);
-    vec3 orbit = vec3(cos(an) * rad, sin(an) * rad * 1.02, .8 * sin(an * 2. + time * .3) + .3 * fract(seed * 5.));
-    float go = clamp(halo * 1.8 - fract(seed * 3.) * .8, 0., 1.); go = go * go * (3. - 2. * go);
-    b.xyz = mix(b.xyz, orbit, go); b.w = mix(min(b.w, 1.), .35 + .3 * sin(an * 3. + time), go);
-  }
   vec3 p = mix(a.xyz, b.xyz, k), made = p;
 
   // between pictures: a vortex, with some points rushing past the camera
@@ -230,8 +223,6 @@ void main() {
   float fog = max(clamp(1.35 - away * .13, .18, 1.), hot ? .8 : 0.);
   vAlpha = mix(bright, .75, flying * .8) * fog;
   vColor = c;
-  if (halo > 0. && next == 9)    // keep the circling lights off the words
-    vAlpha *= mix(1., aspect > 1. ? smoothstep(-.12, .12, q.x) : smoothstep(-.42, -.2, q.y), halo);
   vColor = mix(vColor, snow, own.z * .85); vAlpha *= 1. - own.y;
   float close = smoothstep(3.4, 1.4, away);
   vSoft = close; vAlpha *= 1. - .75 * close;
@@ -243,11 +234,11 @@ void main() {
 export const FRAGMENT = `#version 300 es
 precision mediump float;
 in float vAlpha, vSoft; in vec3 vColor;
-uniform float boost, fade, glow;
+uniform float boost, glow;
 out vec4 result;
 void main() {
   float r = length(gl_PointCoord - .5);
   float spot = mix(smoothstep(.5, .32, r), smoothstep(.5, .1, r) * .8, vSoft);
-  float a = fade * spot * min(1., vAlpha * (1. + .25 * boost) + .06 * boost * (1. - vSoft));
+  float a = spot * min(1., vAlpha * (1. + .25 * boost) + .06 * boost * (1. - vSoft));
   result = vec4(vColor * a, a * (1. - glow)); // on dark, overlapping points add up and glow
 }`;

@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const KB = 1024;
 const MAX_ASSET = 300 * KB;
-const DIST_BUDGET = { '.js': 134 * KB, '.css': 72 * KB, total: 3072 * KB };
+const DIST_BUDGET = { '.js': 124 * KB, '.css': 64 * KB, total: 3072 * KB };
 
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>

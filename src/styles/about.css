@@ -1,4 +1,4 @@
-/* ---------- about: a film made of points, then an ID badge ----------
+/* ---------- about: a film made of points ----------
    #about gets .live (about.js) when the film can run. Without it, everything here is a plain page:
    the same chapters, one after another, with nothing hidden and nothing moving. */
 .about-title {
@@ -32,7 +32,7 @@
   color: var(--ink);
   font-weight: 600;
 }
-#about:not(.live) :is(.film-stage canvas, .badge-room, .chapter-badge, .ending:not(.now)) {
+#about:not(.live) :is(.film-stage canvas, .ending:not(.now)) {
   display: none;
 }
 
@@ -67,7 +67,7 @@
 
 /* ---------- the stage ---------- */
 #about.live {
-  height: 760vh; /* 12 stops, 60vh apart */
+  height: 700vh; /* 11 stops, 60vh apart */
   padding: 0;
   scroll-margin-top: -84px; /* undo the page's scroll padding: the stage fills the screen */
 }
@@ -102,9 +102,6 @@
 .live .chapter:not(.on) {
   pointer-events: none;
   user-select: none;
-}
-.live .chapter:not(.on) button {
-  visibility: hidden;
 }
 .live .chapter h3 {
   font-size: clamp(2.5rem, 5.4vw, 4.7rem);
@@ -203,9 +200,6 @@
   display: block;
   overflow: hidden;
 }
-.badge-flip {
-  margin-top: 18px;
-}
 
 /* where you are in the story; each mark jumps there */
 .film-marks {
@@ -258,263 +252,6 @@
 .film-marks [aria-current]::after {
   width: 36px;
   opacity: 1;
-}
-
-/* ---------- the badge ---------- */
-.badge-room {
-  --rainbow: #ff8a5c, #ffd452, #86f2b0, #62cfff, #b194ff, #ff86c8, #ff8a5c;
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  perspective: 1300px;
-  pointer-events: none;
-}
-.badge-strap {
-  z-index: 1;
-  pointer-events: none;
-}
-.badge-room,
-.badge-strap {
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.45s,
-    visibility 0.45s;
-}
-.solid :is(.badge-room, .badge-strap) {
-  opacity: 1;
-  visibility: visible;
-}
-.badge {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 290px;
-  height: 424px;
-  transform-origin: 145px 0;
-  transform-style: preserve-3d;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-.solid .badge {
-  pointer-events: auto;
-}
-.badge.held {
-  cursor: grabbing;
-}
-.badge-front,
-.badge-back,
-.badge-core {
-  position: absolute;
-  inset: 0;
-  border-radius: 20px;
-  overflow: hidden;
-}
-/* three dark sheets between the faces give it a thickness */
-.badge-core {
-  background: #0b0a08;
-}
-.badge-core:nth-child(1) {
-  transform: translateZ(-3px);
-}
-.badge-core:nth-child(3) {
-  transform: translateZ(3px);
-}
-.badge-front,
-.badge-back {
-  backface-visibility: hidden;
-}
-.badge-front {
-  display: flex;
-  flex-direction: column;
-  padding: 58px 24px 22px;
-  background: #14130f;
-  color: #f4efe5;
-  transform: translateZ(5px);
-}
-.badge-back {
-  padding: 46px 24px 14px;
-  background: #f4eddd;
-  box-shadow: inset 0 0 0 1.5px #0002;
-  color: #1b1a17;
-  transform: rotateY(180deg) translateZ(5px);
-}
-.badge p {
-  color: inherit;
-}
-.badge-front > *,
-.badge-back > * {
-  position: relative;
-  z-index: 1;
-}
-/* the rainbow edge */
-.badge-front::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 2px;
-  border-radius: 20px;
-  background: conic-gradient(from var(--shine-turn, 0deg), var(--rainbow));
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  opacity: 0.85;
-}
-.badge-hole {
-  position: absolute;
-  z-index: 1;
-  top: 18px;
-  left: 50%;
-  width: 62px;
-  height: 13px;
-  border-radius: 9px;
-  background: var(--bg);
-  box-shadow: 0 0 0 1.5px #8884;
-  translate: -50% 0;
-}
-.badge-top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13.5px;
-  font-weight: 600;
-}
-.badge-top span:last-child {
-  color: #ee8a66;
-}
-.badge-role {
-  margin-top: 14px;
-  font: 600 1.5rem / 1.12 var(--font-head);
-  letter-spacing: -0.02em;
-}
-.badge-qualities {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px 14px;
-  margin-top: 16px;
-}
-.badge-qualities li {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
-  cursor: pointer;
-  transition: opacity 0.25s;
-}
-.badge-icon {
-  display: block;
-  width: 42px;
-  height: 42px;
-  margin-bottom: 5px;
-  background: conic-gradient(
-    from var(--shine-turn, 0deg) at calc(50% + var(--shine, 0) * 1%) 40%,
-    var(--rainbow)
-  );
-  mask: var(--icon) center / contain no-repeat;
-  transition: scale 0.25s;
-}
-.badge-jigsaw {
-  --icon: url('../assets/images/badge/jigsaw.svg');
-}
-.badge-rings {
-  --icon: url('../assets/images/badge/rings.svg');
-}
-.badge-rocket {
-  --icon: url('../assets/images/badge/rocket.svg');
-}
-.badge-spiral {
-  --icon: url('../assets/images/badge/spiral.svg');
-}
-.badge-qualities li:hover .badge-icon {
-  scale: 1.14;
-}
-.badge-code {
-  height: 22px;
-  margin-top: auto;
-  background: repeating-linear-gradient(
-    90deg,
-    #f4efe5 0 2px,
-    transparent 2px 5px,
-    #f4efe5 5px 6px,
-    transparent 6px 10px,
-    #f4efe5 10px 14px,
-    transparent 14px 17px
-  );
-  transition: opacity 0.2s;
-}
-/* a tapped quality is explained where the bar code was */
-.badge-front .badge-note {
-  position: absolute;
-  right: 24px;
-  bottom: 20px;
-  left: 24px;
-  color: #e9e1d2;
-  font-size: 12.5px;
-  line-height: 1.4;
-  opacity: 0;
-  translate: 0 8px;
-  transition:
-    opacity 0.25s,
-    translate 0.25s;
-}
-.badge-front.open .badge-note {
-  opacity: 1;
-  translate: none;
-}
-.badge-front.open .badge-code {
-  opacity: 0;
-}
-.badge-front.open li:not(.now) {
-  opacity: 0.35;
-}
-.badge-back h4 {
-  font: 600 1.25rem / 1.3 var(--font-head);
-}
-.badge-back dl {
-  margin-bottom: 10px;
-  font-size: 13.3px;
-  line-height: 1.4;
-}
-.badge-back dt {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px solid #1b1a1730;
-  font-weight: 600;
-}
-.badge-back dt span {
-  color: #b03d1f;
-  font-variant-numeric: tabular-nums;
-}
-.badge-back dd {
-  color: #5e5a52;
-}
-/* foil dots, then a gloss that follows the cursor; both answer the tilt (badge.js) */
-.badge-foil,
-.badge-gloss {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  pointer-events: none;
-}
-.badge-foil {
-  background: linear-gradient(112deg, var(--rainbow), var(--rainbow)) calc(var(--shine, 0) * 5px)
-    0 / 320% 100%;
-  mask:
-    radial-gradient(circle, #000 0 1px, transparent 1.5px) 0 0 / 6px 6px,
-    linear-gradient(115deg, transparent 30%, #0005 50%, transparent 70%);
-  mix-blend-mode: screen;
-  opacity: var(--shine-strength, 0.2);
-}
-.badge-back .badge-foil {
-  mix-blend-mode: multiply;
-}
-.badge-gloss {
-  background:
-    radial-gradient(circle at var(--light-x, 50%) var(--light-y, 20%), #ffffff55, transparent 45%),
-    linear-gradient(115deg, transparent 32%, #ffffff30 50%, transparent 68%)
-      calc(var(--shine, 0) * 4px) 0 / 220% 100%;
 }
 
 /* ---------- smaller screens ---------- */

@@ -1,6 +1,7 @@
 // How the About film feels the visitor: the points are carried the way the cursor (or a finger)
 // moves, sparks fly after it, and a click sends a ring through everything. All positions are -1 to 1
-// across the stage; distances count the same in both directions.
+// across the stage; distances count the same in both directions. On a phone the points only play the
+// story: they answer a finger from the width of a phone's "Desktop site" (980px) upwards.
 const TRAIL = 8; // how many recent movements the shader knows about
 const NOWHERE = 9;
 const TOUR_EVERY = 5; // seconds: when nobody touches a touch screen, a light passes by itself
@@ -10,6 +11,7 @@ const limit = (v, most) => Math.max(-most, Math.min(most, v));
 
 export function createCursor(stage) {
   const touchScreen = matchMedia('(pointer: coarse)').matches;
+  const phone = matchMedia('(pointer: coarse) and (max-width: 960px)'); // also held sideways
   const count = matchMedia('(max-width: 860px)').matches ? 420 : 1100;
   const sparks = new Float32Array(count * 4); // x, y, hue, life
   const flights = new Float32Array(count * 3); // speed x, speed y, seconds to live
@@ -98,12 +100,13 @@ export function createCursor(stage) {
     toX = toY = 0;
   });
   stage.addEventListener('click', (e) => {
-    if (!e.target.closest('button, .badge')) blow(...at(e));
+    if (!phone.matches && !e.target.closest('button')) blow(...at(e));
   });
 
   /* ---------- touch: listening only, so the page still scrolls ---------- */
   const listen = (type, then) => stage.addEventListener(type, then, { passive: true });
   const finger = (e) => {
+    if (phone.matches) return;
     const [x, y] = at(e.touches[0]);
     move(x, y);
     [cursor.x, cursor.y] = [x, y];
@@ -124,7 +127,7 @@ export function createCursor(stage) {
   // tilting a phone looks around, where that needs no permission
   if (touchScreen && !window.DeviceOrientationEvent?.requestPermission)
     addEventListener('deviceorientation', ({ beta, gamma }) => {
-      if (gamma === null) return;
+      if (phone.matches || gamma === null) return;
       toX = limit(gamma / 28, 1);
       toY = limit((beta - 45) / 35, 1);
     });
@@ -151,7 +154,7 @@ export function createCursor(stage) {
     time += dt;
     cursor.shock.age += dt;
     const wide = aspect();
-    if (touchScreen) touchScreenLife(dt);
+    if (touchScreen && !phone.matches) touchScreenLife(dt);
     const soon = Math.min(1, dt * 4);
     cursor.leanX += (toX - cursor.leanX) * soon;
     cursor.leanY += (toY - cursor.leanY) * soon;
