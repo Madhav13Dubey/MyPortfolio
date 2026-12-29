@@ -383,7 +383,7 @@ test.describe('the contact card', () => {
 
   test('says what is missing, then flies across the globe once it is sent', async ({ page }) => {
     let posted = '';
-    await page.route(/script\.google\.com/, (route) => {
+    await page.route(/api\.web3forms\.com/, (route) => {
       posted = route.request().postData();
       return route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, body: '{}' });
     });
@@ -410,14 +410,16 @@ test.describe('the contact card', () => {
     await post.click();
     await expect(page.locator('#sent')).toContainText('Thank you, Priya.', { timeout: 15000 });
     await expect(page.locator('#sent')).toContainText('flew from Punjab, India to me in Pune');
-    expect(posted).toContain('[A project] Can we talk about SQLMind?');
+    expect(posted).toContain('Can we talk about SQLMind?');
+    expect(posted).toContain('Portfolio: A project from Priya Sharma');
+    expect(posted).toContain('name="access_key"');
 
     await page.getByRole('button', { name: 'Write another' }).click();
     await expect(form.getByLabel('Message')).toHaveValue('');
   });
 
   test('keeps what was written when sending fails', async ({ page }) => {
-    await page.route(/script\.google\.com/, (route) => route.abort());
+    await page.route(/api\.web3forms\.com/, (route) => route.abort());
     await page.goto('/');
     const form = page.locator('#form');
     await fillIn(form);

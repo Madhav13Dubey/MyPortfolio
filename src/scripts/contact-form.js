@@ -1,4 +1,4 @@
-// The contact card: posts to FORM_ENDPOINT (Formspree or Google Apps Script), with a honeypot.
+// The contact card: FORM_ENDPOINT emails it to Madhav, with a honeypot for bots.
 // Picking a stamp draws the line on the globe beside it, and only once the message has really been
 // sent does the card fold up and fly across.
 const FIELDS = [
@@ -15,17 +15,18 @@ const FOLD = [
 export async function sendMessage(form, endpoint, fetchImpl = fetch) {
   const data = new FormData(form);
   if (data.get('_gotcha')) return { ok: true }; // bot filled the hidden field: fake success
-  // the stamp travels inside the message, so the endpoint needs no new field
-  const topic = data.get('Topic');
-  if (topic) data.set('Message', `[${topic}] ${data.get('Message')}`);
-  data.delete('Topic');
+  data.delete('_gotcha');
+  // how the email looks in the inbox, and who "Reply" answers
+  data.set('subject', `Portfolio: ${data.get('Topic')} from ${data.get('Name')}`);
+  data.set('from_name', data.get('Name'));
+  data.set('replyto', data.get('Email'));
   try {
     const res = await fetchImpl(endpoint, {
       method: 'POST',
       body: data,
       headers: { Accept: 'application/json' },
     });
-    return { ok: res.ok || res.type === 'opaque' };
+    return { ok: res.ok };
   } catch {
     return { ok: false };
   }
