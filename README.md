@@ -65,9 +65,8 @@ All colours, type sizes and shadows live in `src/styles/tokens.css`.
 ### One-time GitHub setup
 
 1. **Settings -> Branches:** protect `main`, require the CI jobs above.
-2. **Contact form (optional but recommended):** create a free form at [formspree.io](https://formspree.io),
-   then add the repo variable **Settings -> Secrets and variables -> Actions -> Variables ->
-   `FORM_ENDPOINT`** = `https://formspree.io/f/<id>`. Messages then arrive in your inbox.
+2. **Contact form:** [Web3Forms](https://web3forms.com) emails every message to the inbox that owns the
+   `access_key` in `index.html`. To use another inbox, create a key with that email and replace it.
 3. Add your resume at `public/Madhav_Resume.pdf` (the "Download resume" button points there).
 
 ## Commit convention
@@ -87,7 +86,7 @@ GitHub Pages deployment was removed. To bring it back, restore `.github/workflow
 ### Vercel
 
 Import the repo in Vercel (framework: Vite). Nothing else is needed — `VITE_BASE` defaults to `/`.
-Set `SITE_URL` (canonical / Open Graph URL) and `VITE_FORM_ENDPOINT` in Vercel's env settings.
+Set `SITE_URL` (canonical / Open Graph URL) in Vercel's env settings.
 
 ## Privacy
 

@@ -14,22 +14,23 @@ describe('sendMessage', () => {
     expect(fetchImpl).toHaveBeenCalledOnce();
   });
 
-  it('puts the chosen stamp in front of the message', async () => {
+  it('names the stamp and the sender in the subject, and replies go to the sender', async () => {
     const fetchImpl = vi.fn().mockResolvedValue({ ok: true });
     const form = makeForm();
     form.insertAdjacentHTML(
       'beforeend',
-      '<input name="Topic" value="A project"><input name="Message" value="Hello">',
+      '<input name="Topic" value="A project"><input name="Email" value="ada@x.test">',
     );
     await sendMessage(form, 'https://x.test', fetchImpl);
     const { body } = fetchImpl.mock.calls[0][1];
-    expect(body.get('Message')).toBe('[A project] Hello');
-    expect(body.has('Topic')).toBe(false);
+    expect(body.get('subject')).toBe('Portfolio: A project from Ada');
+    expect(body.get('replyto')).toBe('ada@x.test');
+    expect(body.has('_gotcha')).toBe(false);
   });
 
-  it('treats an opaque response as success (Google Apps Script)', async () => {
-    const fetchImpl = vi.fn().mockResolvedValue({ ok: false, type: 'opaque' });
-    expect((await sendMessage(makeForm(), 'https://x.test', fetchImpl)).ok).toBe(true);
+  it('reports failure when the service refuses the message', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue({ ok: false, status: 400 });
+    expect((await sendMessage(makeForm(), 'https://x.test', fetchImpl)).ok).toBe(false);
   });
 
   it('reports failure on a network error', async () => {
