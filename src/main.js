@@ -8,6 +8,7 @@ import { initFlow } from './scripts/flow.js';
 import { initGallery } from './scripts/gallery.js';
 import { initNav } from './scripts/nav.js';
 import { initNetwork } from './scripts/network.js';
+import { initResume } from './scripts/resume.js';
 import { initReview } from './scripts/review.js';
 import { initReveal } from './scripts/reveal.js';
 import { initShelf } from './scripts/shelf.js';
@@ -20,6 +21,7 @@ import { initTour } from './scripts/tour.js';
 
 initSplash();
 initNav();
+initResume();
 initTypewriter();
 initNetwork('home', '.hero-text, .hero-art img, .hero-chips li');
 initNetwork('contact', '.eyebrow, h2, .clock, .contact-list, .post, .globe-side');
