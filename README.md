@@ -67,7 +67,9 @@ All colours, type sizes and shadows live in `src/styles/tokens.css`.
 1. **Settings -> Branches:** protect `main`, require the CI jobs above.
 2. **Contact form:** [Web3Forms](https://web3forms.com) emails every message to the inbox that owns the
    `access_key` in `index.html`. To use another inbox, create a key with that email and replace it.
-3. Add your resume at `public/Madhav_Resume.pdf` (the "Download resume" button points there).
+3. Add your resume at `public/Madhav_Resume.pdf` (the resume buttons point there). When it changes, also
+   replace `src/assets/images/profile/resume-page.webp`, a 420 px wide picture of its first page: it is the
+   paper that prints out of the button.
 
 ## Commit convention
 

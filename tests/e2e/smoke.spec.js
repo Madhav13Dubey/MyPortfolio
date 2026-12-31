@@ -251,6 +251,62 @@ test('the resume link serves a real PDF (no 404)', async ({ page, request }) => 
   expect(res.headers()['content-type']).toContain('pdf');
 });
 
+test.describe('the resume buttons', () => {
+  test.beforeEach(({ page }) => page.addInitScript(() => sessionStorage.setItem('welcomed', '1')));
+
+  test('only the clicked one counts to 100, prints the page and saves the file', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const hero = page.locator('.cta a[download]');
+    const menu = page.locator('a.resume');
+    for (const [button, other] of [
+      [hero, menu],
+      [menu, hero],
+    ]) {
+      const width = (await button.boundingBox()).width;
+      const file = page.waitForEvent('download');
+      await button.click();
+      await expect(button.locator('.dl')).toBeVisible();
+      await expect(other.locator('.dl')).toHaveCount(0);
+      await expect(page.locator('canvas.paper')).toBeAttached();
+      const numbers = await button.evaluate(async (el) => {
+        const seen = [];
+        while (seen.at(-1) !== 100) {
+          await new Promise(requestAnimationFrame);
+          seen.push(parseInt(el.querySelector('.dl b').textContent, 10));
+        }
+        return seen;
+      });
+      expect(numbers).toEqual([...numbers].sort((a, b) => a - b));
+      expect((await file).suggestedFilename()).toBe('Madhav_Resume.pdf');
+      await expect(page.locator('#resumeStatus')).toHaveText('Resume downloaded.');
+      await expect(button.locator('.dl')).toHaveCount(0, { timeout: 15000 });
+      await expect(page.locator('canvas.paper')).toHaveCount(0);
+      expect((await button.boundingBox()).width).toBe(width);
+    }
+  });
+
+  test('the file is still saved when the progress cannot be read', async ({ page }) => {
+    await page.addInitScript(() => (window.fetch = () => Promise.reject(new Error('blocked'))));
+    await page.goto('/');
+    const file = page.waitForEvent('download');
+    await page.locator('.cta a[download]').click();
+    expect((await file).suggestedFilename()).toBe('Madhav_Resume.pdf');
+    await expect(page.locator('.dl')).toHaveCount(0);
+  });
+
+  test('reduced motion shows the number without the paper', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const file = page.waitForEvent('download');
+    await page.locator('.cta a[download]').press('Enter');
+    await file;
+    await expect(page.locator('.dl-done')).toContainText('Downloaded');
+    await expect(page.locator('canvas.paper')).toHaveCount(0);
+  });
+});
+
 test('the welcome curtain opens on a click, then stays away for the visit', async ({ page }) => {
   await page.goto('/');
   const curtain = page.locator('#splash');
